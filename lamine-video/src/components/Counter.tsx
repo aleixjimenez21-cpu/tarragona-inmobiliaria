@@ -7,11 +7,12 @@ import {C, FONT_HEAD} from '../lib/theme';
 const fmt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 /** Contador de 0 € a `to` € que empieza en el frame `at` y dura `duration` frames. */
-export const Counter: React.FC<{at: number; to?: number; duration?: number; fontSize?: number}> = ({
+export const Counter: React.FC<{at: number; to?: number; duration?: number; fontSize?: number; shadow?: string}> = ({
 	at,
 	to = 3000,
 	duration = 22,
 	fontSize = 230,
+	shadow,
 }) => {
 	const frame = useCurrentFrame();
 	const value = interpolate(frame, [at, at + duration], [0, to], {
@@ -29,7 +30,7 @@ export const Counter: React.FC<{at: number; to?: number; duration?: number; font
 				lineHeight: 1,
 				fontVariantNumeric: 'tabular-nums',
 				transform: `scale(${bump})`,
-				textShadow: done ? `0 0 60px rgba(255,212,0,0.45)` : 'none',
+				textShadow: [shadow, done ? '0 0 60px rgba(255,212,0,0.45)' : ''].filter(Boolean).join(', ') || 'none',
 			}}
 		>
 			{fmt(value)} €

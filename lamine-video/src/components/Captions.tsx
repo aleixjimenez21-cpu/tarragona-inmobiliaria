@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, random, useCurrentFrame} from 'remotion';
 import {pop} from '../lib/anim';
-import {FPS, SceneTiming, Word} from '../lib/timeline';
+import {FPS, normalize, SceneTiming, Word} from '../lib/timeline';
 import {C, CAPTIONS, FONT_HEAD} from '../lib/theme';
 
 type Chunk = {words: Word[]; start: number; end: number};
@@ -30,6 +30,30 @@ export const chunkScene = (scene: SceneTiming): Chunk[] => {
 	}));
 };
 
+/** Emojis que "reaccionan" a ciertas palabras del guion. */
+const REACTIONS: Record<string, string> = {
+	inmobiliaria: '🏢',
+	euros: '💶',
+	hora: '⏰',
+	criptos: '🪙',
+	real: '✅',
+	pisito: '🏠',
+	nave: '🏭',
+	idea: '🤷',
+	mansion: '🏰',
+	shakira: '💃',
+	coches: '🚗',
+	abogado: '⚖️',
+	familia: '👨‍👩‍👦',
+	legal: '✅',
+	listo: '🧠',
+	habitacion: '🛏️',
+	naves: '🏭',
+	genio: '🧠',
+	casero: '🔑',
+	leo: '👀',
+};
+
 const clean = (t: string) => t.replace(/^[¿¡]+/, '').toUpperCase();
 
 export const Captions: React.FC<{scenes: SceneTiming[]}> = ({scenes}) => {
@@ -41,6 +65,11 @@ export const Captions: React.FC<{scenes: SceneTiming[]}> = ({scenes}) => {
 
 	const activeIndex = chunk.words.reduce((acc, w, i) => (t >= w.start ? i : acc), 0);
 	const chunkIn = pop(frame, Math.round(chunk.start * FPS), {damping: 16, stiffness: 320});
+	const tilt = (random(`tilt-${chunk.start}`) - 0.5) * 7;
+	const reactWord = [...chunk.words].reverse().find((w) => t >= w.start && REACTIONS[normalize(w.text)]);
+	const reactStart = reactWord ? Math.round(reactWord.start * FPS) : 0;
+	const reactP = reactWord ? pop(frame, reactStart, {damping: 8, stiffness: 300}) : 0;
+	const reactLeft = random(`side-${reactWord?.start}`) > 0.5;
 
 	return (
 		<AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -58,7 +87,7 @@ export const Captions: React.FC<{scenes: SceneTiming[]}> = ({scenes}) => {
 					alignContent: 'center',
 					columnGap: 30,
 					rowGap: 0,
-					transform: `scale(${0.85 + 0.15 * chunkIn})`,
+					transform: `scale(${0.85 + 0.15 * chunkIn}) rotate(${tilt}deg)`,
 					opacity: chunkIn,
 				}}
 			>
@@ -90,6 +119,22 @@ export const Captions: React.FC<{scenes: SceneTiming[]}> = ({scenes}) => {
 					);
 				})}
 			</div>
+			{reactWord ? (
+				<div
+					style={{
+						position: 'absolute',
+						top: CAPTIONS.top - 130,
+						left: reactLeft ? 40 : undefined,
+						right: reactLeft ? undefined : 40,
+						fontSize: 150,
+						lineHeight: 1,
+						transform: `scale(${reactP}) rotate(${(reactLeft ? -1 : 1) * 14 + Math.sin(frame / 3) * 8}deg)`,
+						filter: 'drop-shadow(6px 8px 0 rgba(0,0,0,0.6))',
+					}}
+				>
+					{REACTIONS[normalize(reactWord.text)]}
+				</div>
+			) : null}
 		</AbsoluteFill>
 	);
 };
