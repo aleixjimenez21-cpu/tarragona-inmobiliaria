@@ -1,0 +1,47 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5,
+      "text": "Lamine Yamal se ha montado una inmobiliaria con tres mil euros. Lo que él gana… en menos de una hora."
+    },
+    {
+      "id": "nombre",
+      "start": 5,
+      "end": 9,
+      "text": "Se llama Capitally Property. Suena a estafa de criptos, pero es real."
+    },
+    {
+      "id": "nave",
+      "start": 9,
+      "end": 15,
+      "text": "Y su primera compra no es un pisito, no: media nave industrial en Sant Just Desvern. ¿Para qué? Ni idea."
+    },
+    {
+      "id": "shakira",
+      "start": 15,
+      "end": 20,
+      "text": "Casa ya tiene, porque vive en la mansión que era de Shakira y Piqué. Así que igual es para los coches."
+    },
+    {
+      "id": "abogado",
+      "start": 20,
+      "end": 24,
+      "text": "¿Y la otra mitad? De una empresa que administra… su propio abogado. Pase lo que pase, gana la familia."
+    },
+    {
+      "id": "polemica",
+      "start": 24,
+      "end": 32,
+      "text": "Todo legal, y bastante listo. Pero en una Barcelona donde a los 19 no te da ni para una habitación… él ya va comprando naves."
+    },
+    {
+      "id": "cierre",
+      "start": 32,
+      "end": 35,
+      "text": "¿Genio de las finanzas… o futuro casero de Barcelona? Te leo."
+    }
+  ]
+}

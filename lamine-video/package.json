@@ -1,0 +1,27 @@
+{
+  "name": "lamine-inmobiliaria-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeo vertical 'Lamine Yamal se monta una inmobiliaria' hecho con Remotion",
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "render": "remotion render Video out/lamine_inmobiliaria.mp4 --crf 18",
+    "sync-voice": "node scripts/sync-voice.mjs",
+    "sfx": "bash scripts/make-sfx.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/install-whisper-cpp": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
