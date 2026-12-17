@@ -40,8 +40,19 @@ PROFILES = {
 }
 
 
+def spell(s):
+    """Pasa cifras y símbolos a palabras para comparar guion y transcripción (25% → veinticinco por ciento)."""
+    try:
+        from num2words import num2words
+        s = re.sub(r'(\d+)[.,](\d+)', lambda m: num2words(int(m.group(1)), lang='es') + ' coma ' + num2words(int(m.group(2)), lang='es'), s)
+        s = re.sub(r'\d+', lambda m: ' ' + num2words(int(m.group(0)), lang='es') + ' ', s)
+    except ImportError:
+        pass
+    return s.replace('%', ' por ciento ').replace('€', ' euros ')
+
+
 def norm(s):
-    s = unicodedata.normalize('NFD', s.lower())
+    s = unicodedata.normalize('NFD', spell(s).lower())
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
     return re.sub(r'[^a-z0-9ñ ]', '', s)
 
@@ -76,7 +87,14 @@ class Engine:
 def align(script, heard):
     """Asocia palabras del guion a las oídas. Devuelve (puntuación, t_fin, tiempos por palabra)."""
     st = toks(' '.join(script))
-    ht = [norm(h[0]).replace(' ', '') for h in heard]
+    # una palabra oída puede convertirse en varias ("20%" → veinte por ciento): se reparten su tiempo
+    exp = []
+    for w, a, b in heard:
+        parts = toks(w) or ['']
+        for i, p in enumerate(parts):
+            exp.append((p, a + (b - a) * i / len(parts), a + (b - a) * (i + 1) / len(parts)))
+    heard = exp
+    ht = [h[0] for h in heard]
     sm = difflib.SequenceMatcher(a=st, b=ht, autojunk=False)
     score = sm.ratio()
     times = [None] * len(st)
@@ -147,7 +165,7 @@ def main():
         prof = PROFILES.get(who, PROFILES['ramon'])
         text, spoken = line['text'], line.get('spoken', line['text'])
         ex = line.get('ex', prof['ex'])
-        key = json.dumps([who, spoken, ex, line.get('rate'), line.get('pitch'), line.get('fx'), line.get('seed'), prof, 'cb2'], sort_keys=True)
+        key = json.dumps([who, spoken, ex, line.get('rate'), line.get('pitch'), line.get('fx'), line.get('seed'), prof, 'cb3'], sort_keys=True)
         h = hashlib.md5(key.encode()).hexdigest()[:10]
         final = os.path.join(out_dir, f"{line['id']}_{h}.wav")
         meta = final + '.json'

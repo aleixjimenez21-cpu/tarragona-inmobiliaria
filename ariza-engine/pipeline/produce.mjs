@@ -105,7 +105,7 @@ function compile(voices) {
       if (d.set) events.push({ t, type: 'set', key: d.set, keys: d.keys.map(([kt, v, e]) => [typeof kt === 'string' ? at(kt) - t : kt, v, e]) });
       if (d.sfx) events.push({ t, type: 'sfx', name: d.sfx, gain: d.gain, pitch: d.pitch, len: d.len });
       if (d.fx) events.push({ t, type: 'fx', fx: d.fx, dur: d.dur, amount: d.amount, color: d.color, fade: d.fade });
-      if (d.text) events.push({ t, type: 'text', text: d.text, style: d.style || 'hook', dur: d.dur, ...(d.textOpts || {}) });
+      if (d.text !== undefined) events.push({ t, type: 'text', text: d.text, style: d.style || 'hook', dur: d.dur, ...(d.textOpts || {}) });
       if (d.freeze) events.push({ t, type: 'freeze', dur: d.freeze });
       if (d.amb) events.push({ t, type: 'amb', name: d.amb, gain: d.gain, dur: d.dur });
       if (d.music) events.push({ t, type: 'music', track: d.music, gain: d.gain, dur: d.dur, fadeOut: d.fadeOut, fadeIn: d.fadeIn });

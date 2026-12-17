@@ -425,6 +425,120 @@ export class Overlay {
         g.restore();
         break;
       }
+      case 'bignum': {
+        // cifra gigante que cuenta hacia arriba (admite rango "a–b")
+        const k = EASE.out(clamp(lt / (e.roll ?? 0.7)));
+        const fmt = (v: number) => (e.dec ? v.toFixed(e.dec).replace('.', ',') : Math.round(v).toLocaleString('es-ES'));
+        const txt = (e.prefix || '') + fmt((e.from ?? 0) + (e.value - (e.from ?? 0)) * k) + (e.to !== undefined ? '–' + fmt(e.to * k) : '') + (e.suffix ?? '');
+        const y = e.y ?? 640;
+        const pop = 1 + 0.18 * Math.max(0, 1 - Math.abs(lt - (e.roll ?? 0.7)) / 0.15);
+        g.save();
+        g.globalAlpha = alpha;
+        g.translate(W / 2, y);
+        g.rotate(((e.rot ?? -3) * Math.PI) / 180);
+        g.scale(sc * pop, sc * pop);
+        g.font = `${e.size || 260}px ${FONT_TALL}`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.lineJoin = 'round';
+        g.lineWidth = 34;
+        g.strokeStyle = '#111';
+        g.strokeText(txt, 10, 14);
+        g.strokeText(txt, 0, 0);
+        g.fillStyle = e.color || '#FFD23F';
+        g.fillText(txt, 0, 0);
+        g.restore();
+        if (e.sub) this.sticker(e.sub, W / 2, y + (e.size || 260) * 0.62, { size: e.subSize || 44, bg: '#111', fg: '#fff', rot: 2, scale: sc, alpha, shadow: 'none' });
+        break;
+      }
+      case 'bars': {
+        // gráfico de barras animado: [{label, value, max?, color, text}]
+        const items: any[] = e.items || [];
+        const max = e.max ?? Math.max(...items.map((it) => it.value));
+        const y0 = e.y ?? 560;
+        g.save();
+        g.globalAlpha = alpha;
+        g.fillStyle = 'rgba(255,255,255,0.96)';
+        g.shadowColor = 'rgba(0,0,0,0.35)';
+        g.shadowBlur = 30;
+        const hgt = 120 + items.length * 150;
+        roundRect(g, 70, y0 - 90, 940, hgt, 40);
+        g.fill();
+        g.shadowBlur = 0;
+        g.fillStyle = '#111';
+        g.font = `46px ${FONT_HEAD}`;
+        g.textAlign = 'left';
+        g.textBaseline = 'middle';
+        g.fillText(e.text || '', 115, y0 - 20);
+        items.forEach((it, i) => {
+          const k = EASE.out(clamp((lt - 0.25 - i * 0.35) / 0.6));
+          const yy = y0 + 70 + i * 150;
+          g.font = `600 36px ${FONT_BODY}`;
+          g.fillStyle = '#333';
+          g.fillText(it.label, 115, yy - 28);
+          const bw = 640 * (it.value / max) * k;
+          g.fillStyle = '#eee';
+          roundRect(g, 115, yy, 640, 56, 28);
+          g.fill();
+          g.fillStyle = it.color || '#FF5A1F';
+          roundRect(g, 115, yy, Math.max(56, bw), 56, 28);
+          g.fill();
+          g.fillStyle = '#111';
+          g.font = `52px ${FONT_TALL}`;
+          g.globalAlpha = alpha * clamp((lt - 0.45 - i * 0.35) / 0.2);
+          g.fillText(it.text, 775, yy + 30);
+          g.globalAlpha = alpha;
+        });
+        g.restore();
+        break;
+      }
+      case 'source': {
+        g.save();
+        g.globalAlpha = alpha * 0.92;
+        g.font = `600 26px ${FONT_BODY}`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        const tw = g.measureText(e.text).width + 40;
+        g.fillStyle = 'rgba(0,0,0,0.55)';
+        roundRect(g, W / 2 - tw / 2, (e.y ?? 1700) - 24, tw, 48, 24);
+        g.fill();
+        g.fillStyle = '#fff';
+        g.fillText(e.text, W / 2, e.y ?? 1700);
+        g.restore();
+        break;
+      }
+      case 'money': {
+        // billetes de euro que salen volando desde (x,y) hacia (tx,ty)
+        const n = e.count ?? 14;
+        for (let i = 0; i < n; i++) {
+          const delay = (i / n) * (e.spread ?? 1.2);
+          const u = clamp((lt - delay) / (e.fly ?? 0.9));
+          if (u <= 0 || u >= 1) continue;
+          const r1 = Math.sin(i * 12.9898) * 43758.5453, r2 = Math.sin(i * 78.233) * 12543.123;
+          const a = r1 - Math.floor(r1), b = r2 - Math.floor(r2);
+          const x = lerp(e.x ?? W / 2, (e.tx ?? 200) + (a - 0.5) * 300, EASE.in(u)) + Math.sin(u * 9 + i) * 40;
+          const y = lerp(e.y0 ?? 1100, (e.ty ?? 700) + (b - 0.5) * 300, u) - Math.sin(u * Math.PI) * 220;
+          const sz = lerp(1.1, 0.45, u);
+          g.save();
+          g.globalAlpha = alpha * (u < 0.85 ? 1 : (1 - u) / 0.15);
+          g.translate(x, y);
+          g.rotate(u * 6 * (a > 0.5 ? 1 : -1) + a);
+          g.scale(sz, sz * (0.6 + 0.4 * Math.abs(Math.cos(u * 10 + i))));
+          g.fillStyle = '#6FBF73';
+          roundRect(g, -70, -38, 140, 76, 8);
+          g.fill();
+          g.strokeStyle = '#2f6b33';
+          g.lineWidth = 4;
+          g.stroke();
+          g.fillStyle = '#1f4d22';
+          g.font = `46px ${FONT_TALL}`;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText('€', 0, 2);
+          g.restore();
+        }
+        break;
+      }
       case 'caption':
         this.sticker(e.text, e.x ?? W / 2, e.y ?? 1500, { size: e.size || 40, bg: e.bg || 'rgba(17,17,17,0.85)', fg: e.fg || '#fff', rot: e.rot ?? 0, scale: sc, alpha, shadow: 'none' });
         break;
