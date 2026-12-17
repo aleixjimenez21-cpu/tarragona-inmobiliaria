@@ -36,6 +36,8 @@ PROFILES = {
     'fermin':    {'ref': 'em_santa', 'ex': 0.45, 'cfg': 0.5, 'pitch': -0.5, 'eq': 'highpass=f=110'},
     'begona':    {'ref': 'sharvard1', 'ex': 0.65, 'cfg': 0.4, 'pitch': 0.0, 'eq': 'highpass=f=130'},
     'narrador':  {'ref': 'davefx', 'ex': 0.4, 'cfg': 0.5, 'pitch': -1.0, 'eq': 'bass=g=4:f=110'},
+    'narradora': {'ref': 'ef_dora', 'ex': 0.9, 'cfg': 0.3, 'pitch': 0.0, 'rate': 1.12,
+                  'eq': 'highpass=f=90,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=0.1:ratio=4:attack=5:release=60'},
     'asistente': {'ref': 'ef_dora', 'ex': 0.3, 'cfg': 0.5, 'pitch': 0.0, 'eq': 'highpass=f=300,lowpass=f=6500'},
 }
 
@@ -141,7 +143,7 @@ def finish(y, sr, prof, line, out):
     filt = []
     if abs(pitch) > 0.01:
         filt.append(f'rubberband=pitch={2 ** (pitch / 12):.4f}:formant=preserved,aformat=sample_fmts=s16')
-    rate = line.get('rate', 1.0)
+    rate = line.get('rate', prof.get('rate', 1.0))
     if abs(rate - 1) > 0.01:
         filt.append(f'atempo={rate:.3f}')
     filt.append(prof['eq'])
@@ -193,7 +195,7 @@ def main():
                     break
             score, k, y, sr, times = best
             finish(y, sr, prof, line, final)
-            rate = line.get('rate', 1.0)
+            rate = line.get('rate', prof.get('rate', 1.0))
             times = [(a / rate, b / rate) if t else None for t in times for a, b in [t or (0, 0)]]
             json.dump({'times': times, 'score': score}, open(meta, 'w'))
         x, sr = sf.read(final, dtype='float32')

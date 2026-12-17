@@ -413,6 +413,86 @@ def room_reverb(x, wet=0.12, size=0.32):
     return x + y * wet * 3
 
 
+# ── Efectos "meme" (síntesis propia, sin muestras de terceros) ──────────────
+def sfx_boom():
+    """Golpe grave con caída de tono y cola larga (estilo 'boom' de reacción)."""
+    d = 1.6
+    t = t_(d)
+    f = 38 + 110 * np.exp(-t * 9)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    x = np.tanh(x * 3.5) * np.exp(-t * 2.2)
+    click = lp(noise(0.03), 2500) * np.exp(-np.arange(int(SR * 0.03)) / (SR * 0.006))
+    x[:len(click)] += click * 0.6
+    return norm(x, 0.95)
+
+
+def sfx_cash():
+    """Caja registradora: dos campanitas + cajón."""
+    out = np.zeros(int(SR * 0.9))
+    for t0, f in [(0.0, 2637), (0.09, 3520)]:
+        tt = t_(0.7)
+        b = sum(a * np.sin(2 * np.pi * f * m * tt) for m, a in [(1, 1), (2.76, 0.4), (5.4, 0.2)]) * np.exp(-tt * 6)
+        p = int(t0 * SR)
+        out[p:p + len(b)] += b[:len(out) - p]
+    dr = lp(noise(0.25), 1800) * np.exp(-t_(0.25) * 14)
+    p = int(0.2 * SR)
+    out[p:p + len(dr)] += dr * 0.9
+    return norm(out, 0.8)
+
+
+def sfx_sadtrombone():
+    """Trombón triste: cuatro notas descendentes con 'wah' y vibrato final."""
+    notes = [(0.0, 0.32, 293.7), (0.34, 0.32, 277.2), (0.68, 0.32, 261.6), (1.02, 1.0, 246.9)]
+    out = np.zeros(int(SR * 2.1))
+    for t0, d, f in notes:
+        t = t_(d)
+        vib = 1 + (0.025 * np.sin(2 * np.pi * 6 * t) * (t > 0.2) if d > 0.5 else np.zeros_like(t))
+        ph = np.cumsum(f * vib) / SR
+        saw = 2 * (ph % 1) - 1
+        wah = 500 + 1600 * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+        x = lp(saw, wah) * env_adsr(len(t), 0.03, 0.1, 0.85, 0.08)
+        p = int(t0 * SR)
+        out[p:p + len(x)] += x
+    return norm(out, 0.8)
+
+
+def sfx_horn():
+    """Bocina de estadio: acorde de dientes de sierra en tres ráfagas."""
+    out = np.zeros(int(SR * 1.3))
+    for t0, d in [(0, 0.16), (0.2, 0.16), (0.4, 0.8)]:
+        t = t_(d)
+        x = sum(2 * ((f * t) % 1) - 1 for f in (466.2, 554.4, 698.5, 233.1))
+        x = np.tanh(lp(x, 3500) * 1.5) * env_adsr(len(t), 0.01, 0.05, 0.9, 0.05)
+        p = int(t0 * SR)
+        out[p:p + len(x)] += x
+    return norm(out, 0.75)
+
+
+def sfx_glitch():
+    """Corte digital: tartamudeo de ruido + bitcrush."""
+    out = np.zeros(int(SR * 0.35))
+    for i in range(7):
+        seg = np.round(noise(0.025) * 4) / 4 * (1 if i % 2 == 0 else 0.4)
+        p = int(i * 0.045 * SR)
+        out[p:p + len(seg)] += seg
+    return norm(hp(out, 400), 0.6)
+
+
+def sfx_bass_drop():
+    """Caída de sub para el remate."""
+    d = 1.0
+    t = t_(d)
+    f = 90 * np.exp(-t * 2.5) + 30
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_adsr(len(t), 0.005, 0.3, 0.6, 0.4)
+    return norm(np.tanh(x * 2), 0.9)
+
+
+def sfx_ding2():
+    tt = t_(0.8)
+    x = sum(a * np.sin(2 * np.pi * 1318.5 * m * tt) for m, a in [(1, 1), (2, 0.3), (3, 0.12)]) * np.exp(-tt * 5)
+    return norm(x, 0.7)
+
+
 def pluck(f, d=1.0, decay=0.996):
     """Karplus-Strong: cuerda pulsada sintética."""
     n = int(SR * d)

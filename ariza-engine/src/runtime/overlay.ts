@@ -471,7 +471,8 @@ export class Overlay {
         g.textBaseline = 'middle';
         g.fillText(e.text || '', 115, y0 - 20);
         items.forEach((it, i) => {
-          const k = EASE.out(clamp((lt - 0.25 - i * 0.35) / 0.6));
+          const skip = e.skip ?? 0;
+          const k = i < skip ? 1 : EASE.out(clamp((lt - 0.1 - (i - skip) * 0.35) / 0.6));
           const yy = y0 + 70 + i * 150;
           g.font = `600 36px ${FONT_BODY}`;
           g.fillStyle = '#333';
@@ -485,7 +486,7 @@ export class Overlay {
           g.fill();
           g.fillStyle = '#111';
           g.font = `52px ${FONT_TALL}`;
-          g.globalAlpha = alpha * clamp((lt - 0.45 - i * 0.35) / 0.2);
+          g.globalAlpha = alpha * (i < (e.skip ?? 0) ? 1 : clamp((lt - 0.3 - (i - (e.skip ?? 0)) * 0.35) / 0.2));
           g.fillText(it.text, 775, yy + 30);
           g.globalAlpha = alpha;
         });

@@ -1,0 +1,741 @@
+{
+ "id": "ep06-ventana-180",
+ "series": "D",
+ "title": "Tu ventana vieja te puede costar 180 € al año",
+ "fps": 30,
+ "set": "piso",
+ "setOptions": {
+  "oldWindow": true
+ },
+ "post": {
+  "ao": true,
+  "dof": true,
+  "bloom": false
+ },
+ "meta": {
+  "badge": {
+   "series": "¿Cuánto cuesta realmente?",
+   "ep": "EP.01"
+  },
+  "stop": 12,
+  "reverbWet": 0.05,
+  "subY": 1420
+ },
+ "score": {
+  "stop": 24,
+  "share": 22,
+  "retention": 20,
+  "original": 13,
+  "comments": 15,
+  "total": 94
+ },
+ "amb": [
+  {
+   "name": "room",
+   "at": 0,
+   "gain": -32
+  }
+ ],
+ "cast": {
+  "ramon": {
+   "pos": [
+    0.45,
+    -1.85
+   ],
+   "rotY": -8,
+   "emo": "furious"
+  },
+  "marc": {
+   "pos": [
+    -0.95,
+    -0.35
+   ],
+   "rotY": 50,
+   "emo": "neutral",
+   "props": [
+    "phone"
+   ]
+  },
+  "toni": {
+   "pos": [
+    2.6,
+    -1.1
+   ],
+   "rotY": -90,
+   "visible": false
+  }
+ },
+ "thumbnail": {
+  "beat": "hook",
+  "offset": 1.2,
+  "texts": [
+   {
+    "style": "hook",
+    "text": "TU VENTANA TE ESTÁ ROBANDO",
+    "y": 460,
+    "size": 76
+   },
+   {
+    "style": "stamp",
+    "text": "180 €/AÑO",
+    "y": 1380,
+    "size": 120
+   }
+  ]
+ },
+ "publish": {
+  "title": "Tu ventana vieja te puede costar 180 € al año",
+  "hook": "Tu ventana vieja te puede costar 180 € al año. Y no, no es broma.",
+  "description": "Según el IDAE (Guía Práctica de la Energía), entre el 25 y el 30 % de las necesidades de calefacción se deben a pérdidas por las ventanas. Ejemplo con 600 €/año de calefacción: 150–180 €. Burletes: 5–10 % de ahorro; doble acristalamiento: hasta un 20 % (IDAE).",
+  "cta": "¿Cuánto pagas tú de calefacción? Te hacemos la cuenta 👇",
+  "hashtags": [
+   "#ahorro",
+   "#calefaccion",
+   "#ventanas",
+   "#factura",
+   "#datos"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": 4,
+    "pitch": 2,
+    "move": "crash",
+    "amount": 0.35,
+    "offset": [
+     0,
+     0.42,
+     0
+    ]
+   },
+   "pre": 0.05,
+   "say": {
+    "who": "narradora",
+    "text": "Tu ventana vieja te puede costar 180 € al año.",
+    "spoken": "Tu ventana vieja te puede costar ciento ochenta euros al año.",
+    "ex": 0.95
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "text": "",
+     "style": "bignum",
+     "dur": 99,
+     "until": "E",
+     "at": 0,
+     "textOpts": {
+      "value": 180,
+      "suffix": " €",
+      "sub": "AL AÑO · POR TU VENTANA VIEJA*",
+      "y": 560,
+      "size": 320,
+      "roll": 0.45,
+      "color": "#FF5A1F"
+     }
+    },
+    {
+     "sfx": "boom",
+     "gain": -6,
+     "at": 0
+    },
+    {
+     "sfx": "glitch",
+     "gain": -12,
+     "at": 0
+    },
+    {
+     "fx": "flash",
+     "dur": 0.15,
+     "at": 0
+    },
+    {
+     "fx": "shake",
+     "dur": 0.4,
+     "amount": 1.0,
+     "at": 0
+    },
+    {
+     "sfx": "cash",
+     "gain": -10,
+     "at": 0.5
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "gesture": "tremble",
+     "dur": 1.2,
+     "at": 0.1
+    },
+    {
+     "text": "*Ejemplo: 600 €/año de calefacción × 30 %",
+     "style": "source",
+     "dur": 99,
+     "until": "E",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "broma",
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": -12,
+    "pitch": 2,
+    "move": "push",
+    "amount": 0.3
+   },
+   "say": {
+    "who": "narradora",
+    "text": "Y no, no es broma.",
+    "ex": 0.85
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "who": "ramon",
+     "emo": "determined",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "gesture": "nod",
+     "at": "S+0.4"
+    },
+    {
+     "sfx": "boom",
+     "gain": -10,
+     "pitch": 3,
+     "at": "L-0.2"
+    },
+    {
+     "fx": "punch",
+     "dur": 0.25,
+     "at": "L-0.2"
+    }
+   ]
+  },
+  {
+   "id": "dato",
+   "cam": {
+    "target": [
+     -0.1,
+     1.3,
+     -2.2
+    ],
+    "frame": "ms",
+    "angle": 10,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.2,
+    "fov": 40
+   },
+   "say": {
+    "who": "narradora",
+    "text": "Según el IDAE, entre el 25 y el 30 % de la calefacción se escapa por las ventanas.",
+    "spoken": "Según el IDAE, entre el veinticinco y el treinta por ciento de la calefacción se escapa por las ventanas."
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "text": "",
+     "style": "bignum",
+     "dur": 99,
+     "until": "E",
+     "at": "S+0.9",
+     "textOpts": {
+      "value": 25,
+      "to": 30,
+      "suffix": " %",
+      "sub": "DE LA CALEFACCIÓN SE VA POR LAS VENTANAS",
+      "y": 520,
+      "size": 260,
+      "roll": 0.6
+     }
+    },
+    {
+     "sfx": "hit",
+     "gain": -10,
+     "at": "S+1.4"
+    },
+    {
+     "text": "",
+     "style": "money",
+     "dur": 99,
+     "until": "E",
+     "at": "S+2.2",
+     "textOpts": {
+      "x": 700,
+      "y0": 1250,
+      "tx": 330,
+      "ty": 900,
+      "count": 18,
+      "spread": 1.6
+     }
+    },
+    {
+     "sfx": "wind",
+     "len": 2.0,
+     "gain": -20,
+     "at": "S+2.2"
+    },
+    {
+     "sfx": "whoosh",
+     "gain": -14,
+     "at": "S+2.2"
+    },
+    {
+     "who": "ramon",
+     "look": [
+      -0.6,
+      1.5,
+      -3
+     ],
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "pose": "point",
+     "at": 0.3
+    },
+    {
+     "text": "Fuente: IDAE · Guía Práctica de la Energía",
+     "style": "source",
+     "dur": 99,
+     "until": "E",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "id": "mes",
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": 0,
+    "pitch": 2,
+    "move": "push",
+    "amount": 0.2,
+    "offset": [
+     0,
+     0.42,
+     0
+    ]
+   },
+   "say": [
+    {
+     "who": "narradora",
+     "text": "O sea, 36 € al mes.",
+     "spoken": "O sea, treinta y seis euros al mes.",
+     "ex": 0.9
+    }
+   ],
+   "hold": 0.0,
+   "do": [
+    {
+     "text": "",
+     "style": "bignum",
+     "dur": 99,
+     "until": "E",
+     "at": "S+0.5",
+     "textOpts": {
+      "value": 36,
+      "suffix": " €/MES",
+      "sub": "5 MESES DE FRÍO",
+      "y": 560,
+      "size": 230,
+      "roll": 0.4,
+      "color": "#FF5A1F"
+     }
+    },
+    {
+     "sfx": "cash",
+     "gain": -9,
+     "at": "S+0.7"
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "pose": "handsHips",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "que",
+   "cam": {
+    "target": "marc",
+    "frame": "cu",
+    "angle": 30,
+    "pitch": 2,
+    "move": "crash",
+    "amount": 0.45
+   },
+   "say": {
+    "who": "marc",
+    "text": "¡¿QUÉ?!",
+    "spoken": "¡¿Qué?!",
+    "ex": 1.0,
+    "emo": "shocked"
+   },
+   "pre": 0.02,
+   "hold": 0.25,
+   "do": [
+    {
+     "who": "marc",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "gesture": "take",
+     "at": 0
+    },
+    {
+     "sfx": "boom",
+     "gain": -6,
+     "at": 0
+    },
+    {
+     "fx": "shake",
+     "dur": 0.35,
+     "amount": 1.0,
+     "at": 0
+    },
+    {
+     "fx": "flash",
+     "dur": 0.12,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "toni",
+   "cam": {
+    "target": [
+     "ramon",
+     "toni"
+    ],
+    "frame": "mws",
+    "angle": 6,
+    "pitch": 4,
+    "move": "push",
+    "amount": 0.12,
+    "offset": [
+     0,
+     0.55,
+     0
+    ]
+   },
+   "pre": 0.45,
+   "say": [
+    {
+     "who": "toni",
+     "text": "¡Eso con burletes se arregla!",
+     "ex": 0.85,
+     "emo": "smug"
+    },
+    {
+     "who": "narradora",
+     "text": "Burletes: hasta un 10 %.",
+     "spoken": "Burletes: hasta un diez por ciento.",
+     "gap": 0.15
+    },
+    {
+     "who": "narradora",
+     "text": "Doble acristalamiento: hasta un 20 %.",
+     "spoken": "Doble acristalamiento: hasta un veinte por ciento.",
+     "gap": 0.55
+    }
+   ],
+   "hold": 0.45,
+   "do": [
+    {
+     "who": "toni",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "move": [
+      1.6,
+      -0.95
+     ],
+     "dur": 0.45,
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "turn": -35,
+     "dur": 0.25,
+     "at": 0.45
+    },
+    {
+     "who": "toni",
+     "look": "camera",
+     "at": 0.4
+    },
+    {
+     "who": "toni",
+     "prop": "tape",
+     "on": true,
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "pose": "pointSelf",
+     "at": 0.5
+    },
+    {
+     "sfx": "boing",
+     "gain": -14,
+     "at": 0.02
+    },
+    {
+     "text": "EL CUÑADO",
+     "style": "label",
+     "dur": 1.3,
+     "at": 0.4,
+     "textOpts": {
+      "y": 1420
+     }
+    },
+    {
+     "who": "ramon",
+     "look": "toni",
+     "at": 0.3
+    },
+    {
+     "who": "ramon",
+     "emo": "annoyed",
+     "at": 0.3
+    },
+    {
+     "text": "AHORRO EN CALEFACCIÓN",
+     "style": "bars",
+     "at": "L0+0.1",
+     "until": "L1+0.3",
+     "textOpts": {
+      "y": 470,
+      "max": 22,
+      "items": [
+       {
+        "label": "Burletes",
+        "value": 10,
+        "text": "5–10 %",
+        "color": "#9bc1bc"
+       }
+      ]
+     }
+    },
+    {
+     "sfx": "pop",
+     "gain": -14,
+     "at": "L0+0.25"
+    },
+    {
+     "sfx": "sadtrombone",
+     "gain": -11,
+     "at": "L1-0.05"
+    },
+    {
+     "who": "toni",
+     "emo": "sad",
+     "at": "L1"
+    },
+    {
+     "who": "toni",
+     "pose": "shrug",
+     "at": "L1"
+    },
+    {
+     "text": "AHORRO EN CALEFACCIÓN",
+     "style": "bars",
+     "at": "L1+0.3",
+     "until": "E",
+     "textOpts": {
+      "y": 470,
+      "max": 22,
+      "skip": 1,
+      "items": [
+       {
+        "label": "Burletes",
+        "value": 10,
+        "text": "5–10 %",
+        "color": "#9bc1bc"
+       },
+       {
+        "label": "Doble acristalamiento",
+        "value": 20,
+        "text": "20 %",
+        "color": "#FF5A1F"
+       }
+      ]
+     }
+    },
+    {
+     "sfx": "horn",
+     "gain": -12,
+     "at": "L2-0.1"
+    },
+    {
+     "who": "ramon",
+     "pose": "celebrate",
+     "at": "L2-0.2"
+    },
+    {
+     "who": "ramon",
+     "emo": "proud",
+     "at": "L2-0.2"
+    },
+    {
+     "who": "ramon",
+     "gesture": "hop",
+     "at": "L2-0.1"
+    },
+    {
+     "text": "Fuente: IDAE",
+     "style": "source",
+     "at": "L0+0.1",
+     "until": "E"
+    }
+   ]
+  },
+  {
+   "id": "silicona",
+   "cam": {
+    "target": "toni",
+    "frame": "mcu",
+    "angle": -15,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.3
+   },
+   "say": {
+    "who": "toni",
+    "text": "¿Y con silicona?",
+    "emo": "scheming"
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "who": "toni",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "pose": "idle",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "facepalm",
+   "dur": 1.0,
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": 15,
+    "pitch": -4,
+    "move": "crash",
+    "amount": 0.3
+   },
+   "do": [
+    {
+     "who": "ramon",
+     "pose": "facepalm",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "emo": "annoyed",
+     "at": 0
+    },
+    {
+     "sfx": "scratch",
+     "gain": -12,
+     "at": 0
+    },
+    {
+     "sfx": "bass_drop",
+     "gain": -10,
+     "at": 0.05
+    },
+    {
+     "fx": "desat",
+     "dur": 0.95,
+     "amount": 0.7,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "cam": {
+    "target": "ramon",
+    "frame": "ms",
+    "angle": 4,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.25,
+    "offset": [
+     -0.35,
+     0.1,
+     0
+    ]
+   },
+   "say": {
+    "who": "narradora",
+    "text": "Comenta cuánto pagas y te hacemos la cuenta.",
+    "ex": 0.85
+   },
+   "hold": 0.9,
+   "do": [
+    {
+     "who": "ramon",
+     "pose": "present",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "¿CUÁNTO PAGAS TÚ? 👇",
+     "style": "stamp",
+     "dur": 1.8,
+     "at": "L-0.7"
+    },
+    {
+     "sfx": "ding2",
+     "gain": -12,
+     "at": "L-0.7"
+    },
+    {
+     "sfx": "logo",
+     "gain": -14,
+     "at": "L+0.1"
+    }
+   ]
+  }
+ ]
+}

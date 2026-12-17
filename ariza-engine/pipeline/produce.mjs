@@ -90,6 +90,7 @@ function compile(voices) {
     }
     for (const d of b.do || []) {
       const t = at(d.at);
+      if (d.until !== undefined) d.dur = at(d.until) - t;
       const base = { t, who: d.who, dur: d.dur };
       if (d.pose) events.push({ ...base, type: 'pose', pose: d.pose, blend: d.blend, then: d.then });
       if (d.emo) events.push({ ...base, type: 'emo', emo: d.emo, then: d.then });

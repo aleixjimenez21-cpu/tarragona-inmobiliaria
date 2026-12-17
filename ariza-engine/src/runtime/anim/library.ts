@@ -134,5 +134,6 @@ export const CHAR_COLORS: Record<string, string> = {
   fermin: '#B48CFF',
   begona: '#FF6FB5',
   narrador: '#FFD23F',
+  narradora: '#FFD23F',
   asistente: '#7FD3FF',
 };
