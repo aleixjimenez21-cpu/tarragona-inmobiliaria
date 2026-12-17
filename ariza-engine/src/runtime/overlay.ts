@@ -365,6 +365,66 @@ export class Overlay {
         g.restore();
         break;
       }
+      case 'review': {
+        // reseña de hotel en pantalla: estrellas + texto que se escribe solo
+        const y0 = lerp(2100, e.y ?? 980, EASE.backOut(clamp(lt / 0.45))) + outK * 900;
+        g.save();
+        g.globalAlpha = alpha;
+        g.shadowColor = 'rgba(0,0,0,0.4)';
+        g.shadowBlur = 40;
+        g.fillStyle = '#ffffff';
+        roundRect(g, 80, y0 - 250, 920, 500, 44);
+        g.fill();
+        g.shadowBlur = 0;
+        g.textAlign = 'left';
+        g.textBaseline = 'alphabetic';
+        g.fillStyle = '#111';
+        g.font = `44px ${FONT_HEAD}`;
+        g.fillText(e.title || 'Tu reseña', 130, y0 - 170);
+        const stars = e.stars ?? 4;
+        for (let i = 0; i < 5; i++) {
+          const k = clamp((lt - 0.35 - i * 0.12) / 0.2);
+          g.save();
+          g.translate(150 + i * 70, y0 - 105);
+          g.scale(0.6 + 0.4 * EASE.backOut(k), 0.6 + 0.4 * EASE.backOut(k));
+          g.fillStyle = i < stars && k > 0 ? '#FFB400' : '#dddddd';
+          g.font = `64px ${FONT_HEAD}`;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText('★', 0, 0);
+          g.restore();
+        }
+        // texto a máquina
+        const full: string = e.text || '';
+        const typed = full.slice(0, Math.floor(clamp((lt - 0.9) / (e.typeDur ?? 2.2)) * full.length));
+        g.font = `600 42px ${FONT_BODY}`;
+        g.fillStyle = '#222';
+        const paras = typed.split('\n');
+        let yy = y0 - 25;
+        for (const para of paras) {
+          for (const l of wrap(g, para, 820)) {
+            const m = /^(.*?)(\d+\/10\.?)(.*)$/.exec(l);
+            if (m) {
+              g.fillStyle = '#222';
+              g.fillText(m[1], 130, yy);
+              const w1 = g.measureText(m[1]).width;
+              g.fillStyle = '#E0301E';
+              g.font = `44px ${FONT_HEAD}`;
+              g.fillText(m[2], 130 + w1, yy);
+              const w2 = g.measureText(m[2]).width;
+              g.font = `600 42px ${FONT_BODY}`;
+              g.fillStyle = '#222';
+              g.fillText(m[3], 130 + w1 + w2, yy);
+            } else g.fillText(l, 130, yy);
+            yy += 54;
+          }
+        }
+        g.font = `600 32px ${FONT_BODY}`;
+        g.fillStyle = '#888';
+        g.fillText(e.author || '', 130, y0 + 215);
+        g.restore();
+        break;
+      }
       case 'caption':
         this.sticker(e.text, e.x ?? W / 2, e.y ?? 1500, { size: e.size || 40, bg: e.bg || 'rgba(17,17,17,0.85)', fg: e.fg || '#fff', rot: e.rot ?? 0, scale: sc, alpha, shadow: 'none' });
         break;

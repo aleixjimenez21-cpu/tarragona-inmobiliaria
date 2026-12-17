@@ -31,6 +31,7 @@ export interface CharacterSpec {
     browThick: number;
     eyeScale: number;
     lips?: string;
+    iris?: string;
   };
   accessories: string[];
 }
@@ -273,13 +274,21 @@ export class Character {
       }
       hand.position.y = -0.25;
       el.add(hand);
-      const palm = sphere(0.058, skin, 20);
-      palm.scale.set(0.9, 1.1, 0.75);
+      // mano cartoon de cuatro dedos (tres + pulgar)
+      const palm = sphere(0.05, skin, 20);
+      palm.scale.set(1.0, 1.05, 0.62);
       hand.add(palm);
-      const thumb = capsule(0.02, 0.03, skin, 10);
-      thumb.position.set(side * -0.035, 0.0, 0.035);
-      thumb.rotation.z = side * 0.6;
-      thumb.rotation.x = 0.5;
+      for (const fx of [-0.026, 0, 0.026]) {
+        const fing = capsule(0.0155, 0.034, skin, 10);
+        fing.position.set(fx, -0.058, 0.006);
+        fing.rotation.x = 0.28;
+        fing.rotation.z = fx * 3;
+        hand.add(fing);
+      }
+      const thumb = capsule(0.017, 0.03, skin, 10);
+      thumb.position.set(side * -0.044, -0.012, 0.024);
+      thumb.rotation.z = side * 0.75;
+      thumb.rotation.x = 0.45;
       hand.add(thumb);
     }
 
@@ -289,7 +298,7 @@ export class Character {
       const knee = side === 1 ? this.lKnee : this.rKnee;
       hip.position.set(side * 0.1, 0.02, 0);
       this.hips.add(hip);
-      const thigh = capsule(0.075, b.legLen * 0.38, style === 'robe' ? skin : pants);
+      const thigh = capsule(0.082, b.legLen * 0.38, style === 'robe' ? skin : pants);
       thigh.position.y = -b.legLen * 0.25;
       hip.add(thigh);
       knee.position.y = -b.legLen * 0.5;
@@ -297,10 +306,24 @@ export class Character {
       const shin = capsule(0.065, b.legLen * 0.36, style === 'robe' || style === 'tank' ? (style === 'tank' ? pants : skin) : pants);
       shin.position.y = -b.legLen * 0.22;
       knee.add(shin);
+      if (style !== 'robe' && style !== 'tank') {
+        const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.078, 0.05, 20), pants);
+        hem.position.y = -b.legLen * 0.4;
+        hem.castShadow = true;
+        knee.add(hem);
+      }
+      // zapatilla: empeine + suela clara
       const shoe = sphere(0.085, shoes, 24);
-      shoe.scale.set(0.95, 0.55, 1.55);
-      shoe.position.set(0, -b.legLen * 0.47, 0.045);
+      shoe.scale.set(0.92, 0.55, 1.5);
+      shoe.position.set(0, -b.legLen * 0.465, 0.045);
+      shoe.castShadow = true;
       knee.add(shoe);
+      const soleCol = spec.outfit.shoes === '#f4f4f4' ? '#d9d9d9' : '#efe9df';
+      const sole = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.028, 24), vinyl(soleCol, 0.6));
+      sole.scale.set(0.95, 1, 1.62);
+      sole.position.set(0, -b.legLen * 0.465 - 0.036, 0.048);
+      sole.castShadow = true;
+      knee.add(sole);
     }
     if (style === 'tank') {
       // bermudas
@@ -363,13 +386,21 @@ export class Character {
       g.add(ball);
       const pupil = new THREE.Group();
       g.add(pupil);
-      const p = sphere(er * 0.52, pupilMat, 20);
-      p.scale.z = 0.5;
-      p.position.z = er * 0.82;
+      // iris de color + pupila + doble brillo: da "vida" a la mirada
+      const iris = sphere(er * 0.6, vinyl(s.face.iris || '#6b4a2b', 0.3), 24);
+      iris.scale.z = 0.42;
+      iris.position.z = er * 0.8;
+      pupil.add(iris);
+      const p = sphere(er * 0.56, pupilMat, 20);
+      p.scale.set(0.72, 0.72, 0.5);
+      p.position.z = er * 0.86;
       pupil.add(p);
-      const hl = sphere(er * 0.16, flat('#ffffff'), 10);
-      hl.position.set(er * 0.17, er * 0.2, er * 1.0);
+      const hl = sphere(er * 0.17, flat('#ffffff'), 12);
+      hl.position.set(er * 0.2, er * 0.22, er * 1.02);
       pupil.add(hl);
+      const hl2 = sphere(er * 0.07, flat('#ffffff'), 8);
+      hl2.position.set(-er * 0.16, -er * 0.18, er * 1.0);
+      pupil.add(hl2);
       const lid = new THREE.Mesh(new THREE.SphereGeometry(er * 1.1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), skin);
       g.add(lid);
       const low = new THREE.Mesh(new THREE.SphereGeometry(er * 1.08, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), skin);
@@ -755,7 +786,7 @@ export class Character {
       e.lid.rotation.x = lerp(-1.25, 1.62, Math.min(1, lid));
       e.low.rotation.x = lerp(1.2, 0.15, f.low);
       e.group.rotation.set(-st.look[1] * 0.3, st.look[0] * 0.38, 0);
-      e.dot.scale.set(f.pupil, f.pupil, 0.5);
+      e.dot.scale.set(0.72 * f.pupil, 0.72 * f.pupil, 0.5);
     }
     const bA = f.browA, bH = f.browH;
     for (let i = 0; i < 2; i++) {

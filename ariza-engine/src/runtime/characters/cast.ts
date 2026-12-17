@@ -26,7 +26,7 @@ export const CAST: Record<string, CharacterSpec> = {
     },
     outfit: { top: '#1F3A5F', topAccent: PALETTE.signal, sleeves: 'short', pants: '#3b3f45', shoes: '#2a2522', style: 'polo' },
     hair: { style: 'bald-sides', color: '#d9d6d0' },
-    face: { nose: 'bulb', moustache: '#e4e1dc', browColor: '#cfcac2', browThick: 1.5, eyeScale: 0.95 },
+    face: { iris: '#4f6f82',  nose: 'bulb', moustache: '#e4e1dc', browColor: '#cfcac2', browThick: 1.5, eyeScale: 1.1 },
     accessories: ['pencil'],
   },
   /** MARC — el hijo. Tupé, sudadera, auriculares, quiere domotizar hasta el buzón. */
@@ -45,7 +45,7 @@ export const CAST: Record<string, CharacterSpec> = {
     },
     outfit: { top: '#2B2D33', sleeves: 'long', pants: '#5a6c86', shoes: '#f4f4f4', style: 'hoodie' },
     hair: { style: 'quiff', color: '#3a2418' },
-    face: { nose: 'small', browColor: '#2e1c12', browThick: 1.15, eyeScale: 1.05 },
+    face: { iris: '#5b3a22',  nose: 'small', browColor: '#2e1c12', browThick: 1.15, eyeScale: 1.2 },
     accessories: ['airpods'],
   },
   /** TONI — el cuñado. Tirantes, cadena dorada, gafas de sol en la cabeza y cinta americana. */
@@ -64,7 +64,7 @@ export const CAST: Record<string, CharacterSpec> = {
     },
     outfit: { top: '#E23B3B', sleeves: 'none', pants: '#2f6fb0', shoes: '#f2f2f2', style: 'tank' },
     hair: { style: 'slick', color: '#1c1410' },
-    face: { nose: 'long', stubble: true, glasses: 'sun-head', browColor: '#1c1410', browThick: 1.35, eyeScale: 0.95 },
+    face: { iris: '#3f6a45',  nose: 'long', stubble: true, glasses: 'sun-head', browColor: '#1c1410', browThick: 1.35, eyeScale: 1.1 },
     accessories: ['chain'],
   },
   /** FERMÍN — el vecino del 3º. Bata, peinado cortinilla y gafas que le agrandan los ojos. */
@@ -83,7 +83,7 @@ export const CAST: Record<string, CharacterSpec> = {
     },
     outfit: { top: '#7B5EA7', topAccent: '#5a3f86', sleeves: 'long', pants: '#7B5EA7', shoes: '#7a4b2f', style: 'robe' },
     hair: { style: 'combover', color: '#8a8580' },
-    face: { nose: 'button', glasses: 'round-big', browColor: '#8a8580', browThick: 1.0, eyeScale: 1.45 },
+    face: { iris: '#7a5a32',  nose: 'button', glasses: 'round-big', browColor: '#8a8580', browThick: 1.0, eyeScale: 1.45 },
     accessories: [],
   },
   /** BEGOÑA — la clienta imposible. Melena bob, gafas de sol, americana roja y prisa. */
@@ -102,7 +102,7 @@ export const CAST: Record<string, CharacterSpec> = {
     },
     outfit: { top: '#C0263A', topAccent: '#f2efe9', sleeves: 'long', pants: '#22252b', shoes: '#111111', style: 'blazer' },
     hair: { style: 'bob', color: '#E9C46A' },
-    face: { nose: 'small', glasses: 'sun-head', browColor: '#8b6a2e', browThick: 0.9, eyeScale: 1.05, lips: '#b4233a' },
+    face: { iris: '#3f6890',  nose: 'small', glasses: 'sun-head', browColor: '#8b6a2e', browThick: 0.9, eyeScale: 1.18, lips: '#b4233a' },
     accessories: [],
   },
 };

@@ -11,3 +11,10 @@ for v in davefx/medium/es_ES-davefx-medium sharvard/medium/es_ES-sharvard-medium
   [ -f assets/voices/$n.onnx.json ] || curl -fL -o assets/voices/$n.onnx.json "$B/$v.onnx.json"
 done
 echo "Listo. Prueba: node pipeline/produce.mjs episodes/ep02-persiana-inteligente.json"
+
+# ── Voces v2: Chatterbox Multilingual (MIT) + Whisper para control de calidad ──
+# Entorno aparte (torch es pesado). produce.mjs lo usa por defecto; ARIZA_VOICES=piper vuelve a Piper.
+if [ ! -x /opt/tts/bin/python ]; then
+  python3 -m venv /opt/tts
+  /opt/tts/bin/pip install -q chatterbox-tts faster-whisper librosa soundfile "setuptools<81"
+fi

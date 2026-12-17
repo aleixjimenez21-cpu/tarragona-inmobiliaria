@@ -33,8 +33,12 @@ function synthVoices() {
   const lj = path.join(OUT, 'lines.json');
   fs.writeFileSync(lj, JSON.stringify(lines, null, 1));
   log(`locuciones (${lines.length})`);
-  const r = spawnSync('python3', [path.join(ROOT, 'pipeline/voices.py'), lj, path.join(OUT, 'voices')], { stdio: 'inherit' });
-  if (r.status !== 0) throw new Error('voices.py falló');
+  // v2: Chatterbox (voces naturales) · ARIZA_VOICES=piper vuelve al sistema ligero
+  const piper = process.env.ARIZA_VOICES === 'piper';
+  const py = piper ? 'python3' : process.env.ARIZA_TTS_PY || '/opt/tts/bin/python';
+  const script = piper ? 'pipeline/voices.py' : 'pipeline/voices_cb.py';
+  const r = spawnSync(py, [path.join(ROOT, script), lj, path.join(OUT, 'voices')], { stdio: 'inherit' });
+  if (r.status !== 0) throw new Error(script + ' falló');
   return JSON.parse(fs.readFileSync(path.join(OUT, 'voices', 'voices.json'), 'utf8'));
 }
 
@@ -103,13 +107,15 @@ function compile(voices) {
       if (d.fx) events.push({ t, type: 'fx', fx: d.fx, dur: d.dur, amount: d.amount, color: d.color, fade: d.fade });
       if (d.text) events.push({ t, type: 'text', text: d.text, style: d.style || 'hook', dur: d.dur, ...(d.textOpts || {}) });
       if (d.freeze) events.push({ t, type: 'freeze', dur: d.freeze });
+      if (d.amb) events.push({ t, type: 'amb', name: d.amb, gain: d.gain, dur: d.dur });
       if (d.music) events.push({ t, type: 'music', track: d.music, gain: d.gain, dur: d.dur, fadeOut: d.fadeOut, fadeIn: d.fadeIn });
     }
     cursor = end;
   });
   const duration = Math.round((ep.tail ?? 0) * 30) / 30 + cursor;
+  for (const a of ep.amb || []) events.push({ t: a.at || 0, type: 'amb', name: a.name, gain: a.gain, dur: a.dur });
   for (const m of ep.music || []) events.push({ t: m.at || 0, type: 'music', track: m.track, gain: m.gain, dur: m.dur, fadeOut: m.fadeOut ?? 0.5 });
-  const tl = { id: ep.id, fps: ep.fps || 30, duration, set: ep.set, setOptions: ep.setOptions, cast: ep.cast, events, lines, meta: ep.meta || {}, beatTimes };
+  const tl = { id: ep.id, fps: ep.fps || 30, duration, set: ep.set, setOptions: ep.setOptions, cast: ep.cast, events, lines, meta: ep.meta || {}, beatTimes, post: ep.post ?? true };
   fs.writeFileSync(path.join(OUT, 'timeline.json'), JSON.stringify(tl));
   log(`línea de tiempo: ${duration.toFixed(2)} s · ${events.length} eventos · ${lines.length} frases`);
   return tl;

@@ -23,6 +23,7 @@ export interface Timeline {
   events: Ev[];
   lines: Line[];
   meta?: any;
+  post?: boolean | { ao?: boolean; dof?: boolean; bloom?: boolean };
 }
 
 const FRAMES: Record<string, { h: number; dy: number }> = {
@@ -398,12 +399,17 @@ export class Director {
       look.x += noise1(t * 35, 9) * 0.05 * fxShake;
     }
     const cam = this.stage.camera;
+    this.stage.focus = pos.distanceTo(look);
+    this.stage.dof = cur.shot?.dof ?? cur.dof ?? 1;
     cam.position.copy(pos);
     cam.up.set(Math.sin(roll), Math.cos(roll), 0);
     cam.lookAt(look);
     cam.updateProjectionMatrix();
     return { whip };
   }
+
+  /** Fotogramas por segundo de animación (12 = stop-motion "a doses"); 0 = fluido. */
+  stop = 0;
 
   /** Avanza la escena al instante real rt. */
   update(rt: number) {
@@ -420,8 +426,12 @@ export class Director {
         const st = this.charState(id, t, rt);
         const c = this.chars[id];
         c.apply(st);
-        c.body.rotation.x = (st as any).tilt || 0;
-        c.body.rotation.z = (st as any).roll || 0;
+        // "boiling" de stop-motion: cada pose sostenida tiene un temblor mínimo distinto
+        const bf = this.stop ? Math.floor(rt * this.stop) : 0;
+        const hb = (k: number) => (this.stop ? hash(bf * 7.31 + k + id.charCodeAt(0) * 3.1) - 0.5 : 0);
+        c.body.rotation.x = ((st as any).tilt || 0) + hb(1) * 0.012;
+        c.body.rotation.z = ((st as any).roll || 0) + hb(2) * 0.012;
+        c.body.position.x = hb(3) * 0.004;
       }
       cam = this.applyCamera(t, shake);
     }

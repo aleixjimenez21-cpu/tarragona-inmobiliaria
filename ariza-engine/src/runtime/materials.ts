@@ -28,31 +28,92 @@ function key(kind: string, color: string, extra = '') {
   return `${kind}:${color}:${extra}`;
 }
 
-/** Vinilo: plástico suave con barniz. Es la firma visual de los personajes. */
-export function vinyl(color: string, rough = 0.5): THREE.MeshPhysicalMaterial {
-  const k = key('vinyl', color, String(rough));
+// ── Estilo "stop-motion de plastilina" ─────────────────────────────────────
+// Textura de relieve procedural: grumos suaves + huellas de dedo + marcas de
+// espátula. Se usa como bumpMap en personajes, ropa y atrezo.
+let clayTex: THREE.Texture | null = null;
+export function clayBump(): THREE.Texture {
+  if (clayTex) return clayTex;
+  const N = 512;
+  const c = document.createElement('canvas');
+  c.width = c.height = N;
+  const g = c.getContext('2d')!;
+  let seed = 1234;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  // base gris + grumos (círculos difusos superpuestos, con continuidad en bordes)
+  g.fillStyle = '#808080';
+  g.fillRect(0, 0, N, N);
+  const blob = (x: number, y: number, r: number, a: number, light: boolean) => {
+    for (const dx of [-N, 0, N])
+      for (const dy of [-N, 0, N]) {
+        const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r);
+        const col = light ? '255,255,255' : '0,0,0';
+        gr.addColorStop(0, `rgba(${col},${a})`);
+        gr.addColorStop(1, `rgba(${col},0)`);
+        g.fillStyle = gr;
+        g.beginPath();
+        g.arc(x + dx, y + dy, r, 0, Math.PI * 2);
+        g.fill();
+      }
+  };
+  for (let i = 0; i < 260; i++) blob(rnd() * N, rnd() * N, 10 + rnd() * 50, 0.05 + rnd() * 0.08, rnd() > 0.5);
+  // huellas dactilares: arcos concéntricos finos
+  for (let i = 0; i < 9; i++) {
+    const x = rnd() * N, y = rnd() * N, rot = rnd() * Math.PI;
+    g.save();
+    g.translate(x, y);
+    g.rotate(rot);
+    g.scale(1, 0.7);
+    for (let k = 3; k < 26; k += 2.2) {
+      g.strokeStyle = `rgba(0,0,0,${0.10 * (1 - k / 30)})`;
+      g.lineWidth = 0.9;
+      g.beginPath();
+      g.arc(0, 0, k, Math.PI * (0.1 + rnd() * 0.2), Math.PI * (1.7 + rnd() * 0.2));
+      g.stroke();
+    }
+    g.restore();
+  }
+  // marcas de espátula/modelado
+  for (let i = 0; i < 40; i++) {
+    const x = rnd() * N, y = rnd() * N, l = 8 + rnd() * 30, a = rnd() * Math.PI;
+    g.strokeStyle = `rgba(${rnd() > 0.5 ? '0,0,0' : '255,255,255'},${0.08 + rnd() * 0.08})`;
+    g.lineWidth = 1 + rnd() * 2;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + rnd() * 6, y + Math.sin(a) * l * 0.5 + rnd() * 6, x + Math.cos(a) * l, y + Math.sin(a) * l);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(3, 2);
+  clayTex = t;
+  return t;
+}
+
+/** Plastilina (antes "vinilo"): mate, cálida, con relieve hecho a mano. Firma visual de los personajes. */
+export function vinyl(color: string, rough = 0.5): THREE.MeshStandardMaterial {
+  const k = key('clay', color, String(rough));
   if (!cache.has(k)) {
     cache.set(
       k,
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color,
-        roughness: rough,
+        roughness: Math.min(0.92, 0.55 + rough * 0.45),
         metalness: 0,
-        clearcoat: 0.35,
-        clearcoatRoughness: 0.45,
-        sheen: 0.25,
-        sheenRoughness: 0.6,
-        sheenColor: new THREE.Color('#ffffff'),
+        bumpMap: clayBump(),
+        bumpScale: 4,
+        envMapIntensity: 0.7,
       }),
     );
   }
-  return cache.get(k) as THREE.MeshPhysicalMaterial;
+  return cache.get(k) as THREE.MeshStandardMaterial;
 }
 
-/** Tela mate (ropa). */
+/** Tela de plastilina (ropa): más rugosa, más relieve. */
 export function cloth(color: string): THREE.MeshStandardMaterial {
   const k = key('cloth', color);
-  if (!cache.has(k)) cache.set(k, new THREE.MeshStandardMaterial({ color, roughness: 0.88, metalness: 0 }));
+  if (!cache.has(k))
+    cache.set(k, new THREE.MeshStandardMaterial({ color, roughness: 0.93, metalness: 0, bumpMap: clayBump(), bumpScale: 5, envMapIntensity: 0.6 }));
   return cache.get(k) as THREE.MeshStandardMaterial;
 }
 

@@ -1,0 +1,807 @@
+{
+ "id": "ep04-padre-hotel",
+ "series": "H",
+ "title": "Viajar con un padre carpintero de aluminio",
+ "fps": 30,
+ "set": "hotel",
+ "post": {
+  "ao": true,
+  "dof": true,
+  "bloom": false
+ },
+ "meta": {
+  "badge": {
+   "series": "Viajar con un padre ventanero",
+   "ep": "EP.01"
+  },
+  "stop": 12,
+  "reverbWet": 0.08
+ },
+ "score": {
+  "stop": 23,
+  "share": 24,
+  "retention": 18,
+  "original": 13,
+  "comments": 14,
+  "total": 92
+ },
+ "amb": [
+  {
+   "name": "waves",
+   "at": 0,
+   "gain": -27
+  }
+ ],
+ "cast": {
+  "marc": {
+   "pos": [
+    -1.9,
+    1.3
+   ],
+   "rotY": 160,
+   "emo": "happy"
+  },
+  "ramon": {
+   "pos": [
+    -2.35,
+    1.75
+   ],
+   "rotY": 150,
+   "emo": "neutral"
+  }
+ },
+ "thumbnail": {
+  "beat": "ojo",
+  "offset": 0.6,
+  "texts": [
+   {
+    "style": "hook",
+    "text": "VACACIONES CON UN PADRE CARPINTERO DE ALUMINIO",
+    "y": 470,
+    "size": 66
+   },
+   {
+    "style": "stamp",
+    "text": "VENTANAS: 2/10",
+    "y": 1380,
+    "size": 90
+   }
+  ]
+ },
+ "publish": {
+  "title": "Viajar con un padre carpintero de aluminio",
+  "hook": "Nos fuimos de vacaciones. Mi padre se trajo el taladro.",
+  "description": "Hotel con vistas al mar. Ramón solo vio la corredera. Capítulo 1 de 'Viajar con un padre ventanero'.",
+  "cta": "Etiqueta a quien viaja así 👇",
+  "hashtags": [
+   "#vacaciones",
+   "#hotel",
+   "#padres",
+   "#humor",
+   "#stopmotion"
+  ]
+ },
+ "beats": [
+  {
+   "id": "llegada",
+   "cam": {
+    "target": [
+     -0.2,
+     1.05,
+     -1.2
+    ],
+    "frame": "ws",
+    "angle": 6,
+    "pitch": 4,
+    "move": "push",
+    "amount": 0.35,
+    "fov": 38
+   },
+   "pre": 0.25,
+   "say": {
+    "who": "marc",
+    "text": "¡Papá, mira qué vistas!",
+    "ex": 0.75,
+    "emo": "happy"
+   },
+   "hold": 0.15,
+   "do": [
+    {
+     "who": "marc",
+     "move": [
+      0.3,
+      -0.95
+     ],
+     "dur": 1.1,
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "pose": "armsUp",
+     "at": 0.9
+    },
+    {
+     "who": "ramon",
+     "move": [
+      -0.9,
+      -2.05
+     ],
+     "dur": 1.5,
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "look": "window",
+     "at": 0
+    },
+    {
+     "sfx": "gull",
+     "gain": -20,
+     "at": 0.15
+    },
+    {
+     "text": "VIAJAR CON UN PADRE CARPINTERO DE ALUMINIO",
+     "style": "hook",
+     "dur": 1.95,
+     "textOpts": {
+      "size": 58
+     }
+    },
+    {
+     "set": "night",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "lamp",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "suitcase",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ojo",
+   "dur": 1.25,
+   "cam": {
+    "target": "ramon",
+    "frame": "cu",
+    "angle": 180,
+    "pitch": 0,
+    "move": "crash",
+    "amount": 0.3,
+    "dof": 1.4,
+    "fov": 40
+   },
+   "do": [
+    {
+     "who": "ramon",
+     "turn": 180,
+     "at": 0,
+     "dur": 0.05
+    },
+    {
+     "who": "ramon",
+     "emo": "suspicious",
+     "at": 0.05
+    },
+    {
+     "who": "ramon",
+     "look": [
+      -0.9,
+      1.45,
+      -2.7
+     ],
+     "at": 0
+    },
+    {
+     "sfx": "riser",
+     "len": 0.9,
+     "gain": -18,
+     "at": 0
+    },
+    {
+     "sfx": "hit",
+     "gain": -12,
+     "at": 0.02
+    },
+    {
+     "fx": "punch",
+     "dur": 0.3,
+     "at": 0.02
+    },
+    {
+     "text": "MODO INSPECCIÓN: ON",
+     "style": "label",
+     "dur": 1.2,
+     "at": 0.15,
+     "textOpts": {
+      "y": 1480
+     }
+    }
+   ]
+  },
+  {
+   "id": "inspecciona",
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": 160,
+    "pitch": 4,
+    "move": "truckL",
+    "amount": 0.3,
+    "fov": 42
+   },
+   "pre": 0.8,
+   "say": {
+    "who": "ramon",
+    "text": "Corredera de los noventa. Esta noche pasamos frío.",
+    "emo": "annoyed"
+   },
+   "hold": 0.2,
+   "do": [
+    {
+     "who": "ramon",
+     "gesture": "beat",
+     "dur": 0.6,
+     "at": 0.05
+    },
+    {
+     "sfx": "knock3",
+     "gain": -8,
+     "at": 0.08
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0.55,
+       0
+      ],
+      [
+       1.0,
+       0.18,
+       "inOut"
+      ]
+     ]
+    },
+    {
+     "sfx": "squeak",
+     "len": 0.5,
+     "gain": -14,
+     "at": 0.55
+    },
+    {
+     "who": "ramon",
+     "look": [
+      -0.9,
+      1.45,
+      -2.7
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "vacaciones",
+   "cam": {
+    "target": "marc",
+    "frame": "mcu",
+    "angle": -95,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.25,
+    "fov": 46,
+    "offset": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "say": {
+    "who": "marc",
+    "text": "Papá, que estamos de vacaciones.",
+    "emo": "annoyed"
+   },
+   "hold": 0.15,
+   "do": [
+    {
+     "who": "marc",
+     "pose": "handsHips",
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "look": "ramon",
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "turn": -138,
+     "dur": 0.3,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "nunca",
+   "cam": {
+    "target": "ramon",
+    "frame": "cu",
+    "angle": 10,
+    "pitch": 2,
+    "move": "push",
+    "amount": 0.45
+   },
+   "pre": 0.3,
+   "say": {
+    "who": "ramon",
+    "text": "Un carpintero nunca está de vacaciones.",
+    "ex": 0.7,
+    "emo": "determined"
+   },
+   "hold": 0.35,
+   "do": [
+    {
+     "who": "ramon",
+     "turn": 0,
+     "dur": 0.35,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0.2
+    },
+    {
+     "sfx": "whoosh",
+     "gain": -16,
+     "at": 0
+    },
+    {
+     "sfx": "hit",
+     "gain": -14,
+     "at": "L-0.05"
+    },
+    {
+     "fx": "punch",
+     "dur": 0.25,
+     "at": "L-0.05"
+    }
+   ]
+  },
+  {
+   "id": "tres",
+   "dur": 1.35,
+   "cam": {
+    "target": "bed",
+    "frame": "ws",
+    "angle": -20,
+    "pitch": 8
+   },
+   "do": [
+    {
+     "text": "3:00 AM",
+     "style": "title",
+     "dur": 1.3,
+     "at": 0.05
+    },
+    {
+     "set": "night",
+     "keys": [
+      [
+       -0.03,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "set": "suitcase",
+     "keys": [
+      [
+       -0.03,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "set": "lamp",
+     "keys": [
+      [
+       -0.03,
+       0
+      ],
+      [
+       0,
+       0.55
+      ]
+     ]
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       -0.03,
+       0.18
+      ],
+      [
+       0,
+       0.3
+      ]
+     ]
+    },
+    {
+     "who": "ramon",
+     "prop": "drill",
+     "on": true,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "turn": 180,
+     "dur": 0.05,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "amb": "night",
+     "gain": -24,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "taladro",
+   "cam": {
+    "target": "marc",
+    "frame": "ms",
+    "angle": -120,
+    "pitch": 6,
+    "move": "push",
+    "amount": 0.3,
+    "fov": 46
+   },
+   "pre": 0.75,
+   "say": {
+    "who": "marc",
+    "text": "¿Papá? ¿Eso es un taladro?",
+    "ex": 0.8,
+    "emo": "shocked"
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "marc",
+     "move": [
+      1.0,
+      0.55
+     ],
+     "dur": 0.01,
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "turn": -140,
+     "dur": 0.01,
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "pose": "sit",
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "offset": [
+      [
+       0,
+       [
+        0,
+        0.36,
+        0
+       ]
+      ]
+     ],
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "look": "ramon",
+     "at": 0.3
+    },
+    {
+     "sfx": "drill",
+     "gain": -9,
+     "at": 0.0
+    },
+    {
+     "who": "marc",
+     "gesture": "take",
+     "at": 0.35
+    }
+   ]
+  },
+  {
+   "id": "pillado",
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": 165,
+    "pitch": 6,
+    "move": "push",
+    "amount": 0.2,
+    "fov": 42
+   },
+   "dur": 1.3,
+   "do": [
+    {
+     "who": "ramon",
+     "gesture": "vibrate",
+     "dur": 0.8,
+     "at": 0
+    },
+    {
+     "sfx": "drill",
+     "gain": -10,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": [
+      -0.9,
+      1.45,
+      -2.7
+     ],
+     "at": 0
+    },
+    {
+     "text": "BRRRRRR",
+     "style": "sfx",
+     "dur": 0.9,
+     "at": 0.05,
+     "textOpts": {
+      "y": 760,
+      "size": 120
+     }
+    },
+    {
+     "who": "ramon",
+     "pose": "holdOut",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "maleta",
+   "cam": {
+    "target": "suitcase",
+    "frame": "cu",
+    "angle": 25,
+    "pitch": 40,
+    "move": "push",
+    "amount": 0.3,
+    "dof": 1.6
+   },
+   "say": {
+    "who": "marc",
+    "text": "¿Has traído ropa?",
+    "emo": "shocked"
+   },
+   "pre": 0.2,
+   "hold": 0.3,
+   "do": [
+    {
+     "sfx": "pop",
+     "gain": -16,
+     "at": 0.05
+    },
+    {
+     "text": "0 CAMISETAS · 3 SILICONAS",
+     "style": "label",
+     "dur": 1.5,
+     "at": 0.25
+    }
+   ]
+  },
+  {
+   "id": "importante",
+   "cam": {
+    "target": "ramon",
+    "frame": "cu",
+    "angle": 150,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.2,
+    "fov": 42
+   },
+   "say": {
+    "who": "ramon",
+    "text": "Lo importante, Marc.",
+    "ex": 0.45,
+    "emo": "proud"
+   },
+   "pre": 0.25,
+   "hold": 0.45,
+   "do": [
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "gesture": "nod",
+     "at": "L-0.2"
+    },
+    {
+     "who": "ramon",
+     "pose": "idle",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "resena",
+   "dur": 4.0,
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": 15,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.15,
+    "dof": 1.4
+   },
+   "do": [
+    {
+     "set": "night",
+     "keys": [
+      [
+       -0.03,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "lamp",
+     "keys": [
+      [
+       -0.03,
+       0.55
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       -0.03,
+       0.3
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "who": "ramon",
+     "prop": "drill",
+     "on": false,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "prop": "phone",
+     "on": true,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "pose": "phone",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "turn": 10,
+     "dur": 0.01,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "emo": "smug",
+     "at": 0
+    },
+    {
+     "amb": "waves",
+     "gain": -28,
+     "at": 0
+    },
+    {
+     "sfx": "gull",
+     "gain": -22,
+     "at": 0.1
+    },
+    {
+     "sfx": "type",
+     "gain": -16,
+     "at": 0.95
+    },
+    {
+     "sfx": "type",
+     "gain": -16,
+     "at": 2.0
+    },
+    {
+     "text": "Hotel precioso. Desayuno de 10.\nVentanas: 2/10. Ya se las he ajustado yo.",
+     "style": "review",
+     "dur": 4.0,
+     "at": 0,
+     "textOpts": {
+      "title": "Tu reseña del hotel",
+      "stars": 4,
+      "author": "Ramón · carpintero de aluminio desde 1977",
+      "y": 1000,
+      "typeDur": 2.0
+     }
+    },
+    {
+     "text": "ETIQUETA A QUIEN VIAJA ASÍ",
+     "style": "stamp",
+     "dur": 1.3,
+     "at": 2.8
+    },
+    {
+     "sfx": "hit",
+     "gain": -12,
+     "at": 2.8
+    }
+   ]
+  }
+ ]
+}

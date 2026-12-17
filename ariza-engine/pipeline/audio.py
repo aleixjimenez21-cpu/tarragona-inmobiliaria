@@ -29,6 +29,10 @@ def env_adsr(n, a=0.005, d=0.1, s=0.0, r=0.05):
 
 def lp(x, cutoff):
     """Filtro paso bajo de un polo (cutoff puede ser array)."""
+    if np.ndim(cutoff) == 0:
+        from scipy.signal import lfilter
+        a = np.exp(-2 * np.pi * float(cutoff) / SR)
+        return lfilter([1 - a], [1, -a], x)
     c = np.broadcast_to(np.asarray(cutoff, dtype=float), x.shape)
     a = np.exp(-2 * np.pi * c / SR)
     y = np.zeros_like(x)
@@ -300,6 +304,115 @@ def sfx_cricket():
     return norm(out, 0.25)
 
 
+def sfx_knock():
+    """Nudillo contra perfil de aluminio: golpe seco con resonancia metálica corta."""
+    d = 0.16
+    t = t_(d)
+    x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in [(820, 1.0, 45), (1390, 0.6, 60), (2270, 0.35, 80), (3650, 0.2, 110)])
+    click = noise(0.012) * np.exp(-np.arange(int(SR * 0.012)) / (SR * 0.002))
+    x[:len(click)] += click * 0.8
+    return norm(x, 0.8)
+
+
+def sfx_knock3():
+    out = np.zeros(int(SR * 0.62))
+    for i, (t0, g) in enumerate([(0, 1.0), (0.19, 0.85), (0.38, 0.95)]):
+        k = sfx_knock() * g
+        p = int(t0 * SR)
+        out[p:p + len(k)] += k
+    return norm(out, 0.85)
+
+
+def sfx_squeak(d=0.55):
+    """Hoja corredera vieja rozando: chirrido con vibrato y aspereza."""
+    t = t_(d)
+    f = 1500 + 700 * (t / d) + 120 * np.sin(2 * np.pi * 23 * t)
+    ph = np.cumsum(f) / SR
+    x = np.sin(2 * np.pi * ph) + 0.45 * np.sin(4 * np.pi * ph) + 0.2 * np.sin(6 * np.pi * ph)
+    am = (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 37 * t))) * env_adsr(len(t), 0.03, 0.1, 0.8, 0.12)
+    rough = lp(noise(d), 4000) * 0.25
+    return norm((x * am + rough * am) * 0.6, 0.7)
+
+
+def sfx_gull():
+    """Gaviotas lejanas (síntesis): llamadas descendentes."""
+    out = np.zeros(int(SR * 1.6))
+    for t0, f0 in [(0.0, 2100), (0.32, 2300), (0.62, 1950), (1.05, 2200)]:
+        d = 0.24
+        t = t_(d)
+        f = f0 * (1 - 0.35 * (t / d) ** 0.6)
+        ph = np.cumsum(f) / SR
+        x = (np.sin(2 * np.pi * ph) + 0.5 * np.sin(4 * np.pi * ph) + 0.3 * np.sin(6 * np.pi * ph)) * env_adsr(len(t), 0.02, 0.05, 0.7, 0.1)
+        p = int(t0 * SR)
+        out[p:p + len(x)] += x
+    return norm(lp(out, 5000), 0.5)
+
+
+def sfx_click():
+    x = noise(0.02) * np.exp(-np.arange(int(SR * 0.02)) / (SR * 0.003))
+    return norm(hp(x, 1500), 0.6)
+
+
+def sfx_type():
+    """Tecleo de móvil."""
+    out = np.zeros(int(SR * 1.2))
+    for i in range(9):
+        c = sfx_click() * (0.6 + 0.4 * rng.random())
+        p = int((i * 0.12 + rng.random() * 0.04) * SR)
+        out[p:p + len(c)] += c
+    return out * 0.7
+
+
+# ── Ambientes (estéreo, en bucle bajo los diálogos) ───────────────────────────
+def amb_waves(d):
+    """Olas suaves: ruido filtrado con oleaje lento, estéreo decorrelado."""
+    t = t_(d)
+    chans = []
+    for ph in (0.0, 1.7):
+        swell = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * t / 6.5 + ph)) ** 2
+        cut = 500 + 1400 * swell
+        x = lp(rng.uniform(-1, 1, len(t)), cut) * swell
+        chans.append(x)
+    st = np.stack(chans, 1)
+    return st / (np.max(np.abs(st)) + 1e-9) * 0.6
+
+
+def amb_room(d):
+    t = t_(d)
+    st = np.stack([lp(rng.uniform(-1, 1, len(t)), 300), lp(rng.uniform(-1, 1, len(t)), 300)], 1)
+    return st / (np.max(np.abs(st)) + 1e-9) * 0.3
+
+
+def amb_night(d):
+    base = amb_room(d) * 0.6
+    cr = np.zeros(len(base))
+    k = 0.0
+    while k < d - 0.6:
+        c = sfx_cricket()
+        p = int(k * SR)
+        e = min(len(cr), p + len(c))
+        cr[p:e] += c[: e - p] * 0.35
+        k += 0.9 + rng.random() * 0.8
+    base[:, 0] += cr
+    base[:, 1] += np.roll(cr, int(SR * 0.013))
+    return base
+
+
+AMB = {'waves': amb_waves, 'room': amb_room, 'night': amb_night}
+
+
+def room_reverb(x, wet=0.12, size=0.32):
+    """Reverb de habitación pequeña (IR sintética) para que las voces 'estén' en el set."""
+    from scipy.signal import fftconvolve
+    n = int(SR * size)
+    ir = rng.uniform(-1, 1, n) * np.exp(-np.arange(n) / (SR * size / 5))
+    ir = lp(ir, 3500)
+    ir[:int(SR * 0.008)] = 0
+    ir /= np.sqrt(np.sum(ir ** 2)) + 1e-9
+    y = fftconvolve(x, ir)[: len(x)]
+    return x + y * wet * 3
+
+
 def pluck(f, d=1.0, decay=0.996):
     """Karplus-Strong: cuerda pulsada sintética."""
     n = int(SR * d)
@@ -482,7 +595,7 @@ def main():
             if not fn:
                 print('  ! sfx desconocido', e['name'])
                 continue
-            x = fn(e['len']) if 'len' in e and e['name'] in ('whoosh', 'motor', 'rattle', 'wind', 'riser') else fn()
+            x = fn(e['len']) if 'len' in e and e['name'] in ('whoosh', 'motor', 'rattle', 'wind', 'riser', 'squeak') else fn()
             if e.get('pitch'):
                 r = 2 ** (e['pitch'] / 12)
                 x = np.interp(np.arange(0, len(x), r), np.arange(len(x)), x)
@@ -504,11 +617,28 @@ def main():
     duck = np.repeat(np.where(ve > 0.02, 0.45, 1.0), hop)[:n]
     k = int(SR * 0.12)
     duck = np.convolve(duck, np.ones(k) / k, mode='same')
-    mix = voice * 1.0 + fx * 0.9 + mus * duck
-    mix = np.tanh(mix * 0.9) / np.tanh(0.9)
+    if tl.get('meta', {}).get('reverb', True):
+        voice = room_reverb(voice, wet=tl.get('meta', {}).get('reverbWet', 0.1))
+    mono = voice * 1.0 + fx * 0.9 + mus * duck
+    amb = np.zeros((n, 2))
+    for e in tl['events']:
+        if e['type'] == 'amb' and e.get('name') in AMB:
+            d = min(e.get('dur', dur - e['t']), dur - e['t'])
+            a = AMB[e['name']](d + 0.01)
+            f = int(SR * min(0.4, d / 3))
+            a[:f] *= np.linspace(0, 1, f)[:, None]
+            a[-f:] *= np.linspace(1, 0, f)[:, None]
+            p = int(e['t'] * SR)
+            end = min(n, p + len(a))
+            amb[p:end] += a[: end - p] * 10 ** (e.get('gain', -24) / 20)
+    # el ambiente también se aparta un poco cuando hay voz
+    mix = np.stack([mono, mono], 1) + amb * duck[:, None]
+    peak = np.max(np.abs(mix)) + 1e-9
+    if peak > 0.98:
+        mix = mix / peak * 0.98
     tmp = out + '.pre.wav'
     with wave.open(tmp, 'w') as w:
-        w.setnchannels(1)
+        w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
