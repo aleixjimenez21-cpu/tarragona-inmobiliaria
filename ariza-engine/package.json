@@ -1,0 +1,22 @@
+{
+  "name": "ariza-engine",
+  "version": "1.0.0",
+  "description": "Ariza Viral Engine: motor de producción de vídeos verticales 3D para Grupo J. Ariza",
+  "scripts": {
+    "setup": "bash pipeline/setup.sh",
+    "build": "node pipeline/build.mjs",
+    "produce": "node pipeline/produce.mjs",
+    "ideas": "python3 editorial/ideas.py",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

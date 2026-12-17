@@ -1,0 +1,919 @@
+{
+ "id": "ep02-persiana-inteligente",
+ "series": "E",
+ "title": "La persiana inteligente",
+ "fps": 30,
+ "set": "piso",
+ "setOptions": {
+  "oldWindow": true
+ },
+ "meta": {
+  "badge": {
+   "series": "Padre vs. Hijo",
+   "ep": "EP.01"
+  }
+ },
+ "score": {
+  "stop": 22,
+  "share": 23,
+  "retention": 18,
+  "original": 13,
+  "comments": 14,
+  "total": 90
+ },
+ "music": [
+  {
+   "track": "bouncy",
+   "at": 0,
+   "gain": -21,
+   "dur": 13.6
+  }
+ ],
+ "cast": {
+  "ramon": {
+   "pos": [
+    0.82,
+    -2.42
+   ],
+   "rotY": -28,
+   "pose": "reachUp"
+  },
+  "marc": {
+   "pos": [
+    2.3,
+    -1.0
+   ],
+   "rotY": -60,
+   "props": [
+    "phone"
+   ]
+  }
+ },
+ "thumbnail": {
+  "beat": "lift",
+  "offset": 1.35,
+  "texts": [
+   {
+    "style": "hook",
+    "text": "SU HIJO LE PUSO MOTOR A LA PERSIANA",
+    "y": 430,
+    "size": 70
+   },
+   {
+    "style": "stamp",
+    "text": "1977 VS 2026",
+    "y": 1350,
+    "size": 84
+   }
+  ]
+ },
+ "publish": {
+  "title": "Mi hijo le puso motor a la persiana de 1977",
+  "hook": "Le pusimos motor a la persiana de mi padre. No salió como esperábamos.",
+  "description": "Ramón lleva 40 años tirando de la cinta. Marc quiere controlarlo todo con la voz. Y entonces se fue la luz.",
+  "cta": "¿Equipo CINTA o equipo MOTOR? Te leemos 👇",
+  "hashtags": [
+   "#persianas",
+   "#domotica",
+   "#apagon"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "cam": {
+    "target": "ramon",
+    "frame": "ms",
+    "angle": 24,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.3,
+    "offset": [
+     -0.35,
+     0.3,
+     0
+    ]
+   },
+   "say": {
+    "who": "marc",
+    "text": "Papá, ¿todavía tiras de la cinta?",
+    "emo": "smug"
+   },
+   "pre": 0.35,
+   "do": [
+    {
+     "who": "ramon",
+     "emo": "determined"
+    },
+    {
+     "who": "ramon",
+     "gesture": "pullStrap",
+     "dur": 2.1
+    },
+    {
+     "set": "ventana.persiana",
+     "keys": [
+      [
+       0,
+       0.78
+      ],
+      [
+       0.35,
+       0.72,
+       "out"
+      ],
+      [
+       0.7,
+       0.65,
+       "out"
+      ],
+      [
+       1.05,
+       0.58,
+       "out"
+      ],
+      [
+       1.4,
+       0.52,
+       "out"
+      ],
+      [
+       1.75,
+       0.46,
+       "out"
+      ],
+      [
+       2.1,
+       0.42,
+       "out"
+      ]
+     ]
+    },
+    {
+     "set": "sun",
+     "keys": [
+      [
+       0,
+       0.25
+      ],
+      [
+       2.1,
+       0.55
+      ]
+     ]
+    },
+    {
+     "sfx": "rattle",
+     "gain": -14,
+     "len": 2.0
+    },
+    {
+     "text": "EQUIPO CINTA VS. EQUIPO MOTOR",
+     "style": "hook",
+     "dur": 2.6,
+     "textOpts": {
+      "y": 340
+     }
+    },
+    {
+     "who": "marc",
+     "move": [
+      1.75,
+      -1.65
+     ],
+     "dur": 1.4,
+     "at": 0.2,
+     "endRot": -75
+    },
+    {
+     "who": "ramon",
+     "turn": 35,
+     "dur": 0.45,
+     "at": "L-0.1"
+    },
+    {
+     "who": "ramon",
+     "pose": "idle",
+     "at": "L-0.1",
+     "blend": 0.4
+    },
+    {
+     "who": "ramon",
+     "look": "marc",
+     "at": "L"
+    }
+   ]
+  },
+  {
+   "id": "pride",
+   "cam": {
+    "target": "ramon",
+    "frame": "cu",
+    "angle": 5,
+    "pitch": 2,
+    "move": "push",
+    "amount": 0.4
+   },
+   "say": {
+    "who": "ramon",
+    "text": "Cuarenta años sin fallar. Como yo.",
+    "emo": "proud"
+   },
+   "do": [
+    {
+     "who": "ramon",
+     "pose": "idle",
+     "blend": 0.35
+    },
+    {
+     "who": "ramon",
+     "pose": "pointSelf",
+     "at": "S+1.2",
+     "dur": 1.0
+    },
+    {
+     "text": "PERSIANA DE 1977",
+     "style": "label",
+     "at": 0.3,
+     "dur": 1.8,
+     "textOpts": {
+      "anchor": "strap",
+      "dx": -120,
+      "dy": -330
+     }
+    }
+   ]
+  },
+  {
+   "id": "motor",
+   "cam": {
+    "target": "marc",
+    "frame": "mcu",
+    "angle": -30,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.5
+   },
+   "say": {
+    "who": "marc",
+    "text": "Ya le he puesto motor. Mira.",
+    "emo": "smug"
+   },
+   "do": [
+    {
+     "who": "marc",
+     "look": "ramon"
+    },
+    {
+     "who": "marc",
+     "pose": "phone",
+     "at": "S+1.0"
+    },
+    {
+     "who": "marc",
+     "look": "camera",
+     "at": "S+1.1"
+    },
+    {
+     "who": "ramon",
+     "emo": "suspicious"
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "cam": {
+    "target": [
+     "ramon",
+     "marc"
+    ],
+    "frame": "ms",
+    "angle": -12,
+    "pitch": 4,
+    "move": "push",
+    "amount": 0.2
+   },
+   "say": [
+    {
+     "who": "marc",
+     "text": "Persiana, baja.",
+     "emo": "proud"
+    },
+    {
+     "who": "asistente",
+     "text": "Bajando persiana.",
+     "gap": 0.35,
+     "sub": true
+    }
+   ],
+   "do": [
+    {
+     "who": "marc",
+     "pose": "phoneUp"
+    },
+    {
+     "sfx": "beep",
+     "at": "L0+0.1",
+     "gain": -8
+    },
+    {
+     "who": "ramon",
+     "pose": "reachUp",
+     "at": 0.2
+    },
+    {
+     "who": "ramon",
+     "turn": -28,
+     "dur": 0.35,
+     "at": 0.15
+    },
+    {
+     "who": "ramon",
+     "look": null,
+     "at": 0.15
+    }
+   ],
+   "hold": 0.05
+  },
+  {
+   "id": "lift",
+   "dur": 2.4,
+   "cams": [
+    {
+     "at": 0,
+     "target": "ramon",
+     "frame": "ms",
+     "angle": 22,
+     "pitch": 0,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      -0.45,
+      0.5,
+      0
+     ]
+    },
+    {
+     "at": 1.55,
+     "target": "ramon",
+     "frame": "mws",
+     "angle": 5,
+     "pitch": 8,
+     "move": "crash",
+     "amount": 0.4,
+     "offset": [
+      -0.2,
+      -0.35,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "sfx": "motor",
+     "gain": -9,
+     "len": 1.6
+    },
+    {
+     "set": "ventana.persiana",
+     "keys": [
+      [
+       0,
+       0.42
+      ],
+      [
+       1.5,
+       1.0,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "set": "sun",
+     "keys": [
+      [
+       0,
+       0.55
+      ],
+      [
+       1.5,
+       0.05
+      ]
+     ]
+    },
+    {
+     "set": "ventana.strap",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1.5,
+       0.45,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "who": "ramon",
+     "emo": "panic",
+     "at": 0.25
+    },
+    {
+     "who": "ramon",
+     "pose": "hang",
+     "at": 0.2
+    },
+    {
+     "who": "ramon",
+     "offset": [
+      [
+       0,
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       0.25,
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       1.5,
+       [
+        0,
+        0.82,
+        0
+       ],
+       "inOut"
+      ],
+      [
+       1.62,
+       [
+        0,
+        0.82,
+        0
+       ]
+      ],
+      [
+       1.85,
+       [
+        0,
+        -0.36,
+        0
+       ],
+       "in"
+      ]
+     ]
+    },
+    {
+     "who": "ramon",
+     "gesture": "vibrate",
+     "at": 0.3,
+     "dur": 1.2,
+     "amount": 0.4
+    },
+    {
+     "sfx": "gasp",
+     "at": 0.4,
+     "gain": -10
+    },
+    {
+     "sfx": "thud",
+     "at": 1.85,
+     "gain": -2
+    },
+    {
+     "fx": "shake",
+     "at": 1.85,
+     "dur": 0.35,
+     "amount": 1.2
+    },
+    {
+     "fx": "impact",
+     "at": 1.85,
+     "dur": 0.3
+    },
+    {
+     "text": "¡PLOF!",
+     "style": "sfx",
+     "at": 1.85,
+     "dur": 0.55,
+     "textOpts": {
+      "y": 1150,
+      "color": "#FF5A1F"
+     }
+    },
+    {
+     "who": "ramon",
+     "pose": "sitFloor",
+     "at": 1.85,
+     "blend": 0.08
+    },
+    {
+     "who": "ramon",
+     "gesture": "take",
+     "at": 1.85,
+     "dur": 0.4
+    },
+    {
+     "who": "marc",
+     "emo": "shocked",
+     "at": 0.6
+    },
+    {
+     "who": "marc",
+     "gesture": "take",
+     "at": 1.9,
+     "dur": 0.5
+    },
+    {
+     "who": "ramon",
+     "turn": 15,
+     "at": 1.85,
+     "dur": 0.15
+    },
+    {
+     "who": "ramon",
+     "look": "marc",
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "id": "luz",
+   "cam": {
+    "target": "ramon",
+    "frame": "cu",
+    "angle": 15,
+    "pitch": -8,
+    "move": "push",
+    "amount": 0.4,
+    "offset": [
+     0,
+     -0.36,
+     0
+    ]
+   },
+   "say": {
+    "who": "ramon",
+    "text": "¿Y si se va la luz, listillo?",
+    "emo": "angry"
+   },
+   "do": [
+    {
+     "who": "ramon",
+     "look": "marc"
+    },
+    {
+     "who": "ramon",
+     "gesture": "wag",
+     "at": "S+0.4",
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "id": "apagon",
+   "cam": {
+    "target": "marc",
+    "frame": "mcu",
+    "angle": -30,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.35
+   },
+   "say": {
+    "who": "marc",
+    "text": "Imposible. Persiana, sube.",
+    "emo": "smug"
+   },
+   "do": [
+    {
+     "who": "marc",
+     "pose": "phoneUp"
+    },
+    {
+     "set": "lights",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       "L-0.35",
+       1
+      ],
+      [
+       "L-0.25",
+       0.05,
+       "step"
+      ]
+     ]
+    },
+    {
+     "sfx": "powerdown",
+     "at": "L-0.25",
+     "gain": -4
+    },
+    {
+     "who": "marc",
+     "emo": "blank",
+     "at": "L-0.1"
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "id": "silencio",
+   "dur": 1.5,
+   "cam": {
+    "target": [
+     "ramon",
+     "marc"
+    ],
+    "frame": "ms",
+    "angle": 4,
+    "pitch": 4,
+    "move": "static",
+    "offset": [
+     0,
+     -0.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "sfx": "cricket",
+     "at": 0.15,
+     "gain": -8
+    },
+    {
+     "text": "(SILENCIO INCÓMODO)",
+     "style": "caption",
+     "at": 0.2,
+     "dur": 1.2,
+     "textOpts": {
+      "y": 1240
+     }
+    },
+    {
+     "who": "marc",
+     "look": "ramon",
+     "at": 0.5
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0.6
+    },
+    {
+     "who": "ramon",
+     "emo": "smug",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "telodije",
+   "say": {
+    "who": "ramon",
+    "text": "Te lo dije.",
+    "emo": "smug"
+   },
+   "do": [
+    {
+     "who": "ramon",
+     "offset": [
+      [
+       0,
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       0.35,
+       [
+        0,
+        0.36,
+        0
+       ],
+       "backOut"
+      ]
+     ],
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "pose": "idle",
+     "at": 0,
+     "blend": 0.3
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0.1
+    },
+    {
+     "who": "ramon",
+     "turn": -28,
+     "at": "L",
+     "dur": 0.3
+    },
+    {
+     "who": "ramon",
+     "look": null,
+     "at": "L"
+    },
+    {
+     "who": "ramon",
+     "pose": "reachUp",
+     "at": "L+0.05"
+    },
+    {
+     "who": "ramon",
+     "gesture": "pullStrap",
+     "at": "L+0.15",
+     "dur": 1.4
+    },
+    {
+     "set": "ventana.persiana",
+     "keys": [
+      [
+       "L+0.15",
+       1.0
+      ],
+      [
+       "L+0.5",
+       0.85,
+       "out"
+      ],
+      [
+       "L+0.85",
+       0.7,
+       "out"
+      ],
+      [
+       "L+1.2",
+       0.55,
+       "out"
+      ],
+      [
+       "L+1.55",
+       0.45,
+       "out"
+      ]
+     ]
+    },
+    {
+     "set": "ventana.strap",
+     "keys": [
+      [
+       "L+0.1",
+       0.45
+      ],
+      [
+       "L+1.5",
+       1.0
+      ]
+     ]
+    },
+    {
+     "set": "sun",
+     "keys": [
+      [
+       "L+0.15",
+       0.05
+      ],
+      [
+       "L+1.55",
+       0.9
+      ]
+     ]
+    },
+    {
+     "sfx": "rattle",
+     "at": "L+0.15",
+     "gain": -12,
+     "len": 1.4
+    },
+    {
+     "music": "bouncy",
+     "at": "L+0.2",
+     "gain": -20,
+     "dur": 4.5,
+     "fadeIn": 0.3
+    }
+   ],
+   "hold": 1.6,
+   "cams": [
+    {
+     "at": 0,
+     "target": "ramon",
+     "frame": "mcu",
+     "angle": 10,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.3,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    },
+    {
+     "at": "L",
+     "target": "ramon",
+     "frame": "ms",
+     "angle": 24,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.25,
+     "offset": [
+      -0.35,
+      0.3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poll",
+   "dur": 2.6,
+   "cam": {
+    "target": [
+     "ramon",
+     "marc"
+    ],
+    "frame": "ms",
+    "angle": 4,
+    "pitch": 5,
+    "move": "pull",
+    "amount": 0.35,
+    "offset": [
+     0,
+     0.55,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ramon",
+     "turn": -20,
+     "at": 0,
+     "dur": 0.35
+    },
+    {
+     "who": "ramon",
+     "pose": "hero",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "emo": "proud"
+    },
+    {
+     "who": "marc",
+     "emo": "sad"
+    },
+    {
+     "who": "marc",
+     "gesture": "sigh",
+     "dur": 1.2,
+     "at": 0.2
+    },
+    {
+     "sfx": "logo",
+     "at": 0.05,
+     "gain": -6
+    },
+    {
+     "text": "¿Y TÚ DE QUIÉN ERES?",
+     "style": "poll",
+     "dur": 2.6,
+     "textOpts": {
+      "options": [
+       "CINTA",
+       "MOTOR"
+      ],
+      "y": 360
+     }
+    },
+    {
+     "who": "ramon",
+     "pose": "reachUp",
+     "at": 2.15,
+     "blend": 0.4
+    }
+   ]
+  }
+ ]
+}

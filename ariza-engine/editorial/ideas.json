@@ -1,0 +1,1617 @@
+{
+ "rubrica": "stop 25 · share 25 · retención 20 · originalidad 15 · comentarios 15 (umbral 80)",
+ "ideas": [
+  {
+   "id": 1,
+   "series": "A",
+   "category": "humor",
+   "title": "La persiana que no sube",
+   "premise": "Toni arregla la cinta rota de la persiana con cinta americana, un cordón de zapatilla y la correa del perro. La persiana sube como un cohete… con Toni colgado.",
+   "score": {
+    "stop": 23,
+    "share": 23,
+    "retention": 18,
+    "original": 13,
+    "comments": 12,
+    "total": 89
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 2,
+   "series": "A",
+   "category": "humor",
+   "title": "Goteras con paraguas",
+   "premise": "Toni \"sella\" una gotera abriendo un paraguas pegado al techo. Llueve dentro del paraguas.",
+   "score": {
+    "stop": 20,
+    "share": 19,
+    "retention": 16,
+    "original": 12,
+    "comments": 11,
+    "total": 78
+   },
+   "product": null
+  },
+  {
+   "id": 3,
+   "series": "A",
+   "category": "humor",
+   "title": "Aislamiento con cartones de huevos",
+   "premise": "Toni insonoriza la ventana del vecino ruidoso con hueveras. Fermín ahora oye mejor.",
+   "score": {
+    "stop": 21,
+    "share": 20,
+    "retention": 16,
+    "original": 13,
+    "comments": 12,
+    "total": 82
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 4,
+   "series": "A",
+   "category": "humor",
+   "title": "El silicón universal",
+   "premise": "Toni lo arregla todo con silicona: grifo, ventana, puerta… y acaba pegado al marco.",
+   "score": {
+    "stop": 21,
+    "share": 21,
+    "retention": 17,
+    "original": 11,
+    "comments": 11,
+    "total": 81
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 5,
+   "series": "A",
+   "category": "humor",
+   "title": "Mosquitera de tul de boda",
+   "premise": "Toni cose una mosquitera con el velo de novia de su suegra. Los mosquitos entran a la boda.",
+   "score": {
+    "stop": 19,
+    "share": 21,
+    "retention": 16,
+    "original": 14,
+    "comments": 12,
+    "total": 82
+   },
+   "product": "mosquiteras"
+  },
+  {
+   "id": 6,
+   "series": "A",
+   "category": "humor",
+   "title": "Corredera que no corre",
+   "premise": "Toni engrasa la ventana corredera con aceite de oliva virgen extra. Ahora huele a tostada y sigue sin correr.",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 16,
+    "original": 13,
+    "comments": 13,
+    "total": 82
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 7,
+   "series": "A",
+   "category": "humor",
+   "title": "Toldo con sábanas",
+   "premise": "Toni monta un toldo con dos sábanas y palos de escoba. El poniente lo convierte en parapente.",
+   "score": {
+    "stop": 22,
+    "share": 21,
+    "retention": 18,
+    "original": 13,
+    "comments": 11,
+    "total": 85
+   },
+   "product": "toldos"
+  },
+  {
+   "id": 8,
+   "series": "A",
+   "category": "humor",
+   "title": "Cerradura de clip",
+   "premise": "Toni abre la puerta con un clip en 2 segundos… era la puerta del vecino.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 17,
+    "original": 11,
+    "comments": 13,
+    "total": 84
+   },
+   "product": null
+  },
+  {
+   "id": 9,
+   "series": "A",
+   "category": "humor",
+   "title": "Doble acristalamiento casero",
+   "premise": "Toni pega dos ventanas viejas una encima de otra: \"doble acristalamiento, cuñao\".",
+   "score": {
+    "stop": 22,
+    "share": 22,
+    "retention": 16,
+    "original": 14,
+    "comments": 14,
+    "total": 88
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 10,
+   "series": "A",
+   "category": "humor",
+   "title": "La puerta que roza",
+   "premise": "Toni lija la puerta que roza… hasta que pasa el gato por debajo.",
+   "score": {
+    "stop": 20,
+    "share": 21,
+    "retention": 17,
+    "original": 12,
+    "comments": 11,
+    "total": 81
+   },
+   "product": null
+  },
+  {
+   "id": 11,
+   "series": "A",
+   "category": "humor",
+   "title": "El tutorial de 3 minutos",
+   "premise": "Toni ve un vídeo de 3 minutos a velocidad x2 y se declara instalador oficial.",
+   "score": {
+    "stop": 19,
+    "share": 20,
+    "retention": 15,
+    "original": 12,
+    "comments": 13,
+    "total": 79
+   },
+   "product": null
+  },
+  {
+   "id": 12,
+   "series": "A",
+   "category": "humor",
+   "title": "Ventilación cruzada extrema",
+   "premise": "Toni quita todas las ventanas para que \"corra el aire\". Se vuela el gotelé.",
+   "score": {
+    "stop": 21,
+    "share": 20,
+    "retention": 16,
+    "original": 14,
+    "comments": 12,
+    "total": 83
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 13,
+   "series": "A",
+   "category": "humor",
+   "title": "Termostato hackeado",
+   "premise": "Toni pone un cubito de hielo en el termostato para engañar a la calefacción.",
+   "score": {
+    "stop": 20,
+    "share": 19,
+    "retention": 15,
+    "original": 13,
+    "comments": 12,
+    "total": 79
+   },
+   "product": null
+  },
+  {
+   "id": 14,
+   "series": "A",
+   "category": "humor",
+   "title": "El presupuesto del primo",
+   "premise": "Toni trae a \"su primo, que es muy apañao\". El primo es Toni con bigote postizo.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 14,
+    "comments": 13,
+    "total": 89
+   },
+   "product": null
+  },
+  {
+   "id": 15,
+   "series": "B",
+   "category": "polemica",
+   "title": "Persianas: España vs. el mundo",
+   "premise": "En medio mundo no hay persianas. Fermín intenta dormir la siesta en una casa nórdica a las 4 de la tarde.",
+   "score": {
+    "stop": 22,
+    "share": 22,
+    "retention": 17,
+    "original": 13,
+    "comments": 15,
+    "total": 89
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 16,
+   "series": "B",
+   "category": "polemica",
+   "title": "Por qué en España no hay mosquiteras… o sí",
+   "premise": "Comparativa exagerada de cómo cada país pelea con los mosquitos.",
+   "score": {
+    "stop": 19,
+    "share": 19,
+    "retention": 16,
+    "original": 12,
+    "comments": 14,
+    "total": 80
+   },
+   "product": "mosquiteras"
+  },
+  {
+   "id": 17,
+   "series": "B",
+   "category": "polemica",
+   "title": "Ventana abatible vs. corredera",
+   "premise": "El duelo eterno: oscilobatiente alemana contra corredera mediterránea, como combate de boxeo.",
+   "score": {
+    "stop": 21,
+    "share": 20,
+    "retention": 17,
+    "original": 13,
+    "comments": 15,
+    "total": 86
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 18,
+   "series": "B",
+   "category": "polemica",
+   "title": "El gotelé",
+   "premise": "Un arquitecto extranjero descubre el gotelé y entra en shock.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 14,
+    "comments": 15,
+    "total": 91
+   },
+   "product": null
+  },
+  {
+   "id": 19,
+   "series": "B",
+   "category": "polemica",
+   "title": "Tender en el patio de luces",
+   "premise": "En otros países tienen secadora. En España, el patio de luces es una pasarela de calzoncillos.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 13,
+    "comments": 14,
+    "total": 89
+   },
+   "product": null
+  },
+  {
+   "id": 20,
+   "series": "B",
+   "category": "polemica",
+   "title": "Los pisos sin armarios empotrados",
+   "premise": "Comparativa de dónde guarda la ropa un español, un japonés y un sueco.",
+   "score": {
+    "stop": 17,
+    "share": 18,
+    "retention": 15,
+    "original": 12,
+    "comments": 12,
+    "total": 74
+   },
+   "product": null
+  },
+  {
+   "id": 21,
+   "series": "B",
+   "category": "polemica",
+   "title": "El balcón",
+   "premise": "Para qué usa cada país el balcón. España: para mirar al vecino y aplaudir.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 17,
+    "original": 13,
+    "comments": 14,
+    "total": 87
+   },
+   "product": "barandillas"
+  },
+  {
+   "id": 22,
+   "series": "B",
+   "category": "polemica",
+   "title": "La hora de la cena",
+   "premise": "Ventanas iluminadas a las 18:00 en Alemania vs. a las 22:30 en España.",
+   "score": {
+    "stop": 20,
+    "share": 21,
+    "retention": 16,
+    "original": 13,
+    "comments": 14,
+    "total": 84
+   },
+   "product": null
+  },
+  {
+   "id": 23,
+   "series": "B",
+   "category": "polemica",
+   "title": "Casas de madera vs. ladrillo",
+   "premise": "\"Los tres cerditos\" versión Tarragona: el lobo no puede con el ladrillo y el aluminio.",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 17,
+    "original": 14,
+    "comments": 13,
+    "total": 84
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 24,
+   "series": "B",
+   "category": "polemica",
+   "title": "Calefacción central vs. brasero",
+   "premise": "Abuela española vs. termostato nórdico.",
+   "score": {
+    "stop": 19,
+    "share": 21,
+    "retention": 16,
+    "original": 13,
+    "comments": 14,
+    "total": 83
+   },
+   "product": null
+  },
+  {
+   "id": 25,
+   "series": "C",
+   "category": "humor",
+   "title": "El vecino que se entera antes que tu madre",
+   "premise": "Cambias las ventanas y Fermín ya sabe el precio, la marca y que pagaste en dos plazos.",
+   "score": {
+    "stop": 23,
+    "share": 24,
+    "retention": 17,
+    "original": 13,
+    "comments": 14,
+    "total": 91
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 26,
+   "series": "C",
+   "category": "humor",
+   "title": "La junta de vecinos",
+   "premise": "Votación de la fachada: 14 vecinos, 15 opiniones y Fermín con un PowerPoint.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 18,
+    "original": 13,
+    "comments": 15,
+    "total": 91
+   },
+   "product": null
+  },
+  {
+   "id": 27,
+   "series": "C",
+   "category": "humor",
+   "title": "La obra del vecino a las 8:00",
+   "premise": "El taladro del domingo por la mañana tratado como película de terror.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 12,
+    "comments": 14,
+    "total": 88
+   },
+   "product": null
+  },
+  {
+   "id": 28,
+   "series": "C",
+   "category": "humor",
+   "title": "Las persianas a medio bajar",
+   "premise": "Código secreto español: cada altura de persiana significa algo.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 15,
+    "comments": 15,
+    "total": 92
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 29,
+   "series": "C",
+   "category": "humor",
+   "title": "El \"ya que estás\"",
+   "premise": "Llamas para cambiar una ventana y acabas reformando la cocina, el baño y el trastero.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 17,
+    "original": 13,
+    "comments": 13,
+    "total": 86
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 30,
+   "series": "C",
+   "category": "humor",
+   "title": "Agosto: el piso cerrado",
+   "premise": "Persianas bajadas, plantas en la bañera y la vecina regando por turnos.",
+   "score": {
+    "stop": 20,
+    "share": 21,
+    "retention": 16,
+    "original": 13,
+    "comments": 13,
+    "total": 83
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 31,
+   "series": "C",
+   "category": "humor",
+   "title": "El portero automático",
+   "premise": "Cinco minutos gritando \"¿QUIÉN?\" a un telefonillo de 1985.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 16,
+    "original": 12,
+    "comments": 12,
+    "total": 83
+   },
+   "product": null
+  },
+  {
+   "id": 32,
+   "series": "C",
+   "category": "humor",
+   "title": "Mi madre y el abrillantador",
+   "premise": "Madre española limpiando cristales hasta que desaparecen… literalmente.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 16,
+    "original": 14,
+    "comments": 12,
+    "total": 85
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 33,
+   "series": "C",
+   "category": "humor",
+   "title": "El trastero",
+   "premise": "Arqueología en el trastero: aparece la ventana original de 1977.",
+   "score": {
+    "stop": 18,
+    "share": 19,
+    "retention": 16,
+    "original": 13,
+    "comments": 11,
+    "total": 77
+   },
+   "product": null
+  },
+  {
+   "id": 34,
+   "series": "C",
+   "category": "humor",
+   "title": "Comprar piso en Tarragona",
+   "premise": "Begoña visita un piso: \"¿Y esto de aquí?\" \"La ventana. Original. Del año de Naranjito\".",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 17,
+    "original": 13,
+    "comments": 13,
+    "total": 83
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 35,
+   "series": "C",
+   "category": "humor",
+   "title": "El aire acondicionado de la discordia",
+   "premise": "Toda la familia peleando por el mando a 23 o 24 grados.",
+   "score": {
+    "stop": 22,
+    "share": 24,
+    "retention": 17,
+    "original": 12,
+    "comments": 15,
+    "total": 90
+   },
+   "product": null
+  },
+  {
+   "id": 36,
+   "series": "C",
+   "category": "humor",
+   "title": "El portal en verano",
+   "premise": "El único sitio fresco del edificio: todos los vecinos ahí sentados.",
+   "score": {
+    "stop": 19,
+    "share": 20,
+    "retention": 15,
+    "original": 13,
+    "comments": 12,
+    "total": 79
+   },
+   "product": null
+  },
+  {
+   "id": 37,
+   "series": "C",
+   "category": "humor",
+   "title": "La campana extractora",
+   "premise": "Nadie la enciende, todos huelen las lentejas del 4º.",
+   "score": {
+    "stop": 19,
+    "share": 21,
+    "retention": 15,
+    "original": 13,
+    "comments": 13,
+    "total": 81
+   },
+   "product": null
+  },
+  {
+   "id": 38,
+   "series": "C",
+   "category": "humor",
+   "title": "Las llaves en la cerradura",
+   "premise": "El clásico: te dejas las llaves puestas por dentro.",
+   "score": {
+    "stop": 20,
+    "share": 21,
+    "retention": 16,
+    "original": 11,
+    "comments": 12,
+    "total": 80
+   },
+   "product": null
+  },
+  {
+   "id": 39,
+   "series": "C",
+   "category": "humor",
+   "title": "El buzón lleno de publicidad",
+   "premise": "Fermín clasifica la publicidad del edificio como un funcionario.",
+   "score": {
+    "stop": 17,
+    "share": 18,
+    "retention": 15,
+    "original": 13,
+    "comments": 11,
+    "total": 74
+   },
+   "product": null
+  },
+  {
+   "id": 40,
+   "series": "C",
+   "category": "humor",
+   "title": "El ruido del vecino de arriba",
+   "premise": "¿Qué hace el del 5º a las 2 de la mañana? Teorías animadas.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 18,
+    "original": 14,
+    "comments": 15,
+    "total": 90
+   },
+   "product": null
+  },
+  {
+   "id": 41,
+   "series": "D",
+   "category": "precios",
+   "title": "¿Cuánto cuesta cambiar todas las ventanas de un piso?",
+   "premise": "Rangos reales por m², materiales y variables (rotura de puente térmico, vidrio, persiana). Datos verificados antes de publicar.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 18,
+    "original": 11,
+    "comments": 15,
+    "total": 87
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 42,
+   "series": "D",
+   "category": "precios",
+   "title": "¿Cuánto cuesta motorizar una persiana?",
+   "premise": "Motor, instalación y si conviene domótica. Ramón y Marc pujan como en una subasta.",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 17,
+    "original": 12,
+    "comments": 14,
+    "total": 83
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 43,
+   "series": "D",
+   "category": "precios",
+   "title": "¿Cuánto pierdes por una ventana vieja?",
+   "premise": "Visualización del calor escapando como billetes volando por la ventana (con datos verificados).",
+   "score": {
+    "stop": 23,
+    "share": 22,
+    "retention": 18,
+    "original": 13,
+    "comments": 14,
+    "total": 90
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 44,
+   "series": "D",
+   "category": "precios",
+   "title": "El presupuesto más caro de la historia",
+   "premise": "Begoña pide máxima calidad, mínimo precio y para mañana: el presupuesto se calcula en directo.",
+   "score": {
+    "stop": 22,
+    "share": 22,
+    "retention": 18,
+    "original": 13,
+    "comments": 14,
+    "total": 89
+   },
+   "product": null
+  },
+  {
+   "id": 45,
+   "series": "D",
+   "category": "precios",
+   "title": "¿Cuánto cuesta un cerramiento de terraza?",
+   "premise": "Variables: medidas, licencias, sistema corredero o plegable.",
+   "score": {
+    "stop": 19,
+    "share": 19,
+    "retention": 17,
+    "original": 11,
+    "comments": 14,
+    "total": 80
+   },
+   "product": "cerramientos"
+  },
+  {
+   "id": 46,
+   "series": "D",
+   "category": "precios",
+   "title": "¿Barato sale caro?",
+   "premise": "Toni vs. Ramón: comparativa de una ventana barata a 10 años.",
+   "score": {
+    "stop": 21,
+    "share": 21,
+    "retention": 17,
+    "original": 12,
+    "comments": 15,
+    "total": 86
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 47,
+   "series": "D",
+   "category": "precios",
+   "title": "¿Cuánto cuesta una mosquitera?",
+   "premise": "Del \"lo hago yo\" al enrollable a medida, con rangos reales.",
+   "score": {
+    "stop": 17,
+    "share": 17,
+    "retention": 16,
+    "original": 11,
+    "comments": 12,
+    "total": 73
+   },
+   "product": "mosquiteras"
+  },
+  {
+   "id": 48,
+   "series": "D",
+   "category": "precios",
+   "title": "Lo que no te dicen del presupuesto",
+   "premise": "Las 5 partidas que suben la factura (andamio, escombro, remates…).",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 18,
+    "original": 12,
+    "comments": 15,
+    "total": 85
+   },
+   "product": null
+  },
+  {
+   "id": 49,
+   "series": "D",
+   "category": "precios",
+   "title": "¿Cuánto cuesta el silencio?",
+   "premise": "Vidrio acústico explicado con un concierto de cláxones.",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 17,
+    "original": 13,
+    "comments": 13,
+    "total": 83
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 50,
+   "series": "D",
+   "category": "precios",
+   "title": "Subastas de reformas",
+   "premise": "Formato concurso: los vecinos adivinan el precio de una obra.",
+   "score": {
+    "stop": 21,
+    "share": 21,
+    "retention": 18,
+    "original": 14,
+    "comments": 15,
+    "total": 89
+   },
+   "product": null
+  },
+  {
+   "id": 51,
+   "series": "D",
+   "category": "precios",
+   "title": "El coste real de dejar la ventana abierta con el aire",
+   "premise": "Euros escapando por la ventana mientras el aire está puesto, con datos medidos.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 13,
+    "comments": 15,
+    "total": 90
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 52,
+   "series": "D",
+   "category": "precios",
+   "title": "Ventana de 1977 vs. 2026",
+   "premise": "Desmontaje en cámara lenta: qué ha cambiado en 50 años.",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 17,
+    "original": 13,
+    "comments": 13,
+    "total": 83
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 53,
+   "series": "E",
+   "category": "humor",
+   "title": "La persiana inteligente",
+   "premise": "Marc le pone motor a la persiana de 1977. \"¿Y si se va la luz?\" Se va la luz.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 18,
+    "original": 13,
+    "comments": 14,
+    "total": 90
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 54,
+   "series": "E",
+   "category": "humor",
+   "title": "El metro láser",
+   "premise": "Marc mide con láser; Ramón con el metro de 1985 y el lápiz de la oreja. Gana el lápiz.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 17,
+    "original": 13,
+    "comments": 14,
+    "total": 87
+   },
+   "product": null
+  },
+  {
+   "id": 55,
+   "series": "E",
+   "category": "humor",
+   "title": "TikTok en la obra",
+   "premise": "Marc graba un TikTok en la obra; Ramón sale de fondo haciendo todo el trabajo.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 14,
+    "comments": 14,
+    "total": 90
+   },
+   "product": null
+  },
+  {
+   "id": 56,
+   "series": "E",
+   "category": "humor",
+   "title": "El presupuesto por IA",
+   "premise": "Marc genera un presupuesto con IA; incluye una ventana para el gato y un unicornio.",
+   "score": {
+    "stop": 21,
+    "share": 21,
+    "retention": 17,
+    "original": 14,
+    "comments": 14,
+    "total": 87
+   },
+   "product": null
+  },
+  {
+   "id": 57,
+   "series": "E",
+   "category": "humor",
+   "title": "La reunión de Zoom",
+   "premise": "Ramón en su primera videollamada: cámara al techo, micro silenciado, gritando.",
+   "score": {
+    "stop": 22,
+    "share": 24,
+    "retention": 17,
+    "original": 12,
+    "comments": 13,
+    "total": 88
+   },
+   "product": null
+  },
+  {
+   "id": 58,
+   "series": "E",
+   "category": "humor",
+   "title": "El logo nuevo",
+   "premise": "Marc rediseña el logo de la empresa; Ramón quiere el de 1977 \"que se lee bien\".",
+   "score": {
+    "stop": 18,
+    "share": 19,
+    "retention": 16,
+    "original": 13,
+    "comments": 15,
+    "total": 81
+   },
+   "product": null
+  },
+  {
+   "id": 59,
+   "series": "E",
+   "category": "humor",
+   "title": "Domótica total",
+   "premise": "Marc conecta toda la casa; Ramón queda atrapado entre persianas que suben y bajan solas.",
+   "score": {
+    "stop": 21,
+    "share": 21,
+    "retention": 18,
+    "original": 13,
+    "comments": 13,
+    "total": 86
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 60,
+   "series": "E",
+   "category": "humor",
+   "title": "Las redes sociales del taller",
+   "premise": "Ramón descubre que tienen seguidores: \"¿Y estos quién les paga?\"",
+   "score": {
+    "stop": 19,
+    "share": 20,
+    "retention": 16,
+    "original": 13,
+    "comments": 13,
+    "total": 81
+   },
+   "product": null
+  },
+  {
+   "id": 61,
+   "series": "E",
+   "category": "humor",
+   "title": "El primer día de Marc en el taller",
+   "premise": "Ramón le enseña \"lo básico\" durante 8 horas.",
+   "score": {
+    "stop": 19,
+    "share": 21,
+    "retention": 16,
+    "original": 12,
+    "comments": 12,
+    "total": 80
+   },
+   "product": null
+  },
+  {
+   "id": 62,
+   "series": "E",
+   "category": "humor",
+   "title": "La furgoneta",
+   "premise": "Marc quiere una furgo eléctrica; Ramón defiende la suya con 600.000 km.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 17,
+    "original": 13,
+    "comments": 15,
+    "total": 88
+   },
+   "product": null
+  },
+  {
+   "id": 63,
+   "series": "E",
+   "category": "humor",
+   "title": "\"En mis tiempos\"",
+   "premise": "Supercut de Ramón diciendo \"en mis tiempos\" mientras Marc lo convierte en canción.",
+   "score": {
+    "stop": 19,
+    "share": 21,
+    "retention": 15,
+    "original": 14,
+    "comments": 12,
+    "total": 81
+   },
+   "product": null
+  },
+  {
+   "id": 64,
+   "series": "E",
+   "category": "humor",
+   "title": "El GPS",
+   "premise": "Ramón llega antes a la obra sin GPS que Marc con tres apps.",
+   "score": {
+    "stop": 20,
+    "share": 21,
+    "retention": 16,
+    "original": 12,
+    "comments": 14,
+    "total": 83
+   },
+   "product": null
+  },
+  {
+   "id": 65,
+   "series": "E",
+   "category": "humor",
+   "title": "El precio \"a ojo\"",
+   "premise": "Ramón calcula el presupuesto mirando la ventana 2 segundos; la app de Marc tarda 20 minutos y da lo mismo.",
+   "score": {
+    "stop": 22,
+    "share": 22,
+    "retention": 17,
+    "original": 14,
+    "comments": 14,
+    "total": 89
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 66,
+   "series": "E",
+   "category": "humor",
+   "title": "La jubilación",
+   "premise": "Marc organiza la jubilación de Ramón. Ramón aparece al día siguiente en la obra.",
+   "score": {
+    "stop": 20,
+    "share": 22,
+    "retention": 17,
+    "original": 13,
+    "comments": 13,
+    "total": 85
+   },
+   "product": null
+  },
+  {
+   "id": 67,
+   "series": "F",
+   "category": "experimento",
+   "title": "¿Cuántas sandías aguanta una barandilla?",
+   "premise": "Simulación exagerada con sandías apiladas. Con aviso: no lo intentes.",
+   "score": {
+    "stop": 22,
+    "share": 20,
+    "retention": 18,
+    "original": 13,
+    "comments": 13,
+    "total": 86
+   },
+   "product": "barandillas"
+  },
+  {
+   "id": 68,
+   "series": "F",
+   "category": "experimento",
+   "title": "Ventana vieja vs. secador de pelo",
+   "premise": "Termografía cartoon: el aire caliente huyendo por las rendijas.",
+   "score": {
+    "stop": 21,
+    "share": 20,
+    "retention": 17,
+    "original": 13,
+    "comments": 12,
+    "total": 83
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 69,
+   "series": "F",
+   "category": "experimento",
+   "title": "¿Qué pasa si no limpias el carril de la corredera en 10 años?",
+   "premise": "Timelapse absurdo: nace un ecosistema en el carril.",
+   "score": {
+    "stop": 22,
+    "share": 22,
+    "retention": 17,
+    "original": 15,
+    "comments": 12,
+    "total": 88
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 70,
+   "series": "F",
+   "category": "experimento",
+   "title": "El cristal más silencioso",
+   "premise": "Banda de música dentro de una caja de vidrio acústico.",
+   "score": {
+    "stop": 20,
+    "share": 19,
+    "retention": 17,
+    "original": 13,
+    "comments": 12,
+    "total": 81
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 71,
+   "series": "F",
+   "category": "experimento",
+   "title": "Persiana vs. granizo gigante",
+   "premise": "Simulación de tormenta exagerada contra lamas de aluminio.",
+   "score": {
+    "stop": 21,
+    "share": 20,
+    "retention": 17,
+    "original": 13,
+    "comments": 12,
+    "total": 83
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 72,
+   "series": "F",
+   "category": "experimento",
+   "title": "Toni contra la física",
+   "premise": "Toni intenta cerrar una ventana con el viento de poniente en contra. Pierde.",
+   "score": {
+    "stop": 22,
+    "share": 21,
+    "retention": 17,
+    "original": 13,
+    "comments": 12,
+    "total": 85
+   },
+   "product": null
+  },
+  {
+   "id": 73,
+   "series": "F",
+   "category": "experimento",
+   "title": "¿Cuántos cuñados caben en un ascensor?",
+   "premise": "Experimento social con clones de Toni.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 17,
+    "original": 15,
+    "comments": 13,
+    "total": 88
+   },
+   "product": null
+  },
+  {
+   "id": 74,
+   "series": "F",
+   "category": "experimento",
+   "title": "La ventana que habla",
+   "premise": "Si tu ventana pudiera hablar después de 40 años de vecinos.",
+   "score": {
+    "stop": 20,
+    "share": 21,
+    "retention": 17,
+    "original": 15,
+    "comments": 13,
+    "total": 86
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 75,
+   "series": "F",
+   "category": "experimento",
+   "title": "El sol de agosto en Tarragona",
+   "premise": "Experimento: freír un huevo en un alféizar sin toldo vs. con toldo.",
+   "score": {
+    "stop": 21,
+    "share": 21,
+    "retention": 17,
+    "original": 13,
+    "comments": 13,
+    "total": 85
+   },
+   "product": "toldos"
+  },
+  {
+   "id": 76,
+   "series": "F",
+   "category": "experimento",
+   "title": "Cámara lenta de un portazo",
+   "premise": "Corriente de aire: el portazo en 1000 fps con drama de ópera.",
+   "score": {
+    "stop": 22,
+    "share": 22,
+    "retention": 16,
+    "original": 14,
+    "comments": 12,
+    "total": 86
+   },
+   "product": null
+  },
+  {
+   "id": 77,
+   "series": "F",
+   "category": "experimento",
+   "title": "Aluminio vs. plátano",
+   "premise": "Comparativa absurda de resistencia, con un plátano por escala.",
+   "score": {
+    "stop": 19,
+    "share": 20,
+    "retention": 16,
+    "original": 14,
+    "comments": 12,
+    "total": 81
+   },
+   "product": null
+  },
+  {
+   "id": 78,
+   "series": "F",
+   "category": "experimento",
+   "title": "¿Cuánto pesa una persiana?",
+   "premise": "Ramón la pesa en una báscula de baño; la báscula pide ayuda.",
+   "score": {
+    "stop": 18,
+    "share": 18,
+    "retention": 16,
+    "original": 13,
+    "comments": 12,
+    "total": 77
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 79,
+   "series": "G",
+   "category": "humor",
+   "title": "¿Toni o Ramón arreglan la gotera?",
+   "premise": "Episodio interactivo: los comentarios deciden quién entra.",
+   "score": {
+    "stop": 20,
+    "share": 19,
+    "retention": 18,
+    "original": 14,
+    "comments": 15,
+    "total": 86
+   },
+   "product": null
+  },
+  {
+   "id": 80,
+   "series": "G",
+   "category": "humor",
+   "title": "Begoña quiere la ventana para mañana",
+   "premise": "¿Ramón acepta, negocia o se esconde? Decidís vosotros.",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 18,
+    "original": 14,
+    "comments": 15,
+    "total": 87
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 81,
+   "series": "G",
+   "category": "humor",
+   "title": "Fermín ha visto algo",
+   "premise": "Fermín ve algo por el patio de luces. ¿Qué era? Teorías en comentarios.",
+   "score": {
+    "stop": 21,
+    "share": 21,
+    "retention": 19,
+    "original": 14,
+    "comments": 15,
+    "total": 90
+   },
+   "product": null
+  },
+  {
+   "id": 82,
+   "series": "G",
+   "category": "humor",
+   "title": "La herencia de la ventana",
+   "premise": "Ramón deja en herencia \"la ventana buena\". ¿Marc o Toni?",
+   "score": {
+    "stop": 18,
+    "share": 19,
+    "retention": 17,
+    "original": 14,
+    "comments": 14,
+    "total": 82
+   },
+   "product": null
+  },
+  {
+   "id": 83,
+   "series": "G",
+   "category": "humor",
+   "title": "La junta vota",
+   "premise": "La comunidad vota el color de la fachada; los comentarios eligen.",
+   "score": {
+    "stop": 19,
+    "share": 19,
+    "retention": 17,
+    "original": 14,
+    "comments": 15,
+    "total": 84
+   },
+   "product": null
+  },
+  {
+   "id": 84,
+   "series": "G",
+   "category": "humor",
+   "title": "El cuñado tiene un plan",
+   "premise": "Toni propone tres planes absurdos; gana el más votado.",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 18,
+    "original": 14,
+    "comments": 15,
+    "total": 87
+   },
+   "product": null
+  },
+  {
+   "id": 85,
+   "series": "G",
+   "category": "humor",
+   "title": "¿Dónde está el mando del aire?",
+   "premise": "Caza del tesoro familiar. Los comentarios dan pistas.",
+   "score": {
+    "stop": 19,
+    "share": 20,
+    "retention": 18,
+    "original": 13,
+    "comments": 15,
+    "total": 85
+   },
+   "product": null
+  },
+  {
+   "id": 86,
+   "series": "G",
+   "category": "humor",
+   "title": "La reforma sorpresa",
+   "premise": "Marc reforma el salón de Ramón mientras está fuera. ¿Lo descubre?",
+   "score": {
+    "stop": 20,
+    "share": 20,
+    "retention": 18,
+    "original": 13,
+    "comments": 14,
+    "total": 85
+   },
+   "product": null
+  },
+  {
+   "id": 87,
+   "series": "H",
+   "category": "humor",
+   "title": "El sentido arácnido del padre",
+   "premise": "Tráiler épico: alguien deja la ventana abierta con el aire puesto. A tres habitaciones, Ramón lo siente.",
+   "score": {
+    "stop": 24,
+    "share": 24,
+    "retention": 18,
+    "original": 14,
+    "comments": 14,
+    "total": 94
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 88,
+   "series": "H",
+   "category": "humor",
+   "title": "La persiana que hace \"clac\" a las 3 de la mañana",
+   "premise": "Thriller de suspense por un ruido de persiana con el viento.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 18,
+    "original": 14,
+    "comments": 13,
+    "total": 88
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 89,
+   "series": "H",
+   "category": "humor",
+   "title": "El último hielo del congelador",
+   "premise": "Drama bélico por el último cubito en agosto.",
+   "score": {
+    "stop": 20,
+    "share": 22,
+    "retention": 16,
+    "original": 13,
+    "comments": 13,
+    "total": 84
+   },
+   "product": null
+  },
+  {
+   "id": 90,
+   "series": "H",
+   "category": "humor",
+   "title": "Wifi en la terraza",
+   "premise": "Odisea espacial en busca de una raya de cobertura.",
+   "score": {
+    "stop": 20,
+    "share": 21,
+    "retention": 17,
+    "original": 13,
+    "comments": 13,
+    "total": 84
+   },
+   "product": null
+  },
+  {
+   "id": 91,
+   "series": "H",
+   "category": "humor",
+   "title": "El mosquito",
+   "premise": "Película de acción: 2 a.m., un mosquito, una zapatilla.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 12,
+    "comments": 13,
+    "total": 87
+   },
+   "product": "mosquiteras"
+  },
+  {
+   "id": 92,
+   "series": "H",
+   "category": "humor",
+   "title": "La luz que entra por la rendija",
+   "premise": "Ramón despertado por un rayo de sol de 2 cm; épica de ciencia ficción.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 17,
+    "original": 14,
+    "comments": 13,
+    "total": 87
+   },
+   "product": "persianas"
+  },
+  {
+   "id": 93,
+   "series": "H",
+   "category": "humor",
+   "title": "El táper de mamá",
+   "premise": "Misión imposible: devolver el táper a tu madre.",
+   "score": {
+    "stop": 21,
+    "share": 23,
+    "retention": 17,
+    "original": 13,
+    "comments": 13,
+    "total": 87
+   },
+   "product": null
+  },
+  {
+   "id": 94,
+   "series": "H",
+   "category": "humor",
+   "title": "El calcetín perdido",
+   "premise": "Thriller de investigación en el tendedero del patio de luces.",
+   "score": {
+    "stop": 19,
+    "share": 20,
+    "retention": 16,
+    "original": 13,
+    "comments": 12,
+    "total": 80
+   },
+   "product": null
+  },
+  {
+   "id": 95,
+   "series": "H",
+   "category": "humor",
+   "title": "La batería del móvil al 1%",
+   "premise": "Carrera contrarreloj hasta el enchufe.",
+   "score": {
+    "stop": 20,
+    "share": 21,
+    "retention": 17,
+    "original": 11,
+    "comments": 12,
+    "total": 81
+   },
+   "product": null
+  },
+  {
+   "id": 96,
+   "series": "H",
+   "category": "humor",
+   "title": "La siesta interrumpida",
+   "premise": "Documental de naturaleza: el español en su siesta y sus depredadores.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 14,
+    "comments": 13,
+    "total": 89
+   },
+   "product": null
+  },
+  {
+   "id": 97,
+   "series": "H",
+   "category": "humor",
+   "title": "El grifo que gotea",
+   "premise": "Tortura psicológica en blanco y negro.",
+   "score": {
+    "stop": 19,
+    "share": 20,
+    "retention": 16,
+    "original": 13,
+    "comments": 12,
+    "total": 80
+   },
+   "product": null
+  },
+  {
+   "id": 98,
+   "series": "H",
+   "category": "humor",
+   "title": "\"¿Quién ha tocado el termostato?\"",
+   "premise": "Interrogatorio policial en la cocina.",
+   "score": {
+    "stop": 22,
+    "share": 23,
+    "retention": 17,
+    "original": 13,
+    "comments": 15,
+    "total": 90
+   },
+   "product": null
+  },
+  {
+   "id": 99,
+   "series": "H",
+   "category": "humor",
+   "title": "La ventana que no cierra en invierno",
+   "premise": "Película de supervivencia: frío polar en Tarragona a 12 °C.",
+   "score": {
+    "stop": 22,
+    "share": 22,
+    "retention": 17,
+    "original": 14,
+    "comments": 14,
+    "total": 89
+   },
+   "product": "ventanas"
+  },
+  {
+   "id": 100,
+   "series": "H",
+   "category": "humor",
+   "title": "Calor de agosto sin toldo",
+   "premise": "El salón convertido en desierto del Sáhara con camellos.",
+   "score": {
+    "stop": 21,
+    "share": 22,
+    "retention": 17,
+    "original": 14,
+    "comments": 13,
+    "total": 87
+   },
+   "product": "toldos"
+  }
+ ],
+ "top10": [
+  87,
+  28,
+  18,
+  25,
+  26,
+  35,
+  40,
+  43,
+  51,
+  53
+ ]
+}

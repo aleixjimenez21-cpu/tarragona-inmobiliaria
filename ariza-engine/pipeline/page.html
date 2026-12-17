@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111}</style></head><body>
+<script>
+const s = new URLSearchParams(location.search).get('s') || 'dist/runtime.js';
+const el = document.createElement('script'); el.src = '/' + s + '?v=' + Date.now();
+el.onload = async () => { if (window.ARIZA && window.ARIZA.init) await window.ARIZA.init(); window.__ready = true; };
+document.body.appendChild(el);
+</script></body></html>

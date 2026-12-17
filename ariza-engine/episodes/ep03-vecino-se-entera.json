@@ -1,0 +1,592 @@
+{
+ "id": "ep03-vecino-se-entera",
+ "series": "C",
+ "title": "El vecino que se entera antes que tu madre",
+ "fps": 30,
+ "set": "patio",
+ "meta": {
+  "badge": {
+   "series": "Solo pasa en España",
+   "ep": "EP.01"
+  }
+ },
+ "score": {
+  "stop": 23,
+  "share": 24,
+  "retention": 17,
+  "original": 13,
+  "comments": 14,
+  "total": 91
+ },
+ "music": [
+  {
+   "track": "sneaky",
+   "at": 0,
+   "gain": -20,
+   "dur": 22
+  }
+ ],
+ "cast": {
+  "marc": {
+   "pos": [
+    -1.68,
+    0,
+    -2.1
+   ],
+   "rotY": 0,
+   "emo": "happy"
+  },
+  "fermin": {
+   "pos": [
+    1.67,
+    0,
+    2.1
+   ],
+   "rotY": 180,
+   "emo": "suspicious"
+  }
+ },
+ "thumbnail": {
+  "beat": "plazos",
+  "offset": 0.8,
+  "texts": [
+   {
+    "style": "hook",
+    "text": "TODOS TENEMOS UN FERMÍN",
+    "y": 430,
+    "size": 76
+   },
+   {
+    "style": "stamp",
+    "text": "ETIQUETA AL TUYO",
+    "y": 1380,
+    "size": 76
+   }
+  ]
+ },
+ "publish": {
+  "title": "Cambias las ventanas y el vecino ya lo sabe todo",
+  "hook": "Cambias las ventanas y el vecino del patio de luces lo sabe antes que tu madre.",
+  "description": "Fermín, 3º 2ª. Vigilancia 24 horas desde 1985. No necesita wifi: tiene patio de luces.",
+  "cta": "Etiqueta a tu Fermín 👇",
+  "hashtags": [
+   "#vecinos",
+   "#patiodeluces",
+   "#ventanas"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "cam": {
+    "target": "marc",
+    "frame": "mcu",
+    "angle": -10,
+    "pitch": 4,
+    "fov": 46,
+    "move": "push",
+    "amount": 0.3,
+    "offset": [
+     0,
+     0.25,
+     0
+    ]
+   },
+   "say": {
+    "who": "marc",
+    "text": "¡Ventanas nuevas! Por fin.",
+    "emo": "happy"
+   },
+   "pre": 0.15,
+   "do": [
+    {
+     "set": "v_a20.open",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0.95,
+       "out"
+      ]
+     ]
+    },
+    {
+     "sfx": "slide",
+     "at": 0,
+     "gain": -6
+    },
+    {
+     "who": "marc",
+     "pose": "celebrate",
+     "at": 0.6,
+     "dur": 1.0
+    },
+    {
+     "who": "marc",
+     "gesture": "hop",
+     "at": 0.7,
+     "dur": 0.4
+    },
+    {
+     "text": "CAMBIAS LAS VENTANAS Y…",
+     "style": "hook",
+     "at": 0.05,
+     "dur": 2.1,
+     "textOpts": {
+      "y": 400
+     }
+    },
+    {
+     "set": "v_a20.persiana",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "v_b21.open",
+     "keys": [
+      [
+       0,
+       0.95
+      ]
+     ]
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "id": "aparece",
+   "cams": [
+    {
+     "at": 0,
+     "pos": [
+      -2.5,
+      2.0,
+      -2.55
+     ],
+     "look": [
+      1.7,
+      1.4,
+      2.1
+     ],
+     "fov": 34,
+     "whip": true,
+     "handheld": 0.4
+    },
+    {
+     "at": 0.75,
+     "target": "fermin",
+     "frame": "mcu",
+     "angle": 166,
+     "pitch": 4,
+     "fov": 46,
+     "move": "crash",
+     "amount": 0.35,
+     "offset": [
+      0,
+      0.3,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "fermin",
+    "text": "Aluminio con rotura de puente térmico. Bonito.",
+    "emo": "smug",
+    "at": 0.55
+   },
+   "do": [
+    {
+     "set": "v_b21.persiana",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       0.35,
+       0,
+       "expoOut"
+      ]
+     ]
+    },
+    {
+     "sfx": "zip",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "who": "fermin",
+     "prop": "binoculars",
+     "on": true
+    },
+    {
+     "who": "fermin",
+     "pose": "phoneUp"
+    },
+    {
+     "who": "fermin",
+     "gesture": "take",
+     "at": 0.3,
+     "dur": 0.4
+    },
+    {
+     "sfx": "pop",
+     "at": 0.35,
+     "gain": -6
+    },
+    {
+     "who": "fermin",
+     "pose": "idle",
+     "at": "S+1.4",
+     "blend": 0.3
+    },
+    {
+     "who": "fermin",
+     "prop": "binoculars",
+     "on": false,
+     "at": "S+1.5"
+    },
+    {
+     "who": "fermin",
+     "look": "marc",
+     "at": "S+1.5"
+    }
+   ]
+  },
+  {
+   "id": "como",
+   "cam": {
+    "target": "marc",
+    "frame": "cu",
+    "angle": -10,
+    "pitch": 4,
+    "fov": 46,
+    "move": "push",
+    "amount": 0.3,
+    "offset": [
+     0,
+     0.25,
+     0
+    ]
+   },
+   "say": {
+    "who": "marc",
+    "text": "¿Cómo sabe eso?",
+    "emo": "shocked"
+   },
+   "do": [
+    {
+     "who": "marc",
+     "pose": "shock",
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "gesture": "take",
+     "at": 0,
+     "dur": 0.4
+    },
+    {
+     "who": "marc",
+     "look": "fermin"
+    }
+   ]
+  },
+  {
+   "id": "plazos",
+   "cam": {
+    "target": "fermin",
+    "frame": "cu",
+    "angle": 166,
+    "pitch": 4,
+    "fov": 46,
+    "move": "push",
+    "amount": 0.35,
+    "offset": [
+     0,
+     0.3,
+     0
+    ]
+   },
+   "say": {
+    "who": "fermin",
+    "text": "Y las has pagado en dos plazos.",
+    "emo": "scheming"
+   },
+   "do": [
+    {
+     "who": "fermin",
+     "gesture": "wag",
+     "at": "S+0.3",
+     "dur": 1.2
+    },
+    {
+     "sfx": "ding",
+     "at": "L-0.1",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "madre",
+   "cam": {
+    "target": "marc",
+    "frame": "mcu",
+    "angle": -10,
+    "pitch": 4,
+    "fov": 46,
+    "move": "push",
+    "amount": 0.25,
+    "offset": [
+     0,
+     0.25,
+     0
+    ]
+   },
+   "say": {
+    "who": "marc",
+    "text": "¡Eso no lo sabe ni mi madre!",
+    "emo": "panic",
+    "fx": "shout"
+   },
+   "do": [
+    {
+     "who": "marc",
+     "pose": "handsHead",
+     "at": 0.1
+    },
+    {
+     "who": "marc",
+     "sweat": true,
+     "at": 0.3
+    }
+   ],
+   "hold": 0.15
+  },
+  {
+   "id": "movil",
+   "dur": 2.6,
+   "cam": {
+    "target": "marc",
+    "frame": "mcu",
+    "angle": -10,
+    "pitch": 4,
+    "fov": 46,
+    "move": "push",
+    "amount": 0.2,
+    "offset": [
+     0,
+     0.25,
+     0
+    ]
+   },
+   "do": [
+    {
+     "sfx": "beep",
+     "at": 0.1,
+     "gain": -6
+    },
+    {
+     "who": "marc",
+     "prop": "phone",
+     "on": true,
+     "at": 0.15
+    },
+    {
+     "who": "marc",
+     "pose": "phone",
+     "at": 0.15
+    },
+    {
+     "text": "Me ha dicho Fermín que has cambiado las ventanas. ¿Por qué me entero por él?",
+     "style": "notif",
+     "at": 0.2,
+     "dur": 2.4,
+     "textOpts": {
+      "title": "MAMÁ",
+      "y": 470,
+      "icon": "M",
+      "color": "#FF5A1F"
+     }
+    },
+    {
+     "who": "marc",
+     "emo": "blank",
+     "at": 0.6
+    },
+    {
+     "sfx": "gulp",
+     "at": 1.6,
+     "gain": -6
+    },
+    {
+     "who": "marc",
+     "look": "fermin",
+     "at": 1.8
+    }
+   ]
+  },
+  {
+   "id": "saluda",
+   "cam": {
+    "target": "fermin",
+    "frame": "mcu",
+    "angle": 166,
+    "pitch": 4,
+    "fov": 46,
+    "move": "push",
+    "amount": 0.3,
+    "offset": [
+     0,
+     0.3,
+     0
+    ]
+   },
+   "say": {
+    "who": "fermin",
+    "text": "De nada. Y el viernes os cambian la puerta.",
+    "emo": "proud"
+   },
+   "do": [
+    {
+     "who": "fermin",
+     "pose": "wave",
+     "at": 0.05,
+     "dur": 1.2
+    },
+    {
+     "who": "fermin",
+     "gesture": "nod",
+     "at": "L-0.6",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "id": "puerta",
+   "cam": {
+    "target": "marc",
+    "frame": "mcu",
+    "angle": -10,
+    "pitch": 4,
+    "fov": 46,
+    "move": "crash",
+    "amount": 0.3,
+    "offset": [
+     0,
+     0.25,
+     0
+    ]
+   },
+   "say": {
+    "who": "marc",
+    "text": "¿Qué puerta?",
+    "emo": "worried"
+   },
+   "do": [
+    {
+     "who": "marc",
+     "prop": "phone",
+     "on": false
+    },
+    {
+     "who": "marc",
+     "pose": "freeze"
+    },
+    {
+     "sfx": "scratch",
+     "at": "L+0.05",
+     "gain": -6
+    },
+    {
+     "fx": "desat",
+     "at": "L+0.05",
+     "dur": 0.9
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "id": "cierre",
+   "dur": 2.6,
+   "cam": {
+    "target": "fermin",
+    "frame": "mcu",
+    "angle": 166,
+    "pitch": 4,
+    "fov": 46,
+    "move": "push",
+    "amount": 0.25,
+    "offset": [
+     0,
+     0.3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "fermin",
+     "emo": "smug"
+    },
+    {
+     "who": "fermin",
+     "look": "camera",
+     "at": 0.1
+    },
+    {
+     "set": "v_b21.persiana",
+     "keys": [
+      [
+       0.5,
+       0
+      ],
+      [
+       1.6,
+       0.55,
+       "inOut"
+      ]
+     ]
+    },
+    {
+     "sfx": "rattle",
+     "at": 0.5,
+     "gain": -14,
+     "len": 1.1
+    },
+    {
+     "who": "fermin",
+     "pose": "phoneUp",
+     "at": 1.5
+    },
+    {
+     "who": "fermin",
+     "prop": "binoculars",
+     "on": true,
+     "at": 1.5
+    },
+    {
+     "text": "ETIQUETA A TU FERMÍN",
+     "style": "stamp",
+     "at": 1.2,
+     "dur": 1.4,
+     "textOpts": {
+      "y": 1300,
+      "size": 84
+     }
+    },
+    {
+     "sfx": "logo",
+     "at": 1.2,
+     "gain": -8
+    }
+   ]
+  }
+ ]
+}
