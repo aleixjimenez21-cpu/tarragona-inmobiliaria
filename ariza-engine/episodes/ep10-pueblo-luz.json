@@ -1,0 +1,1433 @@
+{
+ "id": "ep10-pueblo-luz",
+ "series": "PUEBLO",
+ "title": "En este pueblo todos pagan poca luz… menos yo",
+ "fps": 30,
+ "set": "pueblo",
+ "setOptions": {
+  "town": true
+ },
+ "post": {
+  "ao": true,
+  "dof": true,
+  "bloom": true
+ },
+ "meta": {
+  "style": "blocky",
+  "subMode": "word",
+  "subY": 1080,
+  "subSize": 104,
+  "reverbWet": 0.03
+ },
+ "score": {
+  "stop": 24,
+  "share": 24,
+  "retention": 21,
+  "original": 13,
+  "comments": 15,
+  "total": 97
+ },
+ "amb": [
+  {
+   "name": "night",
+   "at": 0,
+   "gain": -30
+  }
+ ],
+ "cast": {
+  "quim": {
+   "pos": [
+    -60,
+    1.9
+   ],
+   "rotY": 180,
+   "emo": "happy"
+  },
+  "quim#room": {
+   "pos": [
+    1.3,
+    -1.0
+   ],
+   "rotY": -25,
+   "emo": "neutral"
+  },
+  "toni": {
+   "pos": [
+    -1.2,
+    0.3
+   ],
+   "rotY": 25,
+   "emo": "smug"
+  },
+  "toni#room": {
+   "pos": [
+    0.3,
+    -0.7
+   ],
+   "rotY": 20,
+   "emo": "happy",
+   "visible": false
+  },
+  "ramon#room": {
+   "pos": [
+    0.6,
+    -0.5
+   ],
+   "rotY": -10,
+   "emo": "proud",
+   "visible": false
+  },
+  "begona": {
+   "pos": [
+    28.1,
+    -0.12,
+    -0.2
+   ],
+   "rotY": 0,
+   "emo": "happy",
+   "pose": "sit",
+   "props": [
+    "cup"
+   ]
+  },
+  "fermin": {
+   "pos": [
+    -57.8,
+    -0.12,
+    -6.55
+   ],
+   "rotY": -29,
+   "emo": "proud",
+   "pose": "sit"
+  }
+ },
+ "thumbnail": {
+  "beat": "coletilla",
+  "offset": 0.6,
+  "texts": [
+   {
+    "style": "hook",
+    "text": "EN ESTE PUEBLO TODOS PAGAN POCA LUZ…",
+    "y": 420,
+    "size": 60
+   },
+   {
+    "style": "stamp",
+    "text": "MENOS YO",
+    "y": 1400,
+    "size": 120
+   }
+  ]
+ },
+ "publish": {
+  "title": "En este pueblo todos pagan poca luz… menos yo",
+  "hook": "En este pueblo todos pagan poca luz… menos yo.",
+  "description": "A Quim la factura le llega en el camión de la basura. Apagó las luces, se duchó con agua fría y hasta le pidió a su primo que pagara la mitad… hasta que descubrió por dónde se iba el dinero. Según el IDAE, por las ventanas se puede perder hasta un 25–30 % de la calefacción. Serie de humor de MG Reus Aluminis (Grupo J. Ariza), carpintería de aluminio en Tarragona desde 1977.",
+  "cta": "¿Cuánto te ha llegado a ti este mes? 👇",
+  "hashtags": [
+   "#enestepueblo",
+   "#humor",
+   "#facturadelaluz",
+   "#calefaccion",
+   "#ventanas"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "pre": 0.15,
+   "cams": [
+    {
+     "at": 0,
+     "from": [
+      -55,
+      26,
+      24
+     ],
+     "to": [
+      -57,
+      20,
+      16
+     ],
+     "lookFrom": [
+      -60,
+      0,
+      -9
+     ],
+     "lookTo": [
+      -60,
+      1,
+      -7
+     ],
+     "fov": 42,
+     "dof": 0
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "En este pueblo todos pagan poca luz… menos yo.",
+    "ex": 0.75
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "set": "lamp",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "set": "camion.x",
+     "keys": [
+      [
+       0,
+       -30
+      ]
+     ]
+    },
+    {
+     "set": "moto.x",
+     "keys": [
+      [
+       0,
+       -30
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coletilla",
+   "dur": 1.3,
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim",
+     "frame": "ms",
+     "angle": 180,
+     "pitch": 4,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "do": [
+    {
+     "who": "quim",
+     "pose": "hero",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "emo": "smug",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "¡CLACK!",
+     "style": "stamp",
+     "dur": 1.0,
+     "at": 0.15,
+     "textOpts": {
+      "y": 1150,
+      "size": 120,
+      "rot": -6
+     }
+    },
+    {
+     "sfx": "clack",
+     "gain": -4,
+     "at": 0.15
+    },
+    {
+     "sfx": "boom",
+     "gain": -10,
+     "at": 0.15
+    },
+    {
+     "fx": "shake",
+     "dur": 0.3,
+     "amount": 0.8,
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "id": "factura",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim",
+     "frame": "mcu",
+     "angle": 185,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "S+1.2",
+     "target": "t_calle",
+     "frame": "ws",
+     "angle": 160,
+     "pitch": 8,
+     "move": "push",
+     "amount": 0.15,
+     "offset": [
+      0,
+      0.5,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Soy Quim, y mi factura llega en el camión de la basura.",
+    "ex": 0.8
+   },
+   "hold": 0.5,
+   "do": [
+    {
+     "who": "quim",
+     "pose": "wave",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "visible": false,
+     "at": "S+1.2"
+    },
+    {
+     "set": "camion.x",
+     "keys": [
+      [
+       "S+1.2",
+       -12
+      ],
+      [
+       "E",
+       4
+      ],
+      [
+       "E+0.5",
+       30
+      ]
+     ]
+    },
+    {
+     "sfx": "motor",
+     "gain": -10,
+     "at": "S+1.2"
+    },
+    {
+     "text": "📄 TU FACTURA",
+     "style": "stamp",
+     "dur": 1.6,
+     "at": "S+1.9",
+     "textOpts": {
+      "y": 560,
+      "size": 80,
+      "rot": 4
+     }
+    },
+    {
+     "sfx": "crash",
+     "gain": -8,
+     "at": "L-0.1"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.4,
+     "amount": 0.8,
+     "at": "L-0.1"
+    }
+   ]
+  },
+  {
+   "id": "vecina",
+   "cams": [
+    {
+     "at": 0,
+     "target": "begona",
+     "frame": "mcu",
+     "angle": 10,
+     "pitch": 4,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "La vecina paga lo que vale un café.",
+    "ex": 0.7
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "who": "begona",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "begona",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "☕ 1,50 €",
+     "style": "caption",
+     "dur": 1.6,
+     "at": 0.4,
+     "textOpts": {
+      "y": 460,
+      "size": 70
+     }
+    },
+    {
+     "sfx": "ding",
+     "gain": -12,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "panadero",
+   "cams": [
+    {
+     "at": 0,
+     "target": "fermin",
+     "frame": "ms",
+     "angle": -25,
+     "pitch": 6,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "El panadero, lo que un chicle.",
+    "ex": 0.7
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "fermin",
+     "emo": "proud",
+     "at": 0
+    },
+    {
+     "who": "fermin",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "🍬 0,10 €",
+     "style": "caption",
+     "dur": 1.4,
+     "at": 0.4,
+     "textOpts": {
+      "y": 460,
+      "size": 70
+     }
+    },
+    {
+     "sfx": "ding",
+     "gain": -12,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "toni",
+   "cams": [
+    {
+     "at": 0,
+     "target": "toni",
+     "frame": "mcu",
+     "angle": 15,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L0+0.05",
+     "target": "toni",
+     "frame": "cu",
+     "angle": 5,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Y mi primo Toni no paga nada…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "porque vive en mi casa.",
+     "ex": 0.85,
+     "gap": 0.15
+    }
+   ],
+   "hold": 0.3,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "who": "toni",
+     "pose": "crossArms",
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "emo": "smug",
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "gesture": "nod",
+     "at": "L0+0.1"
+    },
+    {
+     "sfx": "sadtrombone",
+     "gain": -14,
+     "at": "L1-0.1"
+    }
+   ]
+  },
+  {
+   "id": "todo",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "ms",
+     "angle": -15,
+     "pitch": 4,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Así que lo intenté todo.",
+    "ex": 0.8
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "who": "toni",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "pose": "fist",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "determined",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "riser",
+     "gain": -16,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "luces",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "mcu",
+     "angle": 20,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Apagué todas las luces…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "y me comí la mesa.",
+     "ex": 0.9,
+     "gap": 0.5
+    }
+   ],
+   "hold": 0.35,
+   "do": [
+    {
+     "who": "quim#room",
+     "pose": "reachUp",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "proud",
+     "at": 0
+    },
+    {
+     "sfx": "click",
+     "gain": -6,
+     "at": "L0-0.1"
+    },
+    {
+     "set": "lamp",
+     "keys": [
+      [
+       "L0-0.1",
+       1
+      ],
+      [
+       "L0-0.05",
+       0
+      ]
+     ]
+    },
+    {
+     "fx": "black",
+     "dur": 1.0,
+     "fade": 0.03,
+     "at": "L0-0.05"
+    },
+    {
+     "sfx": "thud",
+     "gain": -3,
+     "at": "L0+0.35"
+    },
+    {
+     "text": "¡PUM!",
+     "style": "sfx",
+     "dur": 0.8,
+     "at": "L0+0.35",
+     "textOpts": {
+      "y": 700
+     }
+    },
+    {
+     "fx": "shake",
+     "dur": 0.5,
+     "amount": 1.2,
+     "at": "L0+0.35"
+    },
+    {
+     "who": "quim#room",
+     "pose": "handsHead",
+     "at": "L0+0.9"
+    },
+    {
+     "who": "quim#room",
+     "emo": "pain",
+     "at": "L0+0.9"
+    }
+   ]
+  },
+  {
+   "id": "ducha",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "cu",
+     "angle": -15,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L0+0.1",
+     "target": "gaviota",
+     "frame": "ms",
+     "angle": 15,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3,
+     "offset": [
+      0,
+      -0.1,
+      0
+     ]
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Me duché con agua fría…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "y grité tan fuerte que despertó a la gaviota.",
+     "ex": 0.85,
+     "gap": 0.1
+    }
+   ],
+   "hold": 0.4,
+   "do": [
+    {
+     "set": "lamp",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "quim#room",
+     "emo": "shocked",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "gesture": "shiver",
+     "dur": 1.6,
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "pose": "freeze",
+     "at": 0
+    },
+    {
+     "text": "🥶",
+     "style": "sfx",
+     "dur": 1.2,
+     "at": 0.2,
+     "textOpts": {
+      "y": 480,
+      "size": 170,
+      "rot": 0
+     }
+    },
+    {
+     "sfx": "gasp",
+     "gain": -6,
+     "at": 0.3
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "L1-0.4",
+       0
+      ],
+      [
+       "L1-0.3",
+       1
+      ],
+      [
+       "L1-0.1",
+       0.1
+      ],
+      [
+       "L1+0.0",
+       1
+      ],
+      [
+       "L1+0.2",
+       0
+      ]
+     ]
+    },
+    {
+     "sfx": "gull",
+     "gain": -5,
+     "at": "L1-0.35"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.4,
+     "amount": 0.8,
+     "at": "L1-0.3"
+    }
+   ]
+  },
+  {
+   "id": "abrazo",
+   "cams": [
+    {
+     "at": 0,
+     "target": [
+      "quim#room",
+      "toni#room"
+     ],
+     "frame": "mws",
+     "angle": 0,
+     "pitch": 4,
+     "move": "push",
+     "amount": 0.15,
+     "offset": [
+      0,
+      0.2,
+      0
+     ]
+    },
+    {
+     "at": "L0+0.05",
+     "target": "toni#room",
+     "frame": "mcu",
+     "angle": 15,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Le pedí a Toni que pagara la mitad…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "y me pagó con un abrazo.",
+     "ex": 0.9,
+     "gap": 0.15
+    }
+   ],
+   "hold": 0.4,
+   "do": [
+    {
+     "who": "toni#room",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "pose": "holdOut",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "annoyed",
+     "at": 0
+    },
+    {
+     "who": "toni#room",
+     "pose": "presentBoth",
+     "at": "L0+0.05"
+    },
+    {
+     "who": "toni#room",
+     "emo": "happy",
+     "at": "L0+0.05"
+    },
+    {
+     "who": "toni#room",
+     "look": "camera",
+     "at": "L0+0.05"
+    },
+    {
+     "sfx": "boing",
+     "gain": -12,
+     "at": "L0+0.1"
+    },
+    {
+     "text": "PAGO: 1 ABRAZO 🤗",
+     "style": "caption",
+     "dur": 1.4,
+     "at": "L0+0.4",
+     "textOpts": {
+      "y": 480,
+      "size": 58
+     }
+    },
+    {
+     "sfx": "sadtrombone",
+     "gain": -14,
+     "at": "L1+0.0"
+    }
+   ]
+  },
+  {
+   "id": "undia",
+   "cams": [
+    {
+     "at": 0,
+     "target": "window",
+     "frame": "ms",
+     "angle": -30,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Hasta que un día descubrí por dónde se iba mi dinero.",
+    "ex": 0.8
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "toni#room",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    },
+    {
+     "sfx": "wind",
+     "gain": -12,
+     "at": 0.2
+    },
+    {
+     "sfx": "drum",
+     "gain": -14,
+     "at": "L-0.4"
+    }
+   ]
+  },
+  {
+   "id": "ventana",
+   "cams": [
+    {
+     "at": 0,
+     "target": "window",
+     "frame": "ms",
+     "angle": 5,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    },
+    {
+     "at": "S+1.7",
+     "target": "gaviota",
+     "frame": "ms",
+     "angle": 15,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      0,
+      -0.1,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Por la ventana vieja se escapaba la calefacción… y la gaviota estaba encantada.",
+    "spoken": "Por la ventana vieja se escapaba la calefacción… y la gaviota estaba encantada.",
+    "ex": 0.85
+   },
+   "hold": 0.3,
+   "do": [
+    {
+     "text": "",
+     "style": "money",
+     "dur": 2.0,
+     "at": 0.1,
+     "textOpts": {
+      "x": 540,
+      "y0": 1500,
+      "tx": 540,
+      "ty": 760,
+      "count": 18,
+      "spread": 1.2,
+      "fly": 0.9
+     }
+    },
+    {
+     "sfx": "cash",
+     "gain": -8,
+     "at": 0.2
+    },
+    {
+     "sfx": "whoosh",
+     "gain": -10,
+     "at": 0.5
+    },
+    {
+     "sfx": "whoosh",
+     "gain": -12,
+     "at": 1.0
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "S+1.9",
+       0
+      ],
+      [
+       "S+2.1",
+       0.5
+      ],
+      [
+       "S+2.4",
+       0.2
+      ],
+      [
+       "S+2.7",
+       0.5
+      ],
+      [
+       "S+3.0",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "😎",
+     "style": "sfx",
+     "dur": 1.4,
+     "at": "S+2.0",
+     "textOpts": {
+      "y": 480,
+      "x": 740,
+      "size": 150,
+      "rot": 8
+     }
+    },
+    {
+     "sfx": "sparkle",
+     "gain": -14,
+     "at": "S+2.0"
+    }
+   ]
+  },
+  {
+   "id": "dato",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "mcu",
+     "angle": -10,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      0,
+      0.4,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Por las ventanas se puede ir hasta un 30 % del calor.",
+    "spoken": "Por las ventanas se puede ir hasta un treinta por ciento del calor.",
+    "ex": 0.75
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "quim#room",
+     "pose": "facepalm",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "sad",
+     "at": 0
+    },
+    {
+     "text": "",
+     "style": "bignum",
+     "until": "E",
+     "at": "S+1.4",
+     "textOpts": {
+      "value": 30,
+      "prefix": "",
+      "suffix": " %",
+      "sub": "DEL CALOR PUEDE IRSE POR LAS VENTANAS",
+      "y": 430,
+      "size": 220,
+      "roll": 0.4,
+      "color": "#FF5A1F"
+     }
+    },
+    {
+     "sfx": "cash",
+     "gain": -9,
+     "at": "S+1.6"
+    },
+    {
+     "text": "Fuente: IDAE",
+     "style": "source",
+     "until": "E",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "ramon",
+   "cams": [
+    {
+     "at": 0,
+     "target": "ramon#room",
+     "frame": "mcu",
+     "angle": -10,
+     "pitch": 3,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Llamé a Ramón, el de las ventanas.",
+    "ex": 0.7
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "ramon#room",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "ramon#room",
+     "pose": "present",
+     "at": 0
+    },
+    {
+     "who": "ramon#room",
+     "emo": "proud",
+     "at": 0
+    },
+    {
+     "who": "ramon#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "ding2",
+     "gain": -12,
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": "clack",
+   "cams": [
+    {
+     "at": 0,
+     "target": "window",
+     "frame": "ms",
+     "angle": -12,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.25,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "dur": 1.4,
+   "do": [
+    {
+     "who": "ramon#room",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.3,
+       0.5
+      ],
+      [
+       0.45,
+       0,
+       "in"
+      ]
+     ]
+    },
+    {
+     "text": "¡CLACK!",
+     "style": "stamp",
+     "dur": 1.0,
+     "at": 0.45,
+     "textOpts": {
+      "y": 760,
+      "size": 120,
+      "rot": -6
+     }
+    },
+    {
+     "sfx": "clack",
+     "gain": -4,
+     "at": 0.45
+    },
+    {
+     "sfx": "boom",
+     "gain": -10,
+     "at": 0.45
+    },
+    {
+     "fx": "shake",
+     "dur": 0.3,
+     "amount": 0.8,
+     "at": 0.45
+    }
+   ]
+  },
+  {
+   "id": "ahora",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "mcu",
+     "angle": 15,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L0+0.1",
+     "target": "gaviota",
+     "frame": "ms",
+     "angle": 15,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      0,
+      -0.1,
+      0
+     ]
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Ahora pago lo mismo que un café…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "y la gaviota se ha tenido que comprar una bufanda.",
+     "ex": 0.9,
+     "gap": 0.15
+    }
+   ],
+   "hold": 0.4,
+   "do": [
+    {
+     "who": "quim#room",
+     "pose": "crossArms",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "smug",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "tada",
+     "gain": -14,
+     "at": 0.1
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "L0+0.2",
+       0
+      ],
+      [
+       "L0+0.4",
+       0.6
+      ],
+      [
+       "L0+0.6",
+       0
+      ]
+     ]
+    },
+    {
+     "text": "🧣🥶",
+     "style": "sfx",
+     "dur": 1.8,
+     "at": "L0+0.5",
+     "textOpts": {
+      "y": 480,
+      "x": 740,
+      "size": 130,
+      "rot": 6
+     }
+    },
+    {
+     "sfx": "wind",
+     "gain": -16,
+     "at": "L0+0.2"
+    }
+   ]
+  },
+  {
+   "id": "pregunta",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim",
+     "frame": "mcu",
+     "angle": 180,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "¿Y a ti cuánto te ha llegado este mes?",
+    "ex": 0.8
+   },
+   "hold": 1.3,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "quim",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "pose": "shrug",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "¿CUÁNTO TE HA LLEGADO? 👇",
+     "style": "caption",
+     "until": "E",
+     "at": "L+0.0",
+     "textOpts": {
+      "y": 480,
+      "size": 54
+     }
+    },
+    {
+     "sfx": "pop",
+     "gain": -14,
+     "at": "L+0.05"
+    },
+    {
+     "sfx": "logo",
+     "gain": -16,
+     "at": "L+0.5"
+    }
+   ]
+  }
+ ]
+}
