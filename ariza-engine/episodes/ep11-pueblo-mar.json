@@ -1,0 +1,1272 @@
+{
+ "id": "ep11-pueblo-mar",
+ "series": "PUEBLO",
+ "title": "En este pueblo todos tienen vistas al mar… menos yo",
+ "fps": 30,
+ "set": "pueblo",
+ "setOptions": {
+  "town": true
+ },
+ "post": {
+  "ao": true,
+  "dof": true,
+  "bloom": false
+ },
+ "meta": {
+  "style": "blocky",
+  "subMode": "word",
+  "subY": 1080,
+  "subSize": 104,
+  "reverbWet": 0.03
+ },
+ "score": {
+  "stop": 24,
+  "share": 25,
+  "retention": 21,
+  "original": 14,
+  "comments": 14,
+  "total": 98
+ },
+ "amb": [
+  {
+   "name": "night",
+   "at": 0,
+   "gain": -30
+  }
+ ],
+ "cast": {
+  "quim": {
+   "pos": [
+    -60,
+    1.9
+   ],
+   "rotY": 180,
+   "emo": "happy"
+  },
+  "quim#room": {
+   "pos": [
+    1.3,
+    -1.0
+   ],
+   "rotY": -25,
+   "emo": "neutral"
+  },
+  "quim#balcon": {
+   "pos": [
+    -0.95,
+    -3.45
+   ],
+   "rotY": 30,
+   "emo": "happy",
+   "visible": false
+  },
+  "toni": {
+   "pos": [
+    -61.8,
+    -3.6
+   ],
+   "rotY": 25,
+   "emo": "smug"
+  },
+  "toni#room": {
+   "pos": [
+    0.1,
+    -0.6
+   ],
+   "rotY": 25,
+   "emo": "scheming",
+   "visible": false,
+   "props": [
+    "cup"
+   ]
+  },
+  "ramon#room": {
+   "pos": [
+    0.6,
+    -0.5
+   ],
+   "rotY": -10,
+   "emo": "neutral",
+   "visible": false
+  },
+  "begona": {
+   "pos": [
+    28.1,
+    -0.12,
+    -0.2
+   ],
+   "rotY": 0,
+   "emo": "happy",
+   "pose": "sit"
+  },
+  "fermin": {
+   "pos": [
+    -57.8,
+    -0.12,
+    -6.55
+   ],
+   "rotY": -29,
+   "emo": "proud",
+   "pose": "sit"
+  }
+ },
+ "thumbnail": {
+  "beat": "coletilla",
+  "offset": 0.6,
+  "texts": [
+   {
+    "style": "hook",
+    "text": "EN ESTE PUEBLO TODOS TIENEN VISTAS AL MAR…",
+    "y": 420,
+    "size": 56
+   },
+   {
+    "style": "stamp",
+    "text": "MENOS YO",
+    "y": 1400,
+    "size": 120
+   }
+  ]
+ },
+ "publish": {
+  "title": "En este pueblo todos tienen vistas al mar… menos yo",
+  "hook": "En este pueblo todos tienen vistas al mar… menos yo.",
+  "description": "La ventana de Quim da a una pared. Se bebió el mar en un vaso, se fue a vivir con la gaviota… y doce años después descubrió la verdad. Serie de humor de MG Reus Aluminis (Grupo J. Ariza), ventanas y persianas en Tarragona desde 1977.",
+  "cta": "¿Qué ves tú desde tu ventana? 👇",
+  "hashtags": [
+   "#enestepueblo",
+   "#humor",
+   "#vistasalmar",
+   "#persianas",
+   "#ventanas"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "pre": 0.15,
+   "cams": [
+    {
+     "at": 0,
+     "from": [
+      -55,
+      26,
+      24
+     ],
+     "to": [
+      -57,
+      20,
+      16
+     ],
+     "lookFrom": [
+      -60,
+      0,
+      -9
+     ],
+     "lookTo": [
+      -60,
+      1,
+      -7
+     ],
+     "fov": 42,
+     "dof": 0
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "En este pueblo todos tienen vistas al mar… menos yo.",
+    "ex": 0.75
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "set": "lamp",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "set": "camion.x",
+     "keys": [
+      [
+       0,
+       -30
+      ]
+     ]
+    },
+    {
+     "set": "moto.x",
+     "keys": [
+      [
+       0,
+       -30
+      ]
+     ]
+    },
+    {
+     "set": "ventana.persiana",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coletilla",
+   "dur": 1.3,
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim",
+     "frame": "ms",
+     "angle": 180,
+     "pitch": 4,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "do": [
+    {
+     "who": "quim",
+     "pose": "hero",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "emo": "smug",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "¡CLACK!",
+     "style": "stamp",
+     "dur": 1.0,
+     "at": 0.15,
+     "textOpts": {
+      "y": 1150,
+      "size": 120,
+      "rot": -6
+     }
+    },
+    {
+     "sfx": "clack",
+     "gain": -4,
+     "at": 0.15
+    },
+    {
+     "sfx": "boom",
+     "gain": -10,
+     "at": 0.15
+    },
+    {
+     "fx": "shake",
+     "dur": 0.3,
+     "amount": 0.8,
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "id": "pared",
+   "cams": [
+    {
+     "at": 0,
+     "target": "window",
+     "frame": "ms",
+     "angle": 0,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Mi ventana da a una pared.",
+    "ex": 0.75
+   },
+   "hold": 0.5,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "text": "VISTAS: 🧱",
+     "style": "caption",
+     "dur": 1.6,
+     "at": 0.3,
+     "textOpts": {
+      "y": 480,
+      "size": 64
+     }
+    },
+    {
+     "sfx": "sadtrombone",
+     "gain": -12,
+     "at": "L-0.1"
+    }
+   ]
+  },
+  {
+   "id": "vecina",
+   "cams": [
+    {
+     "at": 0,
+     "target": "begona",
+     "frame": "mcu",
+     "angle": 10,
+     "pitch": 4,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "La vecina ve delfines.",
+    "ex": 0.7
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "begona",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "begona",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "🐬🐬",
+     "style": "sfx",
+     "dur": 1.4,
+     "at": 0.3,
+     "textOpts": {
+      "x": 760,
+      "y": 470,
+      "size": 150,
+      "rot": 6,
+      "color": "#ffffff"
+     }
+    },
+    {
+     "sfx": "ding",
+     "gain": -12,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "panadero",
+   "cams": [
+    {
+     "at": 0,
+     "target": "fermin",
+     "frame": "ms",
+     "angle": -25,
+     "pitch": 6,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "El panadero ve ballenas.",
+    "ex": 0.7
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "fermin",
+     "emo": "proud",
+     "at": 0
+    },
+    {
+     "who": "fermin",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "🐋",
+     "style": "sfx",
+     "dur": 1.4,
+     "at": 0.3,
+     "textOpts": {
+      "x": 760,
+      "y": 470,
+      "size": 180,
+      "rot": 6,
+      "color": "#ffffff"
+     }
+    },
+    {
+     "sfx": "ding",
+     "gain": -12,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "toni",
+   "cams": [
+    {
+     "at": 0,
+     "target": "toni",
+     "frame": "mcu",
+     "angle": 15,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L0+0.05",
+     "target": "toni",
+     "frame": "cu",
+     "angle": 5,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Y mi primo Toni dice que ve Mallorca…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "con los ojos cerrados.",
+     "ex": 0.85,
+     "gap": 0.15
+    }
+   ],
+   "hold": 0.4,
+   "do": [
+    {
+     "who": "toni",
+     "pose": "point",
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "emo": "smug",
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "emo": "sleep",
+     "at": "L0+0.05"
+    },
+    {
+     "who": "toni",
+     "look": "camera",
+     "at": "L0"
+    },
+    {
+     "text": "🏝️",
+     "style": "sfx",
+     "dur": 1.2,
+     "at": 0.4,
+     "textOpts": {
+      "x": 760,
+      "y": 470,
+      "size": 160,
+      "rot": 6,
+      "color": "#ffffff"
+     }
+    },
+    {
+     "sfx": "boing",
+     "gain": -12,
+     "at": "L1-0.1"
+    },
+    {
+     "sfx": "glitch",
+     "gain": -14,
+     "at": "L0+0.05"
+    }
+   ]
+  },
+  {
+   "id": "todo",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "ms",
+     "angle": -15,
+     "pitch": 4,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Así que lo intenté todo.",
+    "ex": 0.8
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "who": "quim#room",
+     "pose": "fist",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "determined",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "riser",
+     "gain": -16,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "vaso",
+   "cams": [
+    {
+     "at": 0,
+     "target": "toni#room",
+     "frame": "mcu",
+     "angle": 20,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L1+0.05",
+     "target": "quim#room",
+     "frame": "cu",
+     "angle": -10,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.35
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Toni me vendió el mar en un vaso…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "por veinte euros.",
+     "ex": 0.85,
+     "gap": 0.1
+    },
+    {
+     "who": "quimvo",
+     "text": "Me lo bebí. Estaba salado.",
+     "ex": 0.85,
+     "gap": 0.2
+    }
+   ],
+   "hold": 0.4,
+   "do": [
+    {
+     "who": "toni#room",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "toni#room",
+     "pose": "holdOut",
+     "at": 0
+    },
+    {
+     "who": "toni#room",
+     "emo": "scheming",
+     "at": 0
+    },
+    {
+     "who": "toni#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "🌊 MAR · 20 €",
+     "style": "stamp",
+     "dur": 1.4,
+     "at": "L1-0.6",
+     "textOpts": {
+      "y": 520,
+      "size": 72,
+      "rot": 4
+     }
+    },
+    {
+     "sfx": "cash",
+     "gain": -10,
+     "at": "L1-0.5"
+    },
+    {
+     "who": "quim#room",
+     "prop": "cup",
+     "at": "L1"
+    },
+    {
+     "who": "quim#room",
+     "pose": "phoneUp",
+     "at": "L1"
+    },
+    {
+     "sfx": "gulp",
+     "gain": -6,
+     "at": "L1+0.3"
+    },
+    {
+     "sfx": "gulp",
+     "gain": -6,
+     "at": "L1+0.6"
+    },
+    {
+     "who": "quim#room",
+     "emo": "pain",
+     "at": "L2-0.4"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.4,
+     "amount": 0.8,
+     "at": "L2-0.4"
+    },
+    {
+     "text": "🤢",
+     "style": "sfx",
+     "dur": 1.2,
+     "at": "L2-0.4",
+     "textOpts": {
+      "x": 760,
+      "y": 470,
+      "size": 170,
+      "rot": 6,
+      "color": "#ffffff"
+     }
+    },
+    {
+     "sfx": "scratch",
+     "gain": -12,
+     "at": "L2-0.4"
+    }
+   ]
+  },
+  {
+   "id": "gaviota",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#balcon",
+     "frame": "ms",
+     "angle": -20,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L1+0.0",
+     "target": "gaviota",
+     "frame": "ms",
+     "angle": -15,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3,
+     "offset": [
+      0,
+      -0.1,
+      0
+     ]
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Me fui a vivir con la gaviota…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "pero roncaba.",
+     "ex": 0.9,
+     "gap": 0.2
+    }
+   ],
+   "hold": 1.1,
+   "do": [
+    {
+     "who": "toni#room",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "prop": "cup",
+     "on": false,
+     "at": 0
+    },
+    {
+     "who": "quim#balcon",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "set": "ventana.persiana",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "quim#balcon",
+     "pose": "presentBoth",
+     "at": 0
+    },
+    {
+     "who": "quim#balcon",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "quim#balcon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "L1+0.00",
+       0
+      ],
+      [
+       "L1+0.10",
+       1
+      ],
+      [
+       "L1+0.25",
+       0.1
+      ],
+      [
+       "L1+0.30",
+       0
+      ],
+      [
+       "L1+0.40",
+       1
+      ],
+      [
+       "L1+0.55",
+       0.1
+      ],
+      [
+       "L1+0.60",
+       0
+      ],
+      [
+       "L1+0.70",
+       1
+      ],
+      [
+       "L1+0.85",
+       0.1
+      ]
+     ]
+    },
+    {
+     "sfx": "gull",
+     "gain": -5,
+     "at": "L1+0.0",
+     "pitch": 0.8
+    },
+    {
+     "sfx": "gull",
+     "gain": -5,
+     "at": "L1+0.3",
+     "pitch": 0.7
+    },
+    {
+     "text": "ZZZ… ¡KRAAA!",
+     "style": "sfx",
+     "dur": 1.0,
+     "at": "L1+0.05",
+     "textOpts": {
+      "y": 620,
+      "size": 110
+     }
+    },
+    {
+     "fx": "shake",
+     "dur": 0.5,
+     "amount": 0.9,
+     "at": "L1+0.05"
+    }
+   ]
+  },
+  {
+   "id": "ramon",
+   "cams": [
+    {
+     "at": 0,
+     "target": "ramon#room",
+     "frame": "mcu",
+     "angle": -10,
+     "pitch": 3,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Hasta que vino Ramón, el de las ventanas.",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "Miró la pared… y le dio a un botón.",
+     "ex": 0.8,
+     "gap": 0.2
+    }
+   ],
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "quim#balcon",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "ventana.persiana",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "ramon#room",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "ramon#room",
+     "pose": "think",
+     "at": 0
+    },
+    {
+     "who": "ramon#room",
+     "emo": "suspicious",
+     "at": 0
+    },
+    {
+     "who": "ramon#room",
+     "pose": "point",
+     "at": "L0+0.2"
+    },
+    {
+     "who": "ramon#room",
+     "look": "camera",
+     "at": "L0+0.2"
+    },
+    {
+     "sfx": "click",
+     "gain": -4,
+     "at": "L-0.1"
+    },
+    {
+     "sfx": "drum",
+     "gain": -14,
+     "at": "L0"
+    }
+   ]
+  },
+  {
+   "id": "reveal",
+   "cams": [
+    {
+     "at": 0,
+     "target": "window",
+     "frame": "ms",
+     "angle": 0,
+     "pitch": 2,
+     "move": "pull",
+     "amount": 0.3,
+     "offset": [
+      0,
+      -0.1,
+      0
+     ]
+    }
+   ],
+   "dur": 2.6,
+   "do": [
+    {
+     "set": "ventana.persiana",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1.6,
+       0,
+       "inOut"
+      ]
+     ]
+    },
+    {
+     "set": "night",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1.6,
+       0.2,
+       "inOut"
+      ]
+     ]
+    },
+    {
+     "sfx": "motor",
+     "gain": -14,
+     "at": 0
+    },
+    {
+     "sfx": "riser",
+     "gain": -10,
+     "at": 0
+    },
+    {
+     "sfx": "sparkle",
+     "gain": -8,
+     "at": 1.5
+    },
+    {
+     "sfx": "tada",
+     "gain": -10,
+     "at": 1.6
+    },
+    {
+     "text": "ERA LA PERSIANA 💀",
+     "style": "stamp",
+     "dur": 1.0,
+     "at": 1.6,
+     "textOpts": {
+      "y": 560,
+      "size": 86,
+      "rot": -5
+     }
+    },
+    {
+     "fx": "flash",
+     "dur": 0.2,
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "id": "doce",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "cu",
+     "angle": 0,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.5
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Doce años mirando una persiana.",
+    "ex": 0.8
+   },
+   "hold": 0.5,
+   "do": [
+    {
+     "who": "ramon#room",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "blank",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "pose": "neutral",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "braam",
+     "gain": -10,
+     "at": 0
+    },
+    {
+     "sfx": "glitch",
+     "gain": -12,
+     "at": "L+0.0"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.3,
+     "amount": 0.6,
+     "at": "L+0.0"
+    }
+   ]
+  },
+  {
+   "id": "ahora",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "mcu",
+     "angle": 15,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L0+0.05",
+     "target": "gaviota",
+     "frame": "ms",
+     "angle": 15,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      0,
+      -0.1,
+      0
+     ]
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Ahora tengo vistas al mar…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "y la gaviota me cobra alquiler.",
+     "ex": 0.9,
+     "gap": 0.15
+    }
+   ],
+   "hold": 0.5,
+   "do": [
+    {
+     "who": "quim#room",
+     "pose": "presentBoth",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "gull",
+     "gain": -12,
+     "at": 0.2
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "L1-0.30",
+       0
+      ],
+      [
+       "L1-0.20",
+       1
+      ],
+      [
+       "L1-0.05",
+       0.1
+      ],
+      [
+       "L1+0.00",
+       0
+      ],
+      [
+       "L1+0.10",
+       1
+      ],
+      [
+       "L1+0.25",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "💶 ALQUILER",
+     "style": "stamp",
+     "dur": 1.4,
+     "at": "L1-0.3",
+     "textOpts": {
+      "y": 520,
+      "size": 76,
+      "rot": 5
+     }
+    },
+    {
+     "sfx": "cash",
+     "gain": -8,
+     "at": "L1-0.25"
+    }
+   ]
+  },
+  {
+   "id": "pregunta",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "mcu",
+     "angle": -15,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "¿Y tú qué ves desde tu ventana?",
+    "ex": 0.8
+   },
+   "hold": 1.3,
+   "do": [
+    {
+     "who": "quim#room",
+     "pose": "shrug",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "¿QUÉ VES DESDE TU VENTANA? 👇",
+     "style": "caption",
+     "until": "E",
+     "at": "L+0.0",
+     "textOpts": {
+      "y": 480,
+      "size": 52
+     }
+    },
+    {
+     "sfx": "pop",
+     "gain": -14,
+     "at": "L+0.05"
+    },
+    {
+     "sfx": "logo",
+     "gain": -16,
+     "at": "L+0.5"
+    }
+   ]
+  }
+ ]
+}
