@@ -324,7 +324,9 @@ export class Overlay {
         if (e.options) {
           e.options.forEach((op: string, i: number) => {
             const k = EASE.backOut(clamp((lt - 0.15 - i * 0.1) / 0.25));
-            this.sticker(op, W / 2 + (i === 0 ? -230 : 230), y + 170, { size: 46, bg: i === 0 ? '#FF5A1F' : '#29C5F6', fg: '#fff', rot: i === 0 ? -4 : 4, scale: k * (1 - outK * 0.6), alpha, shadow: '#111' });
+            const n = e.options.length;
+            const dx = n === 2 ? (i === 0 ? -230 : 230) : (i - (n - 1) / 2) * 310;
+            this.sticker(op, W / 2 + dx, y + 170, { size: 46, bg: ['#FF5A1F', '#29C5F6', '#34C759', '#FFD23F'][i % 4], fg: '#fff', rot: i % 2 === 0 ? -4 : 4, scale: k * (1 - outK * 0.6), alpha, shadow: '#111' });
           });
         }
         break;

@@ -1,0 +1,794 @@
+{
+ "id": "ep07-aire-18",
+ "series": "D",
+ "title": "¿Pones el aire a 18 grados?",
+ "fps": 30,
+ "set": "piso",
+ "setOptions": {
+  "oldWindow": true
+ },
+ "post": {
+  "ao": true,
+  "dof": true,
+  "bloom": false
+ },
+ "meta": {
+  "badge": {
+   "series": "¿Cuánto cuesta realmente?",
+   "ep": "EP.02"
+  },
+  "stop": 12,
+  "reverbWet": 0.05,
+  "subY": 1420
+ },
+ "score": {
+  "stop": 24,
+  "share": 23,
+  "retention": 20,
+  "original": 13,
+  "comments": 15,
+  "total": 95
+ },
+ "amb": [
+  {
+   "name": "room",
+   "at": 0,
+   "gain": -32
+  }
+ ],
+ "cast": {
+  "ramon": {
+   "pos": [
+    0.45,
+    -1.85
+   ],
+   "rotY": -8,
+   "emo": "neutral"
+  },
+  "marc": {
+   "pos": [
+    -0.95,
+    -0.35
+   ],
+   "rotY": 40,
+   "emo": "happy",
+   "props": [
+    "remote"
+   ]
+  },
+  "toni": {
+   "pos": [
+    2.6,
+    -1.1
+   ],
+   "rotY": -90,
+   "visible": false
+  }
+ },
+ "thumbnail": {
+  "beat": "hook",
+  "offset": 1.4,
+  "texts": [
+   {
+    "style": "hook",
+    "text": "¿PONES EL AIRE A 18 °C?",
+    "y": 460,
+    "size": 80
+   },
+   {
+    "style": "stamp",
+    "text": "+48 % EN LA FACTURA",
+    "y": 1380,
+    "size": 96
+   }
+  ]
+ },
+ "publish": {
+  "title": "¿Pones el aire a 18 grados? Tu factura llora",
+  "hook": "¿Pones el aire a 18 grados? Tu factura acaba de llorar.",
+  "description": "Según el IDAE, cada grado que bajas el aire acondicionado sube el consumo entre un 6 y un 8 %. De 26 a 18 °C son 8 grados: al menos un 48 % más. Recomendación: 24–26 °C y persianas bajadas en las horas de sol.",
+  "cta": "¿A cuántos grados lo pones tú? 👇",
+  "hashtags": [
+   "#aireacondicionado",
+   "#ahorro",
+   "#factura",
+   "#calor",
+   "#datos"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "cam": {
+    "target": "ac",
+    "frame": "mcu",
+    "angle": -10,
+    "pitch": -6,
+    "move": "crash",
+    "amount": 0.3,
+    "offset": [
+     0,
+     -0.35,
+     0
+    ]
+   },
+   "pre": 0.05,
+   "say": {
+    "who": "narradora",
+    "text": "¿Pones el aire a 18 grados?",
+    "spoken": "¿Pones el aire a dieciocho grados?",
+    "ex": 0.95
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "set": "aire.on",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "set": "aire.flow",
+     "keys": [
+      [
+       0,
+       0.3
+      ],
+      [
+       0.6,
+       1
+      ]
+     ]
+    },
+    {
+     "sfx": "beep",
+     "gain": -12,
+     "at": 0.0
+    },
+    {
+     "sfx": "beep",
+     "gain": -12,
+     "at": 0.18
+    },
+    {
+     "sfx": "beep",
+     "gain": -12,
+     "at": 0.36
+    },
+    {
+     "text": "",
+     "style": "bignum",
+     "until": "E",
+     "at": 0.05,
+     "textOpts": {
+      "value": 18,
+      "suffix": " °C",
+      "y": 1080,
+      "size": 300,
+      "roll": 0.35,
+      "color": "#29C5F6",
+      "from": 26
+     }
+    },
+    {
+     "sfx": "boom",
+     "gain": -6,
+     "at": "L-0.35"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.4,
+     "amount": 1.0,
+     "at": "L-0.35"
+    },
+    {
+     "fx": "flash",
+     "dur": 0.12,
+     "at": "L-0.35"
+    }
+   ]
+  },
+  {
+   "id": "llora",
+   "cam": {
+    "target": "ramon",
+    "frame": "cu",
+    "angle": 0,
+    "pitch": 2,
+    "move": "crash",
+    "amount": 0.35,
+    "offset": [
+     0,
+     0.3,
+     0
+    ]
+   },
+   "say": {
+    "who": "narradora",
+    "text": "Tu factura acaba de llorar.",
+    "ex": 0.9
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "ramon",
+     "turn": 0,
+     "dur": 0.08,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "emo": "furious",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "gesture": "tremble",
+     "dur": 1.2,
+     "at": 0.1
+    },
+    {
+     "sfx": "glitch",
+     "gain": -12,
+     "at": 0
+    },
+    {
+     "sfx": "sadtrombone",
+     "gain": -14,
+     "at": "L-0.6"
+    }
+   ]
+  },
+  {
+   "id": "dato",
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": -14,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.2,
+    "offset": [
+     0,
+     0.45,
+     0
+    ]
+   },
+   "say": {
+    "who": "narradora",
+    "text": "Cada grado que bajas, el consumo sube entre un 6 y un 8 %.",
+    "spoken": "Cada grado que bajas, el consumo sube entre un seis y un ocho por ciento."
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "text": "",
+     "style": "bignum",
+     "until": "E",
+     "at": "S+1.3",
+     "textOpts": {
+      "value": 6,
+      "to": 8,
+      "prefix": "+",
+      "suffix": " %",
+      "sub": "DE CONSUMO POR CADA GRADO MENOS",
+      "y": 540,
+      "size": 270,
+      "roll": 0.5
+     }
+    },
+    {
+     "sfx": "cash",
+     "gain": -9,
+     "at": "S+1.6"
+    },
+    {
+     "who": "ramon",
+     "pose": "point",
+     "at": 0.2
+    },
+    {
+     "who": "ramon",
+     "emo": "determined",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "Fuente: IDAE",
+     "style": "source",
+     "until": "E",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "cuenta",
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": 0,
+    "pitch": 2,
+    "move": "push",
+    "amount": 0.2,
+    "offset": [
+     0,
+     0.42,
+     0
+    ]
+   },
+   "say": {
+    "who": "narradora",
+    "text": "De 26 a 18 son 8 grados: casi un 50 % más.",
+    "spoken": "De veintiséis a dieciocho son ocho grados: casi un cincuenta por ciento más.",
+    "ex": 0.9
+   },
+   "hold": 0.0,
+   "do": [
+    {
+     "text": "",
+     "style": "bignum",
+     "until": "E",
+     "at": "S+2.2",
+     "textOpts": {
+      "value": 48,
+      "prefix": "+",
+      "suffix": " %",
+      "sub": "8 GRADOS × 6 % (COMO MÍNIMO)",
+      "y": 560,
+      "size": 300,
+      "roll": 0.5,
+      "color": "#FF5A1F"
+     }
+    },
+    {
+     "sfx": "cash",
+     "gain": -8,
+     "at": "S+2.5"
+    },
+    {
+     "who": "ramon",
+     "pose": "handsHips",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "que",
+   "cam": {
+    "target": "marc",
+    "frame": "cu",
+    "angle": 30,
+    "pitch": 2,
+    "move": "crash",
+    "amount": 0.45
+   },
+   "say": {
+    "who": "marc",
+    "text": "¡¿UN 50 %?!",
+    "spoken": "¡¿Un cincuenta por ciento?!",
+    "ex": 1.0,
+    "emo": "shocked"
+   },
+   "pre": 0.02,
+   "hold": 0.2,
+   "do": [
+    {
+     "who": "marc",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "who": "marc",
+     "gesture": "take",
+     "at": 0
+    },
+    {
+     "sfx": "boom",
+     "gain": -6,
+     "at": 0
+    },
+    {
+     "fx": "shake",
+     "dur": 0.35,
+     "amount": 1.0,
+     "at": 0
+    },
+    {
+     "fx": "flash",
+     "dur": 0.12,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "toni",
+   "cam": {
+    "target": [
+     "ramon",
+     "toni"
+    ],
+    "frame": "mws",
+    "angle": 6,
+    "pitch": 4,
+    "move": "push",
+    "amount": 0.12,
+    "offset": [
+     0,
+     0.45,
+     0
+    ]
+   },
+   "pre": 0.45,
+   "say": [
+    {
+     "who": "toni",
+     "text": "Pues abro la ventana y que corra el aire.",
+     "ex": 0.8,
+     "emo": "smug"
+    },
+    {
+     "who": "narradora",
+     "text": "Con el aire puesto, eso es refrigerar la calle.",
+     "gap": 0.25,
+     "ex": 0.85
+    }
+   ],
+   "hold": 0.3,
+   "do": [
+    {
+     "who": "toni",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "move": [
+      1.6,
+      -0.95
+     ],
+     "dur": 0.45,
+     "at": 0
+    },
+    {
+     "who": "toni",
+     "turn": -35,
+     "dur": 0.25,
+     "at": 0.45
+    },
+    {
+     "who": "toni",
+     "look": "camera",
+     "at": 0.4
+    },
+    {
+     "who": "toni",
+     "pose": "pointSelf",
+     "at": 0.5
+    },
+    {
+     "sfx": "boing",
+     "gain": -14,
+     "at": 0.02
+    },
+    {
+     "text": "EL CUÑADO",
+     "style": "label",
+     "dur": 1.3,
+     "at": 0.4,
+     "textOpts": {
+      "y": 1500
+     }
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       "L0-0.4",
+       0
+      ],
+      [
+       "L0+0.1",
+       0.85,
+       "out"
+      ]
+     ]
+    },
+    {
+     "sfx": "slide",
+     "gain": -12,
+     "at": "L0-0.4"
+    },
+    {
+     "sfx": "wind",
+     "len": 2.2,
+     "gain": -18,
+     "at": "L0"
+    },
+    {
+     "text": "",
+     "style": "money",
+     "at": "L0+0.2",
+     "until": "E",
+     "textOpts": {
+      "x": 600,
+      "y0": 1150,
+      "tx": 330,
+      "ty": 900,
+      "count": 16,
+      "spread": 1.4
+     }
+    },
+    {
+     "sfx": "sadtrombone",
+     "gain": -12,
+     "at": "L1-0.4"
+    },
+    {
+     "who": "ramon",
+     "look": "toni",
+     "at": 0.3
+    },
+    {
+     "who": "ramon",
+     "emo": "furious",
+     "at": "L0"
+    }
+   ]
+  },
+  {
+   "id": "cierra",
+   "cam": {
+    "target": "window",
+    "frame": "ms",
+    "angle": 18,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.2,
+    "offset": [
+     0.3,
+     -0.2,
+     0
+    ]
+   },
+   "dur": 1.4,
+   "do": [
+    {
+     "who": "ramon",
+     "move": [
+      -0.05,
+      -2.55
+     ],
+     "run": true,
+     "dur": 0.45,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "pose": "pull",
+     "at": 0.45
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0.45,
+       0.85
+      ],
+      [
+       0.7,
+       0,
+       "in"
+      ]
+     ]
+    },
+    {
+     "sfx": "whoosh",
+     "gain": -12,
+     "at": 0
+    },
+    {
+     "sfx": "clack",
+     "gain": -6,
+     "at": 0.7
+    },
+    {
+     "fx": "shake",
+     "dur": 0.3,
+     "amount": 0.8,
+     "at": 0.7
+    },
+    {
+     "text": "¡CLAC!",
+     "style": "sfx",
+     "dur": 0.7,
+     "at": 0.7,
+     "textOpts": {
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "id": "consejo",
+   "cam": {
+    "target": "ramon",
+    "frame": "mcu",
+    "angle": 25,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.2,
+    "offset": [
+     0,
+     0.45,
+     0
+    ]
+   },
+   "say": {
+    "who": "narradora",
+    "text": "Lo recomendado: entre 24 y 26 grados, y persianas bajadas en las horas de sol.",
+    "spoken": "Lo recomendado: entre veinticuatro y veintiséis grados, y persianas bajadas en las horas de sol."
+   },
+   "hold": 0.2,
+   "do": [
+    {
+     "who": "ramon",
+     "turn": 30,
+     "dur": 0.3,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0.2
+    },
+    {
+     "who": "ramon",
+     "pose": "presentBoth",
+     "at": 0.3
+    },
+    {
+     "who": "ramon",
+     "emo": "proud",
+     "at": 0.3
+    },
+    {
+     "text": "",
+     "style": "bignum",
+     "until": "E",
+     "at": "S+1.0",
+     "textOpts": {
+      "value": 24,
+      "to": 26,
+      "suffix": " °C",
+      "sub": "TEMPERATURA RECOMENDADA · IDAE",
+      "y": 540,
+      "size": 250,
+      "roll": 0.5,
+      "color": "#34C759"
+     }
+    },
+    {
+     "sfx": "horn",
+     "gain": -12,
+     "at": "S+1.4"
+    },
+    {
+     "set": "ventana.persiana",
+     "keys": [
+      [
+       "S+2.6",
+       0
+      ],
+      [
+       "S+3.6",
+       0.75,
+       "out"
+      ]
+     ]
+    },
+    {
+     "sfx": "rattle",
+     "len": 1.0,
+     "gain": -16,
+     "at": "S+2.6"
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "cam": {
+    "target": "ramon",
+    "frame": "ms",
+    "angle": 6,
+    "pitch": 3,
+    "move": "push",
+    "amount": 0.2,
+    "offset": [
+     -0.2,
+     0.3,
+     0
+    ]
+   },
+   "say": {
+    "who": "narradora",
+    "text": "¿A cuántos grados lo pones tú?",
+    "ex": 0.9
+   },
+   "hold": 1.4,
+   "do": [
+    {
+     "who": "ramon",
+     "turn": 0,
+     "dur": 0.3,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "pose": "present",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "emo": "suspicious",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "¿A CUÁNTOS GRADOS LO PONES?",
+     "style": "poll",
+     "until": "E",
+     "at": 0.2,
+     "textOpts": {
+      "y": 470,
+      "options": [
+       "≤ 20 °C",
+       "24 °C",
+       "26 °C"
+      ]
+     }
+    },
+    {
+     "sfx": "pop",
+     "gain": -14,
+     "at": 0.35
+    },
+    {
+     "sfx": "pop",
+     "gain": -14,
+     "at": 0.45
+    },
+    {
+     "sfx": "pop",
+     "gain": -14,
+     "at": 0.55
+    },
+    {
+     "sfx": "logo",
+     "gain": -14,
+     "at": "L+0.3"
+    }
+   ]
+  }
+ ]
+}
