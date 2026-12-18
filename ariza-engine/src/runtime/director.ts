@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Stage } from './stage';
 import { Character, CharState, NEUTRAL_FACE, NEUTRAL_POSE, Pose, Face } from './characters/rig';
 import { CAST } from './characters/cast';
+import { BlockCharacter } from './characters/blocky';
 import { POSES, FACES, GESTURES, blendPose, blendFace } from './anim/library';
 import { ease, lerp, clamp, noise1, hash, sampleTrack, Key, smooth, EASE } from './anim/ease';
 import { SETS, SetInstance } from './sets/sets';
@@ -40,7 +41,7 @@ const FRAMES: Record<string, { h: number; dy: number }> = {
 export class Director {
   stage: Stage;
   tl!: Timeline;
-  chars: Record<string, Character> = {};
+  chars: Record<string, Character | BlockCharacter> = {};
   headH: Record<string, number> = {};
   set!: SetInstance;
   byType: Record<string, Ev[]> = {};
@@ -61,7 +62,7 @@ export class Director {
       const base = id.split('#')[0];
       const spec = CAST[base];
       if (!spec) throw new Error('Personaje desconocido: ' + id);
-      const c = new Character(spec);
+      const c = (tl as any).meta?.style === 'blocky' ? new BlockCharacter(spec) : new Character(spec);
       sc.add(c.root);
       this.chars[id] = c;
       c.apply(this.neutralState([0, 0, 0]));

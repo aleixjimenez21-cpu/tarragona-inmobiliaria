@@ -1,0 +1,1564 @@
+{
+ "id": "ep09-pueblo-duermen",
+ "series": "PUEBLO",
+ "title": "En este pueblo todos duermen… menos yo",
+ "fps": 30,
+ "set": "pueblo",
+ "setOptions": {
+  "town": true
+ },
+ "post": {
+  "ao": true,
+  "dof": true,
+  "bloom": true
+ },
+ "meta": {
+  "style": "blocky",
+  "subMode": "word",
+  "subY": 1080,
+  "subSize": 104,
+  "reverbWet": 0.03,
+  "noBadge": true
+ },
+ "score": {
+  "stop": 24,
+  "share": 24,
+  "retention": 20,
+  "original": 13,
+  "comments": 15,
+  "total": 96
+ },
+ "amb": [
+  {
+   "name": "night",
+   "at": 0,
+   "gain": -30
+  }
+ ],
+ "cast": {
+  "quim": {
+   "pos": [
+    -60,
+    1.9
+   ],
+   "rotY": 180,
+   "emo": "happy"
+  },
+  "quim#room": {
+   "pos": [
+    1.3,
+    -1.0
+   ],
+   "rotY": -25,
+   "emo": "neutral"
+  },
+  "quim#bed": {
+   "pos": [
+    1.65,
+    0.05,
+    0.6
+   ],
+   "rotY": -70,
+   "emo": "sleep",
+   "pose": "sit",
+   "visible": false
+  },
+  "quim#piso": {
+   "pos": [
+    31.0,
+    -0.3
+   ],
+   "rotY": -40,
+   "emo": "neutral"
+  },
+  "begona": {
+   "pos": [
+    28.1,
+    -0.12,
+    -0.2
+   ],
+   "rotY": 0,
+   "emo": "sleep",
+   "pose": "sit"
+  },
+  "fermin": {
+   "pos": [
+    -57.8,
+    -0.12,
+    -6.55
+   ],
+   "rotY": -29,
+   "emo": "sleep",
+   "pose": "sit"
+  },
+  "toni": {
+   "pos": [
+    -61.8,
+    -3.6
+   ],
+   "rotY": 25,
+   "emo": "sleep",
+   "pose": "crossArms"
+  },
+  "ramon": {
+   "pos": [
+    31.2,
+    -1.4
+   ],
+   "rotY": -20,
+   "emo": "proud"
+  }
+ },
+ "thumbnail": {
+  "beat": "coletilla",
+  "offset": 0.6,
+  "texts": [
+   {
+    "style": "hook",
+    "text": "EN ESTE PUEBLO TODOS DUERMEN…",
+    "y": 420,
+    "size": 64
+   },
+   {
+    "style": "stamp",
+    "text": "MENOS YO",
+    "y": 1400,
+    "size": 120
+   }
+  ]
+ },
+ "publish": {
+  "title": "En este pueblo todos duermen… menos yo",
+  "hook": "En este pueblo todos duermen… menos yo.",
+  "description": "Quim vive en la calle más ruidosa del pueblo: la moto, el camión de la basura y la gaviota. Lo intentó todo… hasta que descubrió el secreto de la vecina. Serie de humor de MG Reus Aluminis (Grupo J. Ariza), carpintería de aluminio en Tarragona desde 1977.",
+  "cta": "¿Qué ruido no te deja dormir a ti? 👇",
+  "hashtags": [
+   "#enestepueblo",
+   "#humor",
+   "#dormir",
+   "#ruido",
+   "#ventanas"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "pre": 0.15,
+   "cams": [
+    {
+     "at": 0,
+     "from": [
+      -55,
+      26,
+      24
+     ],
+     "to": [
+      -57,
+      20,
+      16
+     ],
+     "lookFrom": [
+      -60,
+      0,
+      -9
+     ],
+     "lookTo": [
+      -60,
+      1,
+      -7
+     ],
+     "fov": 42,
+     "dof": 0
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "En este pueblo todos duermen… menos yo.",
+    "ex": 0.75
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "sfx": "cricket",
+     "gain": -20,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "coletilla",
+   "dur": 1.3,
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim",
+     "frame": "ms",
+     "angle": 180,
+     "pitch": 4,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "do": [
+    {
+     "who": "quim",
+     "pose": "hero",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "emo": "smug",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "¡CLACK!",
+     "style": "stamp",
+     "dur": 1.0,
+     "at": 0.15,
+     "textOpts": {
+      "y": 1150,
+      "size": 120,
+      "rot": -6
+     }
+    },
+    {
+     "sfx": "clack",
+     "gain": -4,
+     "at": 0.15
+    },
+    {
+     "sfx": "boom",
+     "gain": -10,
+     "at": 0.15
+    },
+    {
+     "fx": "shake",
+     "dur": 0.3,
+     "amount": 0.8,
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "id": "yo",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim",
+     "frame": "mcu",
+     "angle": 185,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "S+1.4",
+     "target": "t_calle",
+     "frame": "ws",
+     "angle": 170,
+     "pitch": 10,
+     "move": "push",
+     "amount": 0.15,
+     "offset": [
+      0,
+      0.5,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Me llamo Quim y vivo en la calle más ruidosa del pueblo.",
+    "ex": 0.75
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "who": "quim",
+     "pose": "wave",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "set": "moto.x",
+     "keys": [
+      [
+       "S+1.4",
+       -14
+      ],
+      [
+       "E",
+       14
+      ]
+     ]
+    },
+    {
+     "sfx": "motor",
+     "gain": -12,
+     "at": "S+1.4"
+    }
+   ]
+  },
+  {
+   "id": "vecina",
+   "cams": [
+    {
+     "at": 0,
+     "target": "begona",
+     "frame": "mcu",
+     "angle": 10,
+     "pitch": 4,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "La vecina duerme como un tronco.",
+    "ex": 0.7
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "text": "Zzz",
+     "style": "sfx",
+     "until": "E",
+     "at": 0.2,
+     "textOpts": {
+      "x": 800,
+      "y": 430,
+      "size": 110,
+      "rot": -10,
+      "color": "#9fd4ff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "panadero",
+   "cams": [
+    {
+     "at": 0,
+     "target": "fermin",
+     "frame": "ms",
+     "angle": -25,
+     "pitch": 6,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "El panadero se duerme hasta en la plaza.",
+    "ex": 0.7
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Zzz",
+     "style": "sfx",
+     "until": "E",
+     "at": 0.2,
+     "textOpts": {
+      "x": 800,
+      "y": 430,
+      "size": 110,
+      "rot": -10,
+      "color": "#9fd4ff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "toni",
+   "cams": [
+    {
+     "at": 0,
+     "target": "toni",
+     "frame": "ms",
+     "angle": 15,
+     "pitch": 4,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "S+1.3",
+     "target": "toni",
+     "frame": "mcu",
+     "angle": 5,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Y mi primo Toni… se duerme de pie.",
+    "ex": 0.8
+   },
+   "hold": 0.15,
+   "do": [
+    {
+     "who": "toni",
+     "gesture": "wobble",
+     "dur": 3,
+     "at": 0
+    },
+    {
+     "text": "Zzz",
+     "style": "sfx",
+     "until": "E",
+     "at": "S+1.3",
+     "textOpts": {
+      "x": 820,
+      "y": 420,
+      "size": 110,
+      "rot": -10,
+      "color": "#9fd4ff"
+     }
+    },
+    {
+     "sfx": "boing",
+     "gain": -16,
+     "at": "L-0.2"
+    }
+   ]
+  },
+  {
+   "id": "yyo",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "cu",
+     "angle": -10,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.4
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "¿Y yo?",
+    "ex": 0.8
+   },
+   "hold": 0.35,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "who": "toni",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "blank",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "glitch",
+     "gain": -14,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "moto",
+   "cams": [
+    {
+     "at": 0,
+     "target": "t_calle",
+     "frame": "ms",
+     "angle": 160,
+     "pitch": 6,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": "S+1.2",
+     "target": "window",
+     "frame": "ms",
+     "angle": 10,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "A la una pasa la moto.",
+    "ex": 0.8
+   },
+   "hold": 0.2,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "quim",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "set": "town",
+     "keys": [
+      [
+       "S+1.2",
+       0
+      ]
+     ]
+    },
+    {
+     "set": "moto.x",
+     "keys": [
+      [
+       0,
+       -10
+      ],
+      [
+       "S+1.3",
+       10
+      ]
+     ]
+    },
+    {
+     "sfx": "motor",
+     "gain": -6,
+     "at": 0
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       "S+1.2",
+       0.05
+      ],
+      [
+       "S+1.35",
+       0.12
+      ],
+      [
+       "S+1.5",
+       0.04
+      ],
+      [
+       "S+1.65",
+       0.12
+      ],
+      [
+       "S+1.8",
+       0.05
+      ]
+     ]
+    },
+    {
+     "sfx": "rattle",
+     "gain": -8,
+     "at": "S+1.2"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.5,
+     "amount": 0.6,
+     "at": "S+1.2"
+    },
+    {
+     "text": "1:00",
+     "style": "caption",
+     "dur": 1.1,
+     "at": 0,
+     "textOpts": {
+      "y": 520,
+      "size": 64
+     }
+    }
+   ]
+  },
+  {
+   "id": "camion",
+   "cams": [
+    {
+     "at": 0,
+     "target": "t_calle",
+     "frame": "ws",
+     "angle": 200,
+     "pitch": 8,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "S+1.6",
+     "target": "quim#room",
+     "frame": "mcu",
+     "angle": 0,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.35
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "A las cuatro, el camión de la basura.",
+    "ex": 0.8
+   },
+   "hold": 0.2,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "set": "town",
+     "keys": [
+      [
+       "S+1.6",
+       0
+      ]
+     ]
+    },
+    {
+     "set": "camion.x",
+     "keys": [
+      [
+       0,
+       -12
+      ],
+      [
+       "S+1.7",
+       8
+      ]
+     ]
+    },
+    {
+     "sfx": "crash",
+     "gain": -10,
+     "at": "S+0.7"
+    },
+    {
+     "sfx": "crash",
+     "gain": -12,
+     "at": "S+1.2"
+    },
+    {
+     "who": "quim#room",
+     "pose": "handsHead",
+     "at": "S+1.6"
+    },
+    {
+     "who": "quim#room",
+     "emo": "furious",
+     "at": "S+1.6"
+    },
+    {
+     "sfx": "braam",
+     "gain": -14,
+     "at": "S+1.6"
+    },
+    {
+     "text": "4:00",
+     "style": "caption",
+     "dur": 1.4,
+     "at": 0,
+     "textOpts": {
+      "y": 520,
+      "size": 64
+     }
+    }
+   ]
+  },
+  {
+   "id": "gaviota",
+   "cams": [
+    {
+     "at": 0,
+     "target": "gaviota",
+     "frame": "ms",
+     "angle": 15,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3,
+     "offset": [
+      0,
+      -0.1,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Y a las seis… la gaviota.",
+    "ex": 0.8
+   },
+   "hold": 0.6,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "L-0.1",
+       0
+      ],
+      [
+       "L+0.0",
+       1
+      ],
+      [
+       "L+0.2",
+       0.2
+      ],
+      [
+       "L+0.3",
+       1
+      ],
+      [
+       "L+0.5",
+       0
+      ]
+     ]
+    },
+    {
+     "sfx": "gull",
+     "gain": -4,
+     "at": "L-0.05"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.4,
+     "amount": 0.9,
+     "at": "L+0.0"
+    },
+    {
+     "text": "6:00",
+     "style": "caption",
+     "dur": 1.2,
+     "at": 0,
+     "textOpts": {
+      "y": 520,
+      "size": 64
+     }
+    }
+   ]
+  },
+  {
+   "id": "todo",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "ms",
+     "angle": -15,
+     "pitch": 4,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Así que lo intenté todo.",
+    "ex": 0.8
+   },
+   "hold": 0.05,
+   "do": [
+    {
+     "who": "quim#room",
+     "pose": "fist",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "determined",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "riser",
+     "gain": -16,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "tapones",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "cu",
+     "angle": 20,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Tapones… y la oía igual.",
+    "ex": 0.8
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "quim#room",
+     "pose": "handsHead",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "worried",
+     "at": 0
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "L-0.3",
+       0
+      ],
+      [
+       "L-0.2",
+       1
+      ],
+      [
+       "L+0.0",
+       0
+      ]
+     ]
+    },
+    {
+     "sfx": "gull",
+     "gain": -10,
+     "at": "L-0.3"
+    }
+   ]
+  },
+  {
+   "id": "cinta",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#room",
+     "frame": "ms",
+     "angle": 30,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L0+0.05",
+     "target": "window",
+     "frame": "ms",
+     "angle": 8,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Precinté la ventana con cinta…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "y la moto me la despegó.",
+     "ex": 0.85,
+     "gap": 0.1
+    }
+   ],
+   "hold": 0.2,
+   "do": [
+    {
+     "who": "quim#room",
+     "prop": "tape",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "pose": "holdOut",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "proud",
+     "at": 0
+    },
+    {
+     "sfx": "tape",
+     "gain": -10,
+     "at": 0.2
+    },
+    {
+     "sfx": "motor",
+     "gain": -8,
+     "at": "L0+0.05"
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       "L0+0.2",
+       0
+      ],
+      [
+       "L0+0.5",
+       0.35,
+       "out"
+      ]
+     ]
+    },
+    {
+     "sfx": "slide",
+     "gain": -10,
+     "at": "L0+0.25"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.5,
+     "amount": 0.7,
+     "at": "L0+0.2"
+    }
+   ]
+  },
+  {
+   "id": "nana",
+   "cams": [
+    {
+     "at": 0,
+     "target": [
+      "quim#room"
+     ],
+     "frame": "mcu",
+     "angle": -25,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "L0+0.05",
+     "target": "gaviota",
+     "frame": "mcu",
+     "angle": -10,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.3
+    }
+   ],
+   "say": [
+    {
+     "who": "quimvo",
+     "text": "Le canté una nana a la gaviota…",
+     "ex": 0.75
+    },
+    {
+     "who": "quimvo",
+     "text": "y se trajo a sus primas.",
+     "ex": 0.85,
+     "gap": 0.1
+    }
+   ],
+   "hold": 0.5,
+   "do": [
+    {
+     "who": "quim#room",
+     "prop": "tape",
+     "on": false,
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "pose": "presentBoth",
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "emo": "dreamy",
+     "at": 0
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "L1-0.4",
+       0
+      ],
+      [
+       "L1-0.3",
+       1
+      ],
+      [
+       "L1-0.1",
+       0.1
+      ],
+      [
+       "L1+0.0",
+       1
+      ],
+      [
+       "L1+0.2",
+       0
+      ],
+      [
+       "L1+0.3",
+       1
+      ],
+      [
+       "L1+0.5",
+       0
+      ]
+     ]
+    },
+    {
+     "sfx": "gull",
+     "gain": -6,
+     "at": "L1-0.35"
+    },
+    {
+     "sfx": "gull",
+     "gain": -6,
+     "at": "L1-0.05",
+     "pitch": 1.15
+    },
+    {
+     "sfx": "gull",
+     "gain": -5,
+     "at": "L1+0.25",
+     "pitch": 0.9
+    },
+    {
+     "sfx": "sadtrombone",
+     "gain": -14,
+     "at": "L1+0.2"
+    }
+   ]
+  },
+  {
+   "id": "undia",
+   "cams": [
+    {
+     "at": 0,
+     "target": [
+      "quim#piso",
+      "begona"
+     ],
+     "frame": "mws",
+     "angle": 15,
+     "pitch": 5,
+     "move": "push",
+     "amount": 0.2,
+     "offset": [
+      0,
+      0.2,
+      0
+     ]
+    },
+    {
+     "at": "S+1.7",
+     "target": "p_window",
+     "frame": "ms",
+     "angle": 0,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.25,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Hasta que un día descubrí el secreto de la vecina.",
+    "ex": 0.8
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "quim#piso",
+     "pose": "think",
+     "at": 0
+    },
+    {
+     "who": "quim#piso",
+     "emo": "suspicious",
+     "at": 0
+    },
+    {
+     "text": "Zzz",
+     "style": "sfx",
+     "until": "S+1.7",
+     "at": 0,
+     "textOpts": {
+      "x": 260,
+      "y": 460,
+      "size": 110,
+      "rot": -10,
+      "color": "#9fd4ff"
+     }
+    },
+    {
+     "sfx": "drum",
+     "gain": -14,
+     "at": "S+1.7"
+    }
+   ]
+  },
+  {
+   "id": "secreto",
+   "cams": [
+    {
+     "at": 0,
+     "target": "p_window",
+     "frame": "ms",
+     "angle": -12,
+     "pitch": 2,
+     "move": "crash",
+     "amount": 0.25,
+     "offset": [
+      0,
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Ventanas con doble cristal.",
+    "ex": 0.8
+   },
+   "hold": 0.6,
+   "do": [
+    {
+     "set": "p_ventana.open",
+     "keys": [
+      [
+       0,
+       0.6
+      ],
+      [
+       "L-0.2",
+       0.6
+      ],
+      [
+       "L+0.05",
+       0,
+       "in"
+      ]
+     ]
+    },
+    {
+     "sfx": "sparkle",
+     "gain": -14,
+     "at": 0.1
+    },
+    {
+     "text": "¡CLACK!",
+     "style": "stamp",
+     "dur": 1.0,
+     "at": "L+0.05",
+     "textOpts": {
+      "y": 760,
+      "size": 120,
+      "rot": -6
+     }
+    },
+    {
+     "sfx": "clack",
+     "gain": -4,
+     "at": "L+0.05"
+    },
+    {
+     "sfx": "boom",
+     "gain": -10,
+     "at": "L+0.05"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.3,
+     "amount": 0.8,
+     "at": "L+0.05"
+    }
+   ]
+  },
+  {
+   "id": "ramon",
+   "cams": [
+    {
+     "at": 0,
+     "target": "ramon",
+     "frame": "mcu",
+     "angle": -10,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Se las puso Ramón, el de las ventanas.",
+    "ex": 0.7
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "who": "quim#piso",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "pose": "present",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "emo": "proud",
+     "at": 0
+    },
+    {
+     "who": "ramon",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "sfx": "ding2",
+     "gain": -12,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "duermo",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#bed",
+     "frame": "ms",
+     "angle": -20,
+     "pitch": 6,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "S+1.5",
+     "target": "gaviota",
+     "frame": "mcu",
+     "angle": -10,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Ahora yo también duermo como un tronco.",
+    "ex": 0.7
+   },
+   "hold": 0.6,
+   "do": [
+    {
+     "who": "quim#bed",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "quim#room",
+     "visible": false,
+     "at": 0
+    },
+    {
+     "set": "ventana.open",
+     "keys": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "text": "Zzz",
+     "style": "sfx",
+     "until": "S+1.5",
+     "at": 0.2,
+     "textOpts": {
+      "x": 800,
+      "y": 430,
+      "size": 110,
+      "rot": -10,
+      "color": "#9fd4ff"
+     }
+    },
+    {
+     "set": "gaviota.squawk",
+     "keys": [
+      [
+       "S+1.6",
+       0
+      ],
+      [
+       "S+1.7",
+       1
+      ],
+      [
+       "S+1.9",
+       0.1
+      ],
+      [
+       "S+2.0",
+       1
+      ],
+      [
+       "S+2.2",
+       0
+      ],
+      [
+       "S+2.3",
+       1
+      ],
+      [
+       "S+2.5",
+       0
+      ]
+     ]
+    },
+    {
+     "text": "(silencio)",
+     "style": "caption",
+     "dur": 1.2,
+     "at": "S+1.7",
+     "textOpts": {
+      "y": 520,
+      "size": 52
+     }
+    }
+   ]
+  },
+  {
+   "id": "despertador",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim#bed",
+     "frame": "mcu",
+     "angle": -5,
+     "pitch": 2,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "Bueno… hasta que suena el despertador.",
+    "ex": 0.8
+   },
+   "hold": 0.1,
+   "do": [
+    {
+     "sfx": "bell_alarm",
+     "gain": -8,
+     "at": "L-0.1"
+    },
+    {
+     "who": "quim#bed",
+     "emo": "shocked",
+     "at": "L-0.1"
+    },
+    {
+     "who": "quim#bed",
+     "gesture": "jump",
+     "at": "L-0.1"
+    },
+    {
+     "fx": "shake",
+     "dur": 0.5,
+     "amount": 1.0,
+     "at": "L-0.1"
+    },
+    {
+     "text": "¡RIIING!",
+     "style": "sfx",
+     "dur": 0.9,
+     "at": "L-0.1",
+     "textOpts": {
+      "y": 620,
+      "size": 130
+     }
+    }
+   ]
+  },
+  {
+   "id": "pregunta",
+   "cams": [
+    {
+     "at": 0,
+     "target": "quim",
+     "frame": "mcu",
+     "angle": 180,
+     "pitch": 3,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "say": {
+    "who": "quimvo",
+    "text": "¿Y a ti qué ruido no te deja dormir?",
+    "ex": 0.8
+   },
+   "hold": 1.3,
+   "do": [
+    {
+     "set": "town",
+     "keys": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "quim",
+     "visible": true,
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "pose": "shrug",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "emo": "happy",
+     "at": 0
+    },
+    {
+     "who": "quim",
+     "look": "camera",
+     "at": 0
+    },
+    {
+     "text": "¿QUÉ RUIDO NO TE DEJA DORMIR? 👇",
+     "style": "caption",
+     "until": "E",
+     "at": "L+0.0",
+     "textOpts": {
+      "y": 480,
+      "size": 50
+     }
+    },
+    {
+     "sfx": "pop",
+     "gain": -14,
+     "at": "L+0.05"
+    },
+    {
+     "sfx": "logo",
+     "gain": -16,
+     "at": "L+0.5"
+    }
+   ]
+  }
+ ]
+}

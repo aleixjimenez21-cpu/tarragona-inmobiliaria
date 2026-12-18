@@ -171,6 +171,36 @@ export class Overlay {
   // ── Subtítulos: bloques cortos, palabra activa en el color del personaje.
   subtitles(t: number) {
     const lines = this.tl.lines.filter((l) => l.sub !== false && t >= l.t - 0.02 && t < l.t + l.dur + 0.15);
+    if (this.tl.meta?.subMode === 'word') {
+      for (const ln of lines.slice(-1)) {
+        const ws = ln.words;
+        let cur = -1;
+        for (let i = 0; i < ws.length; i++) if (t >= ws[i].t0 - 0.03) cur = i;
+        if (cur < 0 || t > ws[ws.length - 1].t1 + 0.15) continue;
+        const w = ws[cur];
+        if (cur < ws.length - 1 ? false : t > w.t1 + 0.15) continue;
+        const word = w.w.toLowerCase().replace(/^[¿¡"«(]+|[,;:"».!?…)]+$/g, '');
+        const g = this.ctx;
+        const size = this.tl.meta?.subSize ?? 104;
+        g.font = `${size}px ${FONT_HEAD}`;
+        g.textBaseline = 'middle';
+        g.textAlign = 'center';
+        g.lineJoin = 'round';
+        const pop = EASE.backOut(clamp((t - w.t0 + 0.03) / 0.12));
+        const mw = g.measureText(word).width;
+        const fit = Math.min(1, 940 / Math.max(1, mw));
+        g.save();
+        g.translate(W / 2, this.tl.meta?.subY ?? 1100);
+        g.scale(fit * (0.75 + 0.25 * pop), fit * (0.75 + 0.25 * pop));
+        g.lineWidth = size * 0.24;
+        g.strokeStyle = '#111';
+        g.strokeText(word, 0, 0);
+        g.fillStyle = '#ffffff';
+        g.fillText(word, 0, 0);
+        g.restore();
+      }
+      return;
+    }
     for (const ln of lines.slice(-1)) {
       const chunks = chunkWords(ln.words, 16);
       const ch = chunks.find((c) => t >= c[0].t0 - 0.05 && t < c[c.length - 1].t1 + 0.12) || (t >= ln.t + ln.dur ? chunks[chunks.length - 1] : null);

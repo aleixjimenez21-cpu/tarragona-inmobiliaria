@@ -38,6 +38,8 @@ PROFILES = {
     'narrador':  {'ref': 'davefx', 'ex': 0.4, 'cfg': 0.5, 'pitch': -1.0, 'eq': 'bass=g=4:f=110'},
     'narradora': {'ref': 'ef_dora', 'ex': 0.9, 'cfg': 0.3, 'pitch': 0.0, 'rate': 1.12,
                   'eq': 'highpass=f=90,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=0.1:ratio=4:attack=5:release=60'},
+    'quimvo':    {'ref': 'em_alex', 'ex': 0.7, 'cfg': 0.35, 'pitch': 2.5, 'rate': 1.08,
+                  'eq': 'highpass=f=110,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=0.1:ratio=3:attack=5:release=60'},
     'asistente': {'ref': 'ef_dora', 'ex': 0.3, 'cfg': 0.5, 'pitch': 0.0, 'eq': 'highpass=f=300,lowpass=f=6500'},
 }
 

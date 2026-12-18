@@ -20,7 +20,7 @@ export interface CharacterSpec {
     shoulderW: number;
     armThick: number;
   };
-  outfit: { top: string; topAccent?: string; sleeves: 'short' | 'long' | 'none'; pants: string; shoes: string; style: 'polo' | 'hoodie' | 'tank' | 'robe' | 'blazer' };
+  outfit: { top: string; topAccent?: string; sleeves: 'short' | 'long' | 'none'; pants: string; shoes: string; style: 'polo' | 'hoodie' | 'tank' | 'robe' | 'blazer' | 'overall' };
   hair: { style: 'bald-sides' | 'quiff' | 'slick' | 'combover' | 'bob' | 'buzz'; color: string };
   face: {
     nose: 'bulb' | 'small' | 'long' | 'button';

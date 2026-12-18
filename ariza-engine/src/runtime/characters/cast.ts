@@ -105,4 +105,23 @@ export const CAST: Record<string, CharacterSpec> = {
     face: { iris: '#3f6890',  nose: 'small', glasses: 'sun-head', browColor: '#8b6a2e', browThick: 0.9, eyeScale: 1.18, lips: '#b4233a' },
     accessories: [],
   },
+  /** QUIM — el protagonista del formato "En este pueblo…". Chaval del barrio, gorra naranja y peto de trabajo. */
+  quim: {
+    id: 'quim',
+    name: 'Quim',
+    skin: PALETTE.skinA,
+    build: {
+      height: 0.84,
+      torso: T([0, 0, 0.17, 0, 0.2, 0.1, 0.21, 0.26, 0.225, 0.42, 0.21, 0.52, 0.12, 0.6, 0, 0.62]),
+      legLen: 0.6,
+      headR: 0.3,
+      headScale: [1, 1, 0.95],
+      shoulderW: 0.22,
+      armThick: 0.045,
+    },
+    outfit: { top: '#F4F1EA', sleeves: 'short', pants: '#2F6DB5', shoes: '#FF6A1F', style: 'overall' },
+    hair: { style: 'quiff', color: '#4a2c1a' },
+    face: { iris: '#5b3a22', nose: 'small', browColor: '#2e1c12', browThick: 1.2, eyeScale: 1.3 },
+    accessories: [],
+  },
 };

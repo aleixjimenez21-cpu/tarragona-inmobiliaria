@@ -3,6 +3,7 @@ import { matte, tileTexture, texturedMatte, woodTexture, vinyl, PALETTE, alumini
 import { slidingWindow, acSplit, sofa, tv, plant, frame, ceilingLamp, fridge, counter, thermostat, Prop } from '../props/products';
 import type { Stage } from '../stage';
 import { buildHotel } from './hotel';
+import { buildPueblo } from './pueblo';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Biblioteca de escenarios. Cada set expone: props controlables, anclas con
@@ -463,4 +464,5 @@ export const SETS: Record<string, (s: Stage, o?: any) => SetInstance> = {
   patio: buildPatio,
   estudio: buildEstudio,
   hotel: buildHotel,
+  pueblo: buildPueblo,
 };

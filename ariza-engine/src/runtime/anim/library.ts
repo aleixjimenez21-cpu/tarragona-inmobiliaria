@@ -48,6 +48,7 @@ const F = (o: Partial<Face>): Face => ({ ...NEUTRAL_FACE, ...o });
 
 export const FACES: Record<string, Face> = {
   neutral: F({}),
+  sleep: F({ lid: 1, smile: 0.15, open: 0.12, browH: -0.1 }),
   happy: F({ smile: 0.85, browH: 0.4, lid: 0.15, low: 0.25 }),
   laugh: F({ smile: 1, open: 0.55, browH: 0.6, lid: 0.55, low: 0.6 }),
   angry: F({ browA: 0.75, browH: -0.4, smile: -0.6, lid: 0.25, pupil: 0.85, width: 0.9 }),
@@ -135,5 +136,7 @@ export const CHAR_COLORS: Record<string, string> = {
   begona: '#FF6FB5',
   narrador: '#FFD23F',
   narradora: '#FFD23F',
+  quimvo: '#FF6A1F',
+  quim: '#FF6A1F',
   asistente: '#7FD3FF',
 };

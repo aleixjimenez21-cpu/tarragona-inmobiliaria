@@ -1,0 +1,147 @@
+{
+ "id": "ep08-clienta-barata",
+ "series": "POV",
+ "title": "POV: la clienta que quiere ventanas baratas",
+ "fps": 30,
+ "set": "piso",
+ "setOptions": {"oldWindow": true},
+ "post": {"ao": true, "dof": true, "bloom": false},
+ "meta": {"style": "blocky", "badge": {"series": "POV", "ep": "EP.01"}, "reverbWet": 0.04, "subY": 1420},
+ "score": {"stop": 23, "share": 23, "retention": 20, "original": 14, "comments": 15, "total": 95},
+ "amb": [{"name": "room", "at": 0, "gain": -32}],
+ "cast": {
+  "begona": {"pos": [-0.45, -1.3], "rotY": 55, "emo": "smug"},
+  "ramon": {"pos": [0.75, -1.15], "rotY": -55, "emo": "neutral", "props": ["tablet"]},
+  "toni": {"pos": [2.6, -1.1], "rotY": -90, "visible": false}
+ },
+ "thumbnail": {"beat": "hook", "offset": 1.0, "texts": [
+   {"style": "hook", "text": "POV: LA CLIENTA PIDE PRESUPUESTO", "y": 460, "size": 70},
+   {"style": "stamp", "text": "PERO BARATAS", "y": 1380, "size": 100}]},
+ "publish": {
+  "title": "POV: la clienta que quiere ventanas baratas",
+  "hook": "Quiero ventanas nuevas. Pero baratas.",
+  "description": "Ventanas que aíslen del frío, del calor y del ruido… y a precio de amigo. Y luego llega el cuñado con la silicona. Sketch de humor de MG Reus Aluminis, carpintería de aluminio en Tarragona desde 1977.",
+  "cta": "¿Te ha pasado algo así? Cuéntalo 👇",
+  "hashtags": ["#pov", "#humor", "#ventanas", "#cuñado", "#reformas"]
+ },
+ "beats": [
+  {"id": "hook",
+   "cam": {"target": "begona", "frame": "cu", "angle": 20, "pitch": 2, "move": "crash", "amount": 0.35},
+   "pre": 0.05,
+   "say": {"who": "begona", "text": "Quiero ventanas nuevas. Pero baratas.", "ex": 0.85, "emo": "smug"},
+   "hold": 0.05,
+   "do": [
+    {"who": "begona", "look": "camera", "at": 0},
+    {"who": "begona", "pose": "crossArms", "at": 0},
+    {"text": "POV: LA CLIENTA PIDE PRESUPUESTO", "style": "hook", "until": "E", "at": 0, "textOpts": {"y": 470, "size": 62}},
+    {"sfx": "pop", "gain": -12, "at": 0},
+    {"text": "PERO BARATAS", "style": "stamp", "dur": 1.0, "at": "L-0.6", "textOpts": {"y": 1180, "size": 96}},
+    {"sfx": "boom", "gain": -8, "at": "L-0.6"},
+    {"fx": "shake", "dur": 0.3, "amount": 0.8, "at": "L-0.6"}
+   ]},
+  {"id": "ramon1",
+   "cam": {"target": "ramon", "frame": "mcu", "angle": -15, "pitch": 2, "move": "push", "amount": 0.15},
+   "say": {"who": "ramon", "text": "Claro. ¿Qué buscas?", "ex": 0.5},
+   "hold": 0.0,
+   "do": [{"who": "ramon", "emo": "happy", "at": 0}, {"who": "ramon", "pose": "tablet", "at": 0}, {"sfx": "type", "gain": -14, "at": 0.1}]},
+  {"id": "lista",
+   "cam": {"target": "begona", "frame": "mcu", "angle": 25, "pitch": 2, "move": "push", "amount": 0.2},
+   "say": {"who": "begona", "text": "Que aíslen del frío, del calor, del ruido, que no entre polvo…", "ex": 0.9},
+   "hold": 0.0,
+   "do": [
+    {"who": "begona", "pose": "point", "at": 0},
+    {"who": "begona", "gesture": "wag", "dur": 2.5, "at": 0.3},
+    {"text": "FRÍO ✅", "style": "label", "dur": 3.6, "at": "S+1.2", "textOpts": {"y": 620, "x": 300}},
+    {"sfx": "ding", "gain": -12, "at": "S+1.2"},
+    {"text": "CALOR ✅", "style": "label", "dur": 3.0, "at": "S+1.8", "textOpts": {"y": 740, "x": 780}},
+    {"sfx": "ding", "gain": -12, "at": "S+1.8"},
+    {"text": "RUIDO ✅", "style": "label", "dur": 2.4, "at": "S+2.4", "textOpts": {"y": 860, "x": 300}},
+    {"sfx": "ding", "gain": -12, "at": "S+2.4"},
+    {"text": "POLVO ✅", "style": "label", "dur": 1.8, "at": "S+3.1", "textOpts": {"y": 980, "x": 780}},
+    {"sfx": "ding2", "gain": -12, "at": "S+3.1"}
+   ]},
+  {"id": "solas",
+   "cam": {"target": "begona", "frame": "cu", "angle": 10, "pitch": 2, "move": "crash", "amount": 0.4},
+   "say": {"who": "begona", "text": "…y que se limpien solas.", "ex": 0.8},
+   "hold": 0.05,
+   "do": [{"who": "begona", "emo": "dreamy", "at": 0}, {"who": "begona", "look": "camera", "at": 0}, {"sfx": "sparkle", "gain": -12, "at": 0.2}]},
+  {"id": "freeze",
+   "cam": {"target": "ramon", "frame": "cu", "angle": -5, "pitch": 2, "move": "crash", "amount": 0.5},
+   "dur": 1.1,
+   "do": [
+    {"who": "ramon", "emo": "blank", "at": 0}, {"who": "ramon", "look": "camera", "at": 0},
+    {"sfx": "glitch", "gain": -10, "at": 0}, {"sfx": "scratch", "gain": -12, "at": 0},
+    {"fx": "shake", "dur": 0.25, "amount": 0.5, "at": 0},
+    {"text": "ERROR 404: VENTANA NO ENCONTRADA", "style": "caption", "dur": 1.0, "at": 0.1, "textOpts": {"y": 1180, "size": 44}}
+   ]},
+  {"id": "amigo",
+   "cam": {"target": ["begona", "ramon"], "frame": "mws", "angle": 0, "pitch": 4, "move": "push", "amount": 0.12, "offset": [0, 0.35, 0]},
+   "say": [
+    {"who": "begona", "text": "¿Y no me haces precio de amigo?", "ex": 0.85, "emo": "scheming"},
+    {"who": "ramon", "text": "Señora, nos conocemos desde hace dos minutos.", "gap": 0.2, "ex": 0.6, "emo": "annoyed"}
+   ],
+   "hold": 0.1,
+   "do": [
+    {"who": "begona", "pose": "presentBoth", "at": 0},
+    {"who": "ramon", "pose": "crossArms", "at": "L1-0.3"},
+    {"who": "ramon", "look": "camera", "at": "L1-0.3"},
+    {"sfx": "sadtrombone", "gain": -14, "at": "L1-0.1"}
+   ]},
+  {"id": "toni",
+   "cam": {"target": "toni", "frame": "mcu", "angle": -20, "pitch": 3, "move": "crash", "amount": 0.4, "offset": [0, 0.3, 0]},
+   "pre": 0.4,
+   "say": {"who": "toni", "text": "Yo te las pongo por la mitad. Con silicona.", "ex": 0.8, "emo": "smug"},
+   "hold": 0.05,
+   "do": [
+    {"who": "toni", "visible": true, "at": 0},
+    {"who": "toni", "move": [1.75, -0.7], "dur": 0.4, "at": 0},
+    {"who": "toni", "turn": -30, "dur": 0.2, "at": 0.4},
+    {"who": "toni", "look": "camera", "at": 0.4},
+    {"who": "toni", "pose": "pointSelf", "at": 0.45},
+    {"sfx": "whip", "gain": -10, "at": 0},
+    {"sfx": "boing", "gain": -14, "at": 0.4},
+    {"text": "EL CUÑADO", "style": "label", "dur": 1.4, "at": 0.45, "textOpts": {"y": 1500}}
+   ]},
+  {"id": "trato",
+   "cam": {"target": "begona", "frame": "cu", "angle": 30, "pitch": 2, "move": "crash", "amount": 0.4},
+   "say": {"who": "begona", "text": "¡Trato hecho!", "ex": 1.0, "emo": "happy"},
+   "hold": 0.05,
+   "do": [{"who": "begona", "pose": "celebrate", "at": 0}, {"who": "begona", "gesture": "hop", "at": 0}, {"sfx": "tada", "gain": -12, "at": 0}]},
+  {"id": "facepalm",
+   "cam": {"target": "ramon", "frame": "mcu", "angle": -10, "pitch": 2, "move": "push", "amount": 0.2},
+   "dur": 1.0,
+   "do": [{"who": "ramon", "pose": "facepalm", "at": 0}, {"who": "ramon", "emo": "sad", "at": 0}, {"sfx": "braam", "gain": -12, "at": 0.1}]},
+  {"id": "despues",
+   "cam": {"target": "window", "frame": "ms", "angle": 15, "pitch": 3, "move": "push", "amount": 0.15, "offset": [0.3, -0.2, 0]},
+   "dur": 1.4,
+   "do": [
+    {"text": "3 DÍAS DESPUÉS…", "style": "title", "dur": 1.3, "at": 0},
+    {"sfx": "riser", "gain": -14, "at": 0}
+   ]},
+  {"id": "viento",
+   "cam": {"target": "begona", "frame": "mcu", "angle": 15, "pitch": 2, "move": "push", "amount": 0.2},
+   "say": {"who": "begona", "text": "¿Ramón? ¿Tienes un momento?", "ex": 0.7, "emo": "worried"},
+   "hold": 0.2,
+   "do": [
+    {"who": "toni", "visible": false, "at": 0},
+    {"who": "begona", "pose": "crossArms", "at": 0},
+    {"who": "begona", "gesture": "shiver", "dur": 3, "at": 0},
+    {"who": "begona", "look": "camera", "at": 0},
+    {"set": "ventana.open", "keys": [[0, 0.1], [0.3, 0.25], [0.6, 0.08], [0.9, 0.3], [1.3, 0.1], [1.7, 0.3], [2.2, 0.1]]},
+    {"sfx": "wind", "gain": -10, "at": 0},
+    {"sfx": "rattle", "gain": -12, "at": 0.3},
+    {"sfx": "rattle", "gain": -12, "at": 1.3}
+   ]},
+  {"id": "cta",
+   "cam": {"target": "ramon", "frame": "mcu", "angle": -15, "pitch": 2, "move": "push", "amount": 0.2},
+   "say": {"who": "ramon", "text": "Te paso presupuesto. Del bueno.", "ex": 0.6, "emo": "smug"},
+   "hold": 0.8,
+   "do": [
+    {"who": "ramon", "pose": "tablet", "at": 0},
+    {"who": "ramon", "look": "camera", "at": 0},
+    {"sfx": "cash", "gain": -10, "at": "L-0.2"},
+    {"text": "¿TE HA PASADO? 👇", "style": "caption", "until": "E", "at": "L+0.1", "textOpts": {"y": 470, "size": 52}},
+    {"sfx": "logo", "gain": -14, "at": "L+0.3"}
+   ]}
+ ]
+}
