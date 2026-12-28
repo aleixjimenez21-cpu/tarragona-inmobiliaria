@@ -162,8 +162,8 @@ void main(){
       if (ver !== visible) { visible = ver; lienzo.style.visibility = ver ? '' : 'hidden'; }
       if (!ver) return;
       const ya = performance.now(), dt = ya - antes; antes = ya;
-      if (!e.fijo && dt > 26 && dt < 200) lentos++; else if (lentos > 0) lentos -= .5;
-      if (lentos > 10 && escala > .3) { escala *= .62; lentos = 0; this.preparar(texto); }
+      if (!e.fijo && dt > 45 && dt < 200) lentos++; else if (lentos > 0) lentos -= .5;
+      if (lentos > 10 && escala > .5) { escala *= .62; lentos = 0; this.preparar(texto); }
       mx += (tx - mx) * .06; my += (ty - my) * .06;
       const { pr, u } = e.t < e.corte ? frente : rayos;
       gl.useProgram(pr); gl.uniform2f(u.R, lienzo.width, lienzo.height); gl.uniform1f(u.t, e.t); gl.uniform1f(u.corte, e.corte);

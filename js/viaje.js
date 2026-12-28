@@ -438,8 +438,9 @@
   function bucle(ahora) {
     pedido = 0;
     const tarda = ahora - reloj, dt = Math.min(.05, tarda / 1000 || 0); reloj = ahora;
-    if (tarda > 30 && tarda < 250) lentos++; else if (lentos > 0) lentos -= .5;
-    if (lentos > 9 && calidad > .45) { calidad *= .7; lentos = 0; medir(); }
+    /* 33 ms es el modo de bajo consumo del iPhone, que va a 30 imágenes por segundo: ahí no hay que bajar nada */
+    if (tarda > 45 && tarda < 250) lentos++; else if (lentos > 0) lentos -= .5;
+    if (lentos > 9 && calidad > .6) { calidad *= .8; lentos = 0; medir(); }
     if (arrancado && t < DURACION) { t = Math.min(DURACION, t + dt * prisa); if (t >= DURACION) acabar(); }
     const d = yMeta - y;
     y = Math.abs(d) < .4 ? yMeta : y + d * (1 - Math.exp(-dt * 11));
