@@ -41,7 +41,15 @@
 
   /* Se encienden al llegar a su altura */
   const ver = new IntersectionObserver(es => es.forEach(o => { if (o.isIntersecting) { o.target.classList.add('ve'); ver.unobserve(o.target); } }), { rootMargin: '0px 0px -28% 0px', threshold: .15 });
-  todos('.servicio').forEach(e => ver.observe(e)); ver.observe($('escala'));
+  ver.observe($('escala'));
+
+  /* Servicios: al bajar se abre una tira y se cierran las otras; también al tocarlas */
+  const serv = $('servicios'), fijos = serv.querySelector('.fijos'), tiras = todos('.tira'); let hs = 0, abierta = 0;
+  const abrirTira = i => { if (i === abierta) return; abierta = i; tiras.forEach((t, k) => t.classList.toggle('abre', k === i)); };
+  const tirar = () => { if (hs) abrirTira(Math.max(0, Math.min(2, Math.floor((-serv.getBoundingClientRect().top + hs * .08) / (hs * .55))))); };
+  const medirTiras = () => { if (quieto) return; serv.classList.add('pasa'); const h = fijos.offsetHeight; if (h === hs) return; hs = h; serv.style.height = hs * 2.6 + 'px'; tirar(); };
+  tiras.forEach((t, i) => t.addEventListener('click', e => { if (hs && i !== abierta && !e.target.closest('a')) scrollTo({ top: serv.getBoundingClientRect().top + scrollY + hs * (.55 * i + .2), behavior: 'smooth' }); }));
+  medirTiras(); addEventListener('scroll', () => requestAnimationFrame(tirar), { passive: true }); addEventListener('resize', medirTiras);
 
   /* Proyectos: al bajar, cada uno entra de lado y tapa al anterior */
   const pista = $('pista'), ventana = pista.querySelector('.ventana'), mundos = todos('.mundo'), indice = $('indice');
@@ -53,9 +61,18 @@
     a.href = '#' + m.id; s.textContent = m.dataset.nombre; a.setAttribute('aria-label', m.dataset.nombre); if (i > 2) a.className = 'fin';
     a.append(s); a.addEventListener('click', e => { if (enLado) { e.preventDefault(); irA(i); } }); indice.append(a); return a;
   });
+  /* Ver más: el problema, lo que hice, el resultado y lo que aprendí */
+  const cerrarSaber = () => todos('.saber.si').forEach(s => { s.classList.remove('si'); s.parentNode.querySelector('.mas').setAttribute('aria-expanded', 'false'); pista.firstElementChild.classList.remove('leyendo'); });
+  mundos.forEach(m => {
+    const mas = m.querySelector('.mas'), s = m.querySelector('.saber');
+    mas.addEventListener('click', () => { s.scrollTop = 0; s.classList.add('si'); pista.firstElementChild.classList.add('leyendo'); mas.setAttribute('aria-expanded', 'true'); s.querySelector('.menos').focus({ preventScroll: true }); });
+    s.querySelector('.menos').addEventListener('click', () => { cerrarSaber(); mas.focus({ preventScroll: true }); });
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') cerrarSaber(); });
   const irA = i => scrollTo({ top: pista.getBoundingClientRect().top + scrollY + i * PASO * V + (i ? 4 : 0), behavior: quieto ? 'auto' : 'smooth' });
   const activar = i => {
     if (i === aqui) return; aqui = i;
+    cerrarSaber(); const sb = getComputedStyle(mundos[i]); barra.style.setProperty('--color-barra', sb.getPropertyValue('--barra').trim() || sb.color);
     guias.forEach((g, k) => { g.classList.toggle('aqui', k === i); if (k === i) g.setAttribute('aria-current', 'true'); else g.removeAttribute('aria-current'); });
     const s = getComputedStyle(mundos[i]); indice.style.setProperty('--color-guia', s.getPropertyValue('--guia').trim() || s.color);
     /* Solo se mueve el vídeo del proyecto que se ve */
@@ -63,16 +80,15 @@
   };
   const colocar = () => {
     if (!enLado) return;
+    const caja = pista.getBoundingClientRect(); barra.classList.toggle('dentro-de', caja.top < 30 && caja.bottom > 40);
     const L = -pista.getBoundingClientRect().top / (V * PASO), es = mundos.map((m, i) => i ? suave(lim((L - i + ENTRA) / ENTRA)) : 1);
     mundos.forEach((m, i) => { m.style.setProperty('--e', es[i].toFixed(4)); m.style.setProperty('--s', (es[i + 1] || 0).toFixed(4)); m.classList.toggle('fuera', es[i] === 0); });
     let k = 0; es.forEach((e, i) => { if (e > .5) k = i; }); activar(k);
     if (!tocado) { const n = 100 - 76 * suave(lim((L - 2.62) / .62)); poner(n); barrido.value = n; }
   };
   const montar = () => {
-    /* Solo se ponen de lado si todo el texto cabe en la pantalla; si no, van uno debajo de otro */
     pista.classList.add('lado'); V = ventana.offsetHeight;
-    const fila = getComputedStyle(mundos[0]).flexDirection !== 'column';
-    enLado = !quieto && mundos.every(m => { const s = getComputedStyle(m), hueco = V - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom); return m.querySelector('.datos').offsetHeight + (fila ? 0 : 96) <= hueco; });
+    enLado = !quieto;
     pista.classList.toggle('lado', enLado);
     pista.style.height = enLado ? V * (PASO * (mundos.length - 1) + 1.6) + 'px' : '';
     if (!enLado) { mundos.forEach(m => { m.style.removeProperty('--e'); m.style.removeProperty('--s'); }); if (!tocado) poner(50); }
