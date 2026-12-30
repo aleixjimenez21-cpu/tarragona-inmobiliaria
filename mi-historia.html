@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi historia · Aleix Jiménez</title>
+<meta name="description" content="La historia de Aleix Jiménez, contada como un viaje: de vender por internet a la inteligencia artificial, las promotoras y el taller de aluminio de su familia en Tarragona.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://aleixrealestate.com/mi-historia">
+<link rel="icon" href="media/icono.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aleixrealestate.com/mi-historia">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Mi historia · Aleix Jiménez">
+<meta property="og:description" content="De vender por internet a la inteligencia artificial, las promotoras y el taller de aluminio de mi familia en Tarragona.">
+<meta property="og:image" content="https://aleixrealestate.com/media/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="media/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/furgoneta.webp" as="image">
+<link rel="preload" href="media/carretera-movil.webp" as="image" media="(max-width:899px)">
+<link rel="preload" href="media/carretera.webp" as="image" media="(min-width:900px)">
+<link rel="stylesheet" href="css/estilo.css">
+<script>document.documentElement.className = 'js'</script>
+<script>
+/* Navegadores sin WebP (iPhone con iOS 13 o anterior): cada foto que falle se pide en JPG o PNG */
+document.addEventListener('error', function (e) {
+  var i = e.target, m = i.tagName === 'IMG' && /media\/([\w-]+)\.webp$/.exec(i.currentSrc || i.src);
+  if (!m) return;
+  if (i.parentNode.tagName === 'PICTURE') i.parentNode.querySelectorAll('source').forEach(function (s) { s.remove(); });
+  i.src = 'media/compat/' + m[1] + '.jpg';
+}, true);
+</script>
+</head>
+<body>
+<a class="salto" href="#parada-1">Ir a la historia</a>
+
+<a class="volver" href="./">Volver al inicio</a>
+
+<!-- La escena: carretera, furgoneta, puerta e interior se dibujan aquí -->
+<canvas id="escena" role="img" aria-label="Una furgoneta de trabajo de Grup J.Ariza, de noche, parada en una carretera"></canvas>
+<canvas id="destello" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+
+<main>
+  <section id="apertura" aria-label="Apertura">
+    <div class="toma">
+      <i class="espera" aria-hidden="true"></i>
+      <h1 id="titular"><span class="oculto">Aleix Jiménez.</span> Esta es mi historia.</h1>
+      <p class="pista" id="pista">Desliza para abrir la puerta</p>
+      <button class="saltar" id="saltar" type="button">Saltar</button>
+    </div>
+  </section>
+
+  <section id="parada-1" class="parada" data-parada="1" aria-labelledby="t1">
+    <div class="escena"><div class="plano tiendap">
+      <div class="fondo"><div class="escaparate" role="img" aria-label="Recreación de la tienda: contactos de proveedores de ropa, tecnología y perfumes"><svg width="0" height="0" aria-hidden="true"><defs>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#ffe3b8"/><stop offset=".22" stop-color="#a9a6a0"/><stop offset=".6" stop-color="#55585a"/><stop offset="1" stop-color="#1d1f20"/></linearGradient>
+          <linearGradient id="sombra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d6a65"/><stop offset="1" stop-color="#17191a"/></linearGradient>
+        </defs></svg><div class="uno"><svg viewBox="0 0 200 180" aria-hidden="true"><path fill="url(#metal)" d="M70 22 32 38 8 82l28 16 14-20v88h100V78l14 20 28-16-24-44-38-16c-6 15-17 22-30 22S76 37 70 22Z"/><path fill="none" stroke="#0b0c0c" stroke-opacity=".45" stroke-width="3" d="M50 78c4-12 4-22 2-34M150 78c-4-12-4-22-2-34M66 23c7 19 20 28 34 28s27-9 34-28"/></svg><b>Ropa</b></div>
+        <div class="dos"><svg viewBox="0 0 160 130" aria-hidden="true"><path fill="none" stroke="url(#metal)" stroke-width="10" stroke-linecap="round" d="M32 84V70a48 48 0 0 1 96 0v14"/><rect x="18" y="72" width="28" height="48" rx="13" fill="url(#metal)"/><rect x="114" y="72" width="28" height="48" rx="13" fill="url(#sombra)"/></svg><b>Tecnología</b></div>
+        <div class="tres"><svg viewBox="0 0 160 130" aria-hidden="true"><rect x="66" y="6" width="28" height="22" rx="3" fill="url(#metal)"/><rect x="72" y="28" width="16" height="10" fill="url(#sombra)"/><rect x="42" y="38" width="76" height="84" rx="9" fill="url(#metal)"/><path fill="#ffd9a0" fill-opacity=".28" d="M50 74h60v36a5 5 0 0 1-5 5H55a5 5 0 0 1-5-5Z"/></svg><b>Perfumes</b></div></div></div>
+      <div class="frase"><h2 id="t1">Empecé vendiendo por internet</h2><p>Contactos de proveedores, en mi propia tienda.</p><p class="pie">Recreación de la tienda. La original ya no está online.</p></div>
+    </div></div>
+    <div class="escena"><div class="plano movilp">
+      <div class="fondo"><img src="media/web-jn-movil.webp" width="540" height="1168" loading="lazy" decoding="async" alt="La web de JN Alcover, recorrida desde un móvil"><video muted loop playsinline preload="none" data-src="media/web-jn.mp4"></video></div>
+      <div class="frase"><h3 class="titular">Luego hice webs</h3><p>Con un camino claro: entras, entiendes y escribes.</p><p class="pie"><a href="https://www.jnalcover.com/" target="_blank" rel="noopener">Abrir la web de JN Alcover</a></p></div>
+    </div></div>
+    <div class="escena"><div class="plano movilp">
+      <div class="fondo"><img src="media/web-mg-movil.webp" width="540" height="1168" loading="lazy" decoding="async" alt="La web de MG Reus: una ventana corredera se abre y deja ver una terraza"><video muted loop playsinline preload="none" data-src="media/web-mg.mp4"></video></div>
+      <div class="frase"><h3 class="titular">Esta se abre como una ventana</h3><p>La de MG Reus, el negocio de mi familia.</p><p class="pie"><a href="https://mgreusaluminis.com/" target="_blank" rel="noopener">Abrir la web de MG Reus</a></p></div>
+    </div></div>
+    <div class="cierre">
+      <p class="aprendi">Aprendí que una web bonita sin un camino claro no vende.</p>
+      <details><summary>Ver cómo lo hice</summary><div class="detalle">
+        <p>Hace tres años empecé a aprender de negocios online. Lo primero fueron los infoproductos: vendía contactos de proveedores de ropa, tecnología y perfumes. Era yo delante de una pantalla, con una duda que no me dejaba en paz: por qué unos compran y otros se van.</p>
+        <p>Esa duda me llevó a las webs y a los funnels, el camino que sigue una persona desde que te ve hasta que te compra. Ahí aprendí qué se enseña primero, qué se pregunta y cuándo se pide el contacto.</p>
+        <p>Ya sabía qué hacer con las visitas. Me faltaba saber conseguirlas, y probé con la inteligencia artificial.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="viaje" id="viaje-2" data-hacia="2" aria-label="Hacia la parada 2">
+    <div class="toma"><p class="siguiente">Siguiente parada: <span>Modelo de&nbsp;IA</span></p></div>
+  </section>
+
+  <section id="parada-2" class="parada" data-parada="2" aria-labelledby="t2">
+    <div class="escena"><div class="plano cara">
+      <div class="fondo"><img src="media/ava-1.webp" width="399" height="708" loading="lazy" decoding="async" alt="Ava Carter mira a cámara en un supermercado"><img class="alterna" src="media/ava-2.webp" width="399" height="708" loading="lazy" decoding="async" alt=""></div>
+      <div class="frase"><h2 id="t2">Ava no existe</h2><p>La hice yo, con inteligencia artificial.</p><p class="pie"><button type="button" data-reel="ava">Ver sus números</button></p></div>
+    </div></div>
+    <div class="escena"><div class="plano muro">
+      <div class="fondo"><img src="media/ava-visitas.webp" width="840" height="2483" loading="lazy" decoding="async" alt="Catorce reels de Ava Carter con sus visitas, entre 15,9 mil y 171 mil"></div>
+      <div class="frase"><p class="cifra" style="--n:7"><b data-cuenta="916000">916.000</b> <span>visitas con 14 reels</span></p></div>
+    </div></div>
+    <div class="escena"><div class="plano luzp">
+      <div class="fondo"></div>
+      <div class="frase"><p class="ingresos">En menos de un mes, <b>los primeros ingresos.</b></p></div>
+    </div></div>
+    <div class="escena" id="apagon"><div class="plano negro">
+      <div class="fondo"></div>
+      <div class="frase"><p class="golpe">Y entonces cerraron la cuenta de&nbsp;Facebook.</p></div>
+    </div></div>
+    <div class="cierre">
+      <p class="aprendi">Aprendí a conseguir atención. Y que en una plataforma ajena te la pueden apagar.</p>
+      <details><summary>Ver cómo lo hice</summary><div class="detalle">
+        <p>Creé a Ava Carter y publiqué sus vídeos en Instagram y Facebook, con las cuentas enlazadas. Yo hacía el personaje, los vídeos y las publicaciones. Dos reels pasaron de 100.000 visitas cada uno.</p>
+        <p>Todo lo que había montado vivía en una plataforma que no era mía. Una audiencia en terreno ajeno no es un negocio.</p>
+        <p>Busqué un sitio donde esa atención sirviera para algo más duradero: ayudar a las inmobiliarias a encontrar propietarios.</p>
+        <p>La cuadrícula es una captura de sus 14 reels, del 25 de diciembre de 2026.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="viaje" id="viaje-3" data-hacia="3" aria-label="Hacia la parada 3">
+    <div class="toma"><p class="siguiente">Siguiente parada: <span>Captación para inmobiliarias</span></p></div>
+  </section>
+
+  <section id="parada-3" class="parada" data-parada="3" aria-labelledby="t3">
+    <div class="escena"><div class="plano lucesp">
+      <div class="fondo"><svg id="luces" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Luces encendidas de noche, como los municipios de Tarragona"></svg></div>
+      <div class="frase"><h2 id="t3">¿Cuánto vale tu piso?</h2><p>Con esa pregunta, las inmobiliarias podían encontrar pisos que vender.</p></div>
+    </div></div>
+    <div class="escena"><div class="plano calcp">
+      <div class="fondo"><picture><source media="(min-width:700px)" srcset="media/calculadora.webp" width="967" height="630"><img src="media/calculadora-movil.webp" width="621" height="960" loading="lazy" decoding="async" alt="Resultado de la calculadora: un piso de 90 metros en Reus, valorado en 137.500 euros"></picture></div>
+      <div class="frase"><p class="cifra" style="--n:8.6"><b data-cuenta="137500" data-tras=" €">137.500 €</b> <span>calculados al momento</span></p><p class="pie">Piso de ejemplo: 90 m² en Reus, en buen estado.</p></div>
+    </div></div>
+    <div class="cierre">
+      <p class="aprendi">Aprendí que hay que vender antes de perfeccionar.</p>
+      <details><summary>Ver cómo lo hice</summary><div class="detalle">
+        <p>El propietario ponía los datos de su casa en una calculadora y recibía una valoración. Los anuncios en Meta lo traían. Un CRM avisaba a la agencia en cuanto dejaba su contacto.</p>
+        <p>Construí el producto entero.</p>
+        <p>La calculadora se quedó aparcada, pero me dejó cerca del sector. Allí vi otro problema: a quien compra sobre plano hay que enseñarle la casa antes de que exista.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="viaje" id="viaje-4" data-hacia="4" aria-label="Hacia la parada 4">
+    <div class="toma"><p class="siguiente">Siguiente parada: <span>Prospectus</span></p></div>
+  </section>
+
+  <section id="parada-4" class="parada" data-parada="4" aria-labelledby="t4">
+    <div class="escena larga"><div class="plano salon">
+      <div class="fondo"><div class="compara"><img src="media/salon-render.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Salón terminado, con ventanales al mar"><img class="encima" src="media/salon-plano.webp" width="1440" height="810" loading="lazy" decoding="async" alt="El mismo salón, dibujado a línea"><i aria-hidden="true"></i></div></div>
+      <div class="frase"><h2 id="t4">Entrar antes de construir</h2><p>Showrooms 3D para promotoras. Soy cofundador de Prospectus.</p><p class="pie">Salón de Villa Aurea, render 3D.</p></div>
+    </div></div>
+    <div class="cierre">
+      <p class="aprendi">Aprendí que quien compra necesita verse dentro.</p>
+      <details><summary>Ver cómo lo hice</summary><div class="detalle">
+        <p>El comprador recorre su casa desde el móvil cuando todavía es un dibujo: el salón, la luz y las vistas. La promotora enseña el piso sin esperar a la obra.</p>
+        <p>Un plano lo entiende quien lo dibuja. Quien compra necesita otra cosa.</p>
+        <p>Sabía vender, hacer webs, atraer visitas y enseñar lo que aún no existe. Faltaba decidir dónde juntarlo todo. La respuesta estaba en casa.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="viaje" id="viaje-5" data-hacia="5" aria-label="Hacia la parada 5">
+    <div class="toma"><p class="siguiente">Siguiente parada: <span>Grupo J.&nbsp;Ariza</span></p></div>
+  </section>
+
+  <section id="parada-5" class="parada" data-parada="5" aria-labelledby="t5">
+    <div class="escena"><div class="plano reelp">
+      <div class="fondo"><img src="media/reel-secarla.webp" width="540" height="960" loading="lazy" decoding="async" alt="Reel de Grupo J. Ariza: una mano seca el vaho de una ventana"><video muted loop playsinline preload="none" data-src="media/reel-secarla.mp4"></video></div>
+      <div class="frase"><h2 id="t5">Despertar un sector dormido</h2><p>Vídeos hechos con IA sobre ventanas y persianas.</p><p class="pie"><button type="button" data-reel="secarla">Verlo con sonido</button></p></div>
+    </div></div>
+    <div class="escena"><div class="plano muro ocho">
+      <div class="fondo"><img src="media/perfil-visitas.webp" width="1000" height="1330" loading="lazy" decoding="async" alt="Siete reels de Grupo J. Ariza en Instagram con 83,3 mil, 21,6 mil, 110 mil, 13,2 mil, 16,9 mil, 5.411 y 199 mil visitas"></div>
+      <div class="frase"><p class="cifra" style="--n:7.4"><span class="antes">Más de</span> <b style="letter-spacing:.035em" data-cuenta="444000">444.000</b> <span>visitas en 6 días</span></p><p class="pie">Perfil de @grupojariza el 30 de diciembre de 2026.</p></div>
+    </div></div>
+    <div class="cierre">
+      <p class="aprendi">Aprendí que unos pocos vídeos traen casi todo. Por eso no paro en el primero.</p>
+      <details><summary>Ver cómo lo hice</summary><div class="detalle">
+        <p>Yo saco las ideas, hago los vídeos y los publico. Uno llegó a 181.000 visitas al tercer día y ya va por 199.000. Otro va por 110.000 y el más reciente, por 83.300.</p>
+        <figure class="barras" id="barras">
+      <ul>
+        <li><b>199.000</b><i style="--n:100%"></i></li>
+        <li><b>110.000</b><i style="--n:55.3%"></i></li>
+        <li><b>83.300</b><i style="--n:41.9%"></i></li>
+        <li><b>21.600</b><i style="--n:10.9%"></i></li>
+        <li><b>16.900</b><i style="--n:8.49%"></i></li>
+        <li><b>13.200</b><i style="--n:6.63%"></i></li>
+        <li><b>5.411</b><i style="--n:2.72%"></i></li>
+      </ul>
+      <figcaption>Visitas de los siete vídeos del perfil el 30 de diciembre, a escala real.</figcaption>
+    </figure>
+        <p><button type="button" data-reel="ventilar">Abrir el de las 199.000</button></p>
+        <p>Toda esa gente ya está mirando ventanas. Detrás tiene que haber una empresa preparada para atenderla.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="viaje" id="viaje-6" data-hacia="6" aria-label="Hacia la parada 6">
+    <div class="toma"><p class="siguiente">Siguiente parada: <span>El taller de&nbsp;mi&nbsp;familia</span></p></div>
+  </section>
+
+  <section id="parada-6" class="parada" data-parada="6" aria-labelledby="t6">
+    <div class="escena"><div class="plano cara">
+      <div class="fondo"><img src="media/aleix-obra.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Aleix con casco de obra, bajo una estructura metálica"></div>
+      <div class="frase"><h2 id="t6">Lo junté todo en casa</h2><p>En el taller de aluminio que abrió mi abuelo en 1977.</p></div>
+    </div></div>
+    <div class="escena"><div class="plano reelp">
+      <div class="fondo"><img src="media/tienda-noche.webp" width="540" height="960" loading="lazy" decoding="async" alt="La tienda de MG Reus de noche, con el escaparate encendido"><video muted loop playsinline preload="none" data-src="media/tienda-noche.mp4"></video></div>
+      <div class="frase"><h3 class="titular">Casi 50 años de oficio</h3><p>Taller en La Selva del Camp, tienda en Reus y equipo propio.</p></div>
+    </div></div>
+    <div class="escena larga"><div class="plano porche">
+      <div class="fondo"><div class="compara"><img src="media/obra-despues.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="Porche con el cerramiento plegado del todo"><img class="encima" src="media/obra-antes.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="El mismo porche con el cerramiento casi cerrado"><i aria-hidden="true"></i></div></div>
+      <div class="frase"><h3 class="titular">Mi familia lo monta</h3><p>Un porche nuestro, con el cerramiento cerrado y plegado.</p></div>
+    </div></div>
+    <div class="escena"><div class="plano crmp">
+      <div class="fondo"><picture><source media="(min-width:900px)" srcset="media/crm-tablero.webp" width="1440" height="912"><img src="media/crm-movil.webp" width="720" height="1555" loading="lazy" decoding="async" alt="CRM de MG Reus con los avisos de seguimiento de cada presupuesto"></picture></div>
+      <div class="frase"><h3 class="titular">Yo hago que les encuentren</h3><p>Web, reseñas, anuncios, vídeo y un CRM hecho por mí.</p><p class="pie">Los clientes de la captura son de ejemplo.</p></div>
+    </div></div>
+    <div class="escena"><div class="plano reelp terraza">
+      <div class="fondo"><img src="media/outdoor-cristal.webp" width="768" height="950" loading="lazy" decoding="async" alt="Terraza de noche con pérgola iluminada que se cierra con cristal, recreada con IA"><video muted loop playsinline preload="none" data-src="media/outdoor-cristal.mp4"></video></div>
+      <div class="frase"><h3 class="titular">Lo nuevo: MG&nbsp;Outdoor</h3><p>Terrazas completas, desde primavera de 2027.</p><p class="pie">Recreación con IA. Todavía no es una obra real.</p></div>
+    </div></div>
+    <div class="cierre">
+      <p class="aprendi">Aprendí que lo digital solo multiplica lo que ya está bien hecho.</p>
+      <details><summary>Ver cómo lo hice</summary><div class="detalle">
+        <p>Hoy el taller lo llevan mi padre y mi tío. Yo entré en 2025 como uno más: casco, obra y taller.</p>
+        <figure><img src="media/obra-cerramiento.webp" width="1200" height="1359" loading="lazy" decoding="async" alt="Cerramiento de aluminio a medio montar, visto desde dentro"><figcaption>Un cerramiento nuestro, todavía con la escalera puesta.</figcaption></figure>
+        <p>El taller sabía hacer ventanas. Lo que no sabía era contarlo en internet. Yo llevaba tiempo aprendiendo justo eso, y decidí juntar las dos cosas. En el CRM, si un presupuesto sigue sin respuesta, avisa a los 3, 7 y 14 días con el mensaje ya escrito.</p>
+        <figure><img src="media/mallorquinas.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Puerta mallorquina de aluminio, con el sol entrando por las lamas"><figcaption>Mallorquinas de aluminio, otra obra nuestra.</figcaption></figure>
+        <p>Mi padre y mi tío siguen con el oficio, y yo hago que les encuentren. Por eso la carretera sigue.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="viaje" id="amanecer" aria-label="Amanece">
+    <div class="toma"><p class="siguiente"><span>Aún queda carretera</span></p></div>
+  </section>
+
+  <section id="futuro" class="futuro" aria-label="Lo que viene">
+    <ol>
+      <li><h3>2027</h3><p class="meta">Que MG sea la referencia del aluminio en Tarragona, en el año de sus 50.</p>
+        <p><b>Ya en marcha:</b> 3 o 4 vídeos por semana y MG Outdoor.</p></li>
+      <li><h3>2028 a 2030</h3><p class="meta">MG Outdoor como marca propia, con un segundo equipo.</p>
+        <p><b>Ya en marcha:</b> busco fabricantes de pérgola y cristal.</p></li>
+      <li><h3>Desde 2030</h3><p class="meta">Crecer fuera de Tarragona con una red de instaladores.</p>
+        <p><b>Ya en marcha:</b> Grupo J. Ariza. Primera meta, 10.000 seguidores.</p></li>
+    </ol>
+  </section>
+
+  <section id="contacto" class="contacto" aria-labelledby="tc">
+    <h2 id="tc" class="largo">¿Subes?</h2>
+    <form id="escribe">
+      <fieldset><legend>¿Quién eres?</legend><div id="quien"></div></fieldset>
+      <label for="mensaje">Tu mensaje, ya medio escrito</label>
+      <textarea id="mensaje" rows="6" aria-describedby="aviso"></textarea>
+      <p id="aviso" role="status"></p>
+    </form>
+    <div class="botones">
+      <a class="principal" id="wa" href="https://wa.me/34633716169" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <a id="correo" href="mailto:aleixjimenez21@gmail.com">Enviar por correo</a>
+      <a href="https://www.instagram.com/aleixjimeneez_/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="datos">WhatsApp 633 716 169<br>aleixjimenez21@gmail.com<br>Instagram @aleixjimeneez_</p>
+  </section>
+</main>
+
+<nav class="ruta" aria-label="Paradas del viaje">
+  <p id="lugar"></p>
+  <a class="escribeme" href="#contacto">Escríbeme</a>
+  <div class="linea">
+    <i id="luz" aria-hidden="true"></i>
+    <ol>
+      <li><a href="#parada-1" aria-label="Parada 1: Vender por internet"></a></li>
+      <li><a href="#parada-2" aria-label="Parada 2: Modelo de IA"></a></li>
+      <li><a href="#parada-3" aria-label="Parada 3: Captación para inmobiliarias"></a></li>
+      <li><a href="#parada-4" aria-label="Parada 4: Prospectus"></a></li>
+      <li><a href="#parada-5" aria-label="Parada 5: Grupo J. Ariza"></a></li>
+      <li><a href="#parada-6" aria-label="Parada 6: El taller de mi familia"></a></li>
+    </ol>
+  </div>
+</nav>
+<dialog id="visor" aria-label="Reel">
+  <div class="marco"></div>
+  <div class="ficha"><h3></h3><dl></dl><p class="porque"></p><p class="fuera"></p></div>
+  <button type="button" class="cerrar" aria-label="Cerrar">Cerrar</button>
+</dialog>
+<script src="js/destello.js" defer></script>
+<script src="js/viaje.js" defer></script>
+<script src="js/paradas.js" defer></script>
+</body>
+</html>
