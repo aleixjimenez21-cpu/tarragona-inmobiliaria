@@ -89,60 +89,64 @@ document.addEventListener('error', function (e) {
 
 <section id="proyectos" class="proyectos" aria-labelledby="t-proyectos">
   <h2 id="t-proyectos">Proyectos</h2>
+  <div class="pista" id="pista"><div class="ventana">
 
-  <article class="ficha-p">
-    <div class="caja"><img src="media/jn-abajo.webp" width="540" height="1168" loading="lazy" decoding="async" style="object-position:50% 72%" alt="La web de JN Alcover en el móvil, con la pregunta: ¿Qué te trae hasta aquí?"></div>
+  <article class="mundo m-jn" id="p-jn" data-nombre="JN Alcover">
+    <div class="vista"><div class="movil"><img src="media/web-jn-movil.webp" width="540" height="1168" loading="lazy" decoding="async" alt="La web de JN Alcover en el móvil"><video muted loop playsinline preload="none" data-src="media/web-jn.mp4"></video></div></div>
     <div class="datos"><h3>JN Alcover</h3>
-      <dl><dt>El problema</dt><dd>Un centro de psicología necesitaba que pedir cita fuera fácil.</dd>
-      <dt>Lo que hice</dt><dd>Una web tranquila, con un camino claro: entras, entiendes y pides cita.</dd>
-      <dt>El resultado</dt><dd>Está online y la cita queda a un toque en cada pantalla.</dd></dl>
+      <dl><div><dt>El problema</dt><dd>Quien entra con dudas en la web de un centro de psicología tiene que ver claro cómo pedir cita.</dd></div>
+      <div><dt>Lo que hice</dt><dd>Una web tranquila con un solo camino: entras, entiendes y pides cita.</dd></div>
+      <div><dt>El resultado</dt><dd>Está online y la cita queda siempre a un toque.</dd></div></dl>
       <p class="aprendi"><span>Lo que aprendí</span><strong>Una web bonita sin un camino claro no vende.</strong></p></div>
   </article>
 
-  <article class="ficha-p">
-    <div class="caja"><img src="media/ava-1.webp" width="399" height="708" loading="lazy" decoding="async" alt="Ava Carter mira a cámara en un supermercado"><img class="alterna" src="media/ava-2.webp" width="399" height="708" loading="lazy" decoding="async" alt=""></div>
+  <article class="mundo m-ava" id="p-ava" data-nombre="Ava Carter">
+    <div class="vista"><img src="media/ava-1.webp" width="399" height="708" loading="lazy" decoding="async" alt="Ava Carter mira a cámara en un supermercado"><img class="alterna" src="media/ava-2.webp" width="399" height="708" loading="lazy" decoding="async" alt=""></div>
     <div class="datos"><h3>Ava Carter</h3>
-      <dl><dt>El problema</dt><dd>Sabía qué hacer con las visitas. Me faltaba saber conseguirlas.</dd>
-      <dt>Lo que hice</dt><dd>Una modelo que no existe. Creé el personaje y sus vídeos, y los publiqué en Instagram y Facebook.</dd>
-      <dt>El resultado</dt><dd>916.000 visitas y los primeros ingresos en menos de un mes. Luego cerraron la cuenta de Facebook.</dd></dl>
+      <dl><div><dt>El problema</dt><dd>Sabía qué hacer con las visitas. Me faltaba saber conseguirlas.</dd></div>
+      <div><dt>Lo que hice</dt><dd>Una modelo que no existe, con sus vídeos en Instagram y Facebook.</dd></div>
+      <div><dt>El resultado</dt><dd>916.000 visitas y los primeros ingresos en menos de un mes. Luego cerraron la cuenta de Facebook.</dd></div></dl>
       <p class="aprendi"><span>Lo que aprendí</span><strong>A conseguir atención. Y que en una plataforma ajena te la pueden apagar.</strong></p></div>
   </article>
 
-  <article class="ficha-p">
-    <div class="caja"><img src="media/calculadora-movil.webp" width="621" height="960" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Resultado de la calculadora: un piso de 90 metros en Reus, valorado en 137.500 euros"></div>
+  <article class="mundo m-calc" id="p-calc" data-nombre="Calculadora de viviendas">
+    <div class="vista"><p class="precio" aria-hidden="true">137.500&nbsp;€</p><div class="pantalla"><img src="media/calculadora-movil.webp" width="621" height="960" loading="lazy" decoding="async" alt="Resultado de la calculadora: un piso de 90 metros en Reus, valorado en 137.500 euros"></div></div>
     <div class="datos"><h3>Calculadora de viviendas</h3>
-      <dl><dt>El problema</dt><dd>Las inmobiliarias necesitan encontrar propietarios que quieran vender.</dd>
-      <dt>Lo que hice</dt><dd>Una calculadora que valora tu piso al momento, los anuncios para atraer al propietario y un CRM que avisa a la agencia.</dd>
-      <dt>El resultado</dt><dd>Construí el producto entero y lo dejé aparcado.</dd></dl>
+      <dl><div><dt>El problema</dt><dd>Las inmobiliarias necesitan encontrar propietarios que quieran vender.</dd></div>
+      <div><dt>Lo que hice</dt><dd>Una calculadora que valora tu piso al momento, los anuncios y un CRM que avisa a la agencia.</dd></div>
+      <div><dt>El resultado</dt><dd>Construí el producto entero y lo dejé aparcado.</dd></div></dl>
       <p class="aprendi"><span>Lo que aprendí</span><strong>Hay que vender antes de perfeccionar.</strong></p></div>
   </article>
 
-  <article class="ficha-p">
-    <div class="caja compara" id="compara"><img src="media/salon-render.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Salón terminado, con ventanales al mar"><img class="encima" src="media/salon-plano.webp" width="1440" height="810" loading="lazy" decoding="async" alt="El mismo salón, dibujado a línea"><input type="range" min="0" max="100" value="52" aria-label="Del plano al salón terminado"><i aria-hidden="true"></i></div>
+  <article class="mundo m-pros" id="p-pros" data-nombre="Prospectus">
+    <div class="vista compara" id="compara"><img src="media/salon-render.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Salón terminado, con ventanales al mar"><img class="encima" src="media/salon-plano.webp" width="1440" height="810" loading="lazy" decoding="async" alt="El mismo salón, dibujado a línea"><input type="range" min="0" max="100" value="50" aria-label="Del plano al salón terminado"><i aria-hidden="true"></i></div>
     <div class="datos"><h3>Prospectus</h3>
-      <dl><dt>El problema</dt><dd>Un plano lo entiende quien lo dibuja. Quien compra necesita otra cosa.</dd>
-      <dt>Lo que hice</dt><dd>Soy cofundador. Hacemos showrooms 3D para promotoras que se recorren desde el móvil.</dd>
-      <dt>El resultado</dt><dd>La promotora enseña el piso sin esperar a la obra. En la imagen, el salón de Villa Aurea.</dd></dl>
+      <dl><div><dt>El problema</dt><dd>Un plano lo entiende quien lo dibuja. Quien compra necesita otra cosa.</dd></div>
+      <div><dt>Lo que hice</dt><dd>Soy cofundador. Showrooms 3D para promotoras que se recorren desde el móvil.</dd></div>
+      <div><dt>El resultado</dt><dd>La promotora enseña el piso sin esperar a la obra. Este es el salón de Villa Aurea.</dd></div></dl>
       <p class="aprendi"><span>Lo que aprendí</span><strong>Quien compra necesita verse dentro.</strong></p></div>
   </article>
 
-  <article class="ficha-p">
-    <div class="caja"><img src="media/reel-secarla.webp" width="540" height="960" loading="lazy" decoding="async" alt="Reel de Grupo J. Ariza: una mano seca el vaho de una ventana"><video muted loop playsinline preload="none" data-src="media/reel-secarla.mp4"></video><button type="button" class="oir" data-reel="secarla">Ver con sonido</button></div>
+  <article class="mundo m-ariza" id="p-ariza" data-nombre="Grupo J. Ariza">
+    <div class="vista"><div class="carta c1" role="img" aria-label="Reel sobre persianas, 110 mil visitas"></div><div class="carta c3" role="img" aria-label="Reel sobre una chinche en la ventana, 83,3 mil visitas"></div><div class="carta c2"><img src="media/reel-secarla.webp" width="540" height="960" loading="lazy" decoding="async" alt="Reel de Grupo J. Ariza: una mano seca el vaho de una ventana"><video muted loop playsinline preload="none" data-src="media/reel-secarla.mp4"></video><button type="button" class="oir" data-reel="secarla">Con sonido</button></div></div>
     <div class="datos"><h3>Grupo J.&nbsp;Ariza</h3>
-      <dl><dt>El problema</dt><dd>Ventanas y persianas: un sector dormido en redes.</dd>
-      <dt>Lo que hice</dt><dd>Vídeos con IA sobre lo que pasa en tu casa y nadie te cuenta.</dd>
-      <dt>El resultado</dt><dd>444.100 visitas en 6 días. Un solo vídeo lleva 199.000.</dd></dl>
+      <dl><div><dt>El problema</dt><dd>Ventanas y persianas: un sector dormido en redes.</dd></div>
+      <div><dt>Lo que hice</dt><dd>Vídeos con IA sobre lo que pasa en tu casa y nadie te cuenta.</dd></div>
+      <div><dt>El resultado</dt><dd>444.100 visitas en 6 días. Un solo vídeo lleva 199.000.</dd></div></dl>
       <p class="aprendi"><span>Lo que aprendí</span><strong>Unos pocos vídeos traen casi todo. Por eso no paro en el primero.</strong></p></div>
   </article>
 
-  <article class="ficha-p">
-    <div class="caja"><img src="media/tienda-noche.webp" width="540" height="960" loading="lazy" decoding="async" alt="La tienda de MG Reus de noche, con el escaparate encendido"><video muted loop playsinline preload="none" data-src="media/tienda-noche.mp4"></video></div>
+  <article class="mundo m-mg" id="p-mg" data-nombre="MG Reus">
+    <div class="vista"><div class="marcov"><img src="media/tienda-noche.webp" width="540" height="960" loading="lazy" decoding="async" alt="La tienda de MG Reus de noche, con el escaparate encendido"><video muted loop playsinline preload="none" data-src="media/tienda-noche.mp4"></video><i class="hoja h1" aria-hidden="true"></i><i class="hoja h2" aria-hidden="true"></i></div></div>
     <div class="datos"><h3>MG Reus</h3>
-      <dl><dt>El problema</dt><dd>El taller de mi familia sabía hacer ventanas. Lo que no sabía era contarlo en internet.</dd>
-      <dt>Lo que hice</dt><dd>Web, reseñas, anuncios, vídeo y un CRM hecho por mí.</dd>
-      <dt>El resultado</dt><dd>Ningún presupuesto se olvida: si no hay respuesta, el CRM avisa a los 3, 7 y 14 días con el mensaje ya escrito.</dd></dl>
+      <dl><div><dt>El problema</dt><dd>El taller de mi familia sabía hacer ventanas. Lo que no sabía era contarlo en internet.</dd></div>
+      <div><dt>Lo que hice</dt><dd>Web, reseñas, anuncios, vídeo y un CRM hecho por mí.</dd></div>
+      <div><dt>El resultado</dt><dd>Si un presupuesto sigue sin respuesta, el CRM avisa a los 3, 7 y 14 días.</dd></div></dl>
       <p class="aprendi"><span>Lo que aprendí</span><strong>Lo digital solo multiplica lo que ya está bien hecho.</strong></p></div>
   </article>
+
+  <nav class="indice" id="indice" aria-label="Proyectos"></nav>
+  </div></div>
 </section>
 
 <section id="origen" class="origen" aria-labelledby="t-origen" data-mueve>

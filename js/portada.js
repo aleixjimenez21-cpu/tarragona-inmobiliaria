@@ -43,13 +43,54 @@
   const ver = new IntersectionObserver(es => es.forEach(o => { if (o.isIntersecting) { o.target.classList.add('ve'); ver.unobserve(o.target); } }), { rootMargin: '0px 0px -28% 0px', threshold: .15 });
   todos('.servicio').forEach(e => ver.observe(e)); ver.observe($('escala'));
 
-  /* Comparador: del plano al salón */
-  const comp = $('compara'), barrido = comp.querySelector('input'); let tocado = quieto;
+  /* Proyectos: al bajar, cada uno entra de lado y tapa al anterior */
+  const pista = $('pista'), ventana = pista.querySelector('.ventana'), mundos = todos('.mundo'), indice = $('indice');
+  const PASO = 1.35, ENTRA = .5; /* pantallas de scroll por proyecto; parte del paso que dura la entrada */
+  const suave = u => u * u * (3 - 2 * u), lim = u => Math.max(0, Math.min(1, u));
+  let V = 0, aqui = -1, enLado = false;
+  const guias = mundos.map((m, i) => {
+    const a = document.createElement('a'), s = document.createElement('span');
+    a.href = '#' + m.id; s.textContent = m.dataset.nombre; a.setAttribute('aria-label', m.dataset.nombre); if (i > 2) a.className = 'fin';
+    a.append(s); a.addEventListener('click', e => { if (enLado) { e.preventDefault(); irA(i); } }); indice.append(a); return a;
+  });
+  const irA = i => scrollTo({ top: pista.getBoundingClientRect().top + scrollY + i * PASO * V + (i ? 4 : 0), behavior: quieto ? 'auto' : 'smooth' });
+  const activar = i => {
+    if (i === aqui) return; aqui = i;
+    guias.forEach((g, k) => { g.classList.toggle('aqui', k === i); if (k === i) g.setAttribute('aria-current', 'true'); else g.removeAttribute('aria-current'); });
+    const s = getComputedStyle(mundos[i]); indice.style.setProperty('--color-guia', s.getPropertyValue('--guia').trim() || s.color);
+    /* Solo se mueve el vídeo del proyecto que se ve */
+    mundos.forEach((m, k) => { const v = m.querySelector('video[data-src]'); if (v && v.src) { if (k === i) tocar(v); else v.pause(); } });
+  };
+  const colocar = () => {
+    if (!enLado) return;
+    const L = -pista.getBoundingClientRect().top / (V * PASO), es = mundos.map((m, i) => i ? suave(lim((L - i + ENTRA) / ENTRA)) : 1);
+    mundos.forEach((m, i) => { m.style.setProperty('--e', es[i].toFixed(4)); m.style.setProperty('--s', (es[i + 1] || 0).toFixed(4)); m.classList.toggle('fuera', es[i] === 0); });
+    let k = 0; es.forEach((e, i) => { if (e > .5) k = i; }); activar(k);
+    if (!tocado) { const n = 100 - 76 * suave(lim((L - 2.62) / .62)); poner(n); barrido.value = n; }
+  };
+  const montar = () => {
+    /* Solo se ponen de lado si todo el texto cabe en la pantalla; si no, van uno debajo de otro */
+    pista.classList.add('lado'); V = ventana.offsetHeight;
+    const fila = getComputedStyle(mundos[0]).flexDirection !== 'column';
+    enLado = !quieto && mundos.every(m => { const s = getComputedStyle(m), hueco = V - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom); return m.querySelector('.datos').offsetHeight + (fila ? 0 : 96) <= hueco; });
+    pista.classList.toggle('lado', enLado);
+    pista.style.height = enLado ? V * (PASO * (mundos.length - 1) + 1.6) + 'px' : '';
+    if (!enLado) { mundos.forEach(m => { m.style.removeProperty('--e'); m.style.removeProperty('--s'); }); if (!tocado) poner(50); }
+    colocar();
+  };
+  const comp = $('compara'), barrido = comp.querySelector('input'); let tocado = false;
   const poner = n => comp.style.setProperty('--x', n + '%');
   barrido.addEventListener('input', () => { tocado = true; poner(barrido.value); });
-  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); let ini = 0;
-    const paso = a => { if (tocado) return; ini = ini || a; const u = Math.min(1, (a - ini) / 2200), e = u * u * (3 - 2 * u), n = 92 - 58 * e; poner(n); barrido.value = n; if (u < 1) requestAnimationFrame(paso); };
-    requestAnimationFrame(paso); }, { threshold: .5 }).observe(comp);
+  let ancho = innerWidth;
+  addEventListener('scroll', () => { if (enLado) requestAnimationFrame(colocar); }, { passive: true });
+  addEventListener('resize', () => { if (innerWidth !== ancho || ventana.offsetHeight !== V) { ancho = innerWidth; montar(); } });
+  montar(); if (document.fonts) document.fonts.ready.then(montar);
+  /* También se pasa con el dedo hacia el lado */
+  let dedo = null;
+  ventana.addEventListener('touchstart', e => { dedo = e.target === barrido ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  ventana.addEventListener('touchend', e => { if (!dedo || !enLado) return; const x = e.changedTouches[0].clientX - dedo[0], y = e.changedTouches[0].clientY - dedo[1]; dedo = null;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) irA(Math.max(0, Math.min(mundos.length - 1, aqui + (x < 0 ? 1 : -1)))); }, { passive: true });
+  ventana.addEventListener('focusin', e => { const m = e.target.closest('.mundo'), i = mundos.indexOf(m); ventana.scrollLeft = 0; if (enLado && i >= 0 && i !== aqui) irA(i); });
 
   /* Reels */
   const REELS = {
