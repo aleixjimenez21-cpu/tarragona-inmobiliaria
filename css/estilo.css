@@ -286,3 +286,6 @@ html:not(.js) #apertura{height:100vh}html:not(.js) .viaje{height:60vh}
 html:not(.js) .escena{height:auto;margin:0}html:not(.js) .barras i{transform:none}
 html:not(.js) .saltar{display:none}
 html:not(.js) .siguiente{opacity:1}
+
+/* Vuelta a la portada */
+.volver{position:absolute;z-index:3;left:var(--lado);top:calc(10px + env(safe-area-inset-top));padding:12px 0;font-size:.95rem;font-weight:560;color:var(--claro);text-decoration:none;text-shadow:0 0 10px #000}
