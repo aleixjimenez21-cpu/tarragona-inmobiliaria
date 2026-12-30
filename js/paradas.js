@@ -12,13 +12,13 @@
     },
     ventilar: {
       titulo: 'Deja de ventilar así', fotos: [1, 2, 3, 4, 5, 6].map(n => 'ventilar-' + n),
-      datos: { Visitas: '192 mil (26 de diciembre de 2026)', 'Me gusta': '439', Comentarios: '28' },
+      datos: { Visitas: '199 mil (30 de diciembre de 2026)', 'Me gusta': '439 (26 de diciembre)', Comentarios: '28 (26 de diciembre)' },
       porque: 'Señala un error que mucha gente comete en casa, da la solución en 15 segundos y acaba con una pregunta.',
       nota: 'Son fotogramas.', enlace: 'https://www.instagram.com/grupojariza/reel/DhNTwhNo5rw/'
     },
     secarla: {
       titulo: 'Deja de secarla así', video: 'reel-secarla',
-      datos: { Visitas: '5.141 (26 de diciembre de 2026)', 'Me gusta': '17', Comentarios: '0' },
+      datos: { Visitas: '5.411 (30 de diciembre de 2026)', 'Me gusta': '17 (26 de diciembre)', Comentarios: '0 (26 de diciembre)' },
       porque: 'Mismo formato que el anterior y muchas menos visitas. Nadie sabe de antemano cuál va a subir.',
       enlace: 'https://www.instagram.com/grupojariza/reel/DhQo8opBJTI/'
     }

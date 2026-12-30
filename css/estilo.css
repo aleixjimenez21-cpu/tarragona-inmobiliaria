@@ -238,6 +238,7 @@ dialog[open]{display:grid;gap:22px;justify-items:center;align-content:start}
   .terraza .fondo::after{height:auto;width:auto;background:linear-gradient(90deg,var(--negro) 48%,transparent 72%),linear-gradient(transparent 76%,var(--negro))}
   .escaparate{top:0;right:0;bottom:0;left:46%}#parada-6 .cara .fondo>img{height:100%}
   .muro .fondo>img{left:auto;width:52vw;transform:translate3d(0,calc(var(--p,0)*(100vh - 100%)),0)}
+  .ocho .fondo>img{transform:translate3d(0,calc(var(--p,0)*.45*(100vh - 100%)),0)}
   .muro .fondo::after{background:linear-gradient(90deg,var(--negro) 48%,transparent 78%),linear-gradient(transparent 60%,rgba(5,5,5,.9))}
   .calcp .fondo>picture>img{left:auto;width:56vw;object-position:0 20%;height:100%}
   .crmp .fondo>picture>img{left:auto;width:62vw;top:12vh;transform:translate3d(calc((1 - var(--p,1))*12vw),0,0)}
